@@ -68,8 +68,8 @@ export default function ProductDetailPage() {
   if (!product) {
     return (
       <div className="container mx-auto px-4 py-20 text-center">
-        <h1 className="text-2xl font-bold">Product not found</h1>
-        <Button asChild className="mt-4"><Link href="/">Return to Home</Link></Button>
+        <h1 className="text-2xl font-bold text-primary">Product not found</h1>
+        <Button asChild className="mt-4 rounded-xl"><Link href="/">Return to Home</Link></Button>
       </div>
     );
   }
@@ -79,7 +79,7 @@ export default function ProductDetailPage() {
       <div className="grid lg:grid-cols-2 gap-12 mb-16">
         {/* Visual Showcase */}
         <div className="space-y-6">
-          <div className="aspect-square bg-white rounded-3xl overflow-hidden shadow-2xl border-4 border-white group relative">
+          <div className="aspect-square bg-white rounded-xl overflow-hidden shadow-2xl border-4 border-white group relative">
             <img 
               src={mainImage} 
               alt={product.name} 
@@ -90,7 +90,7 @@ export default function ProductDetailPage() {
             </div>
           </div>
           
-          <div className="bg-primary/5 rounded-2xl p-6 flex items-center justify-between border border-primary/10">
+          <div className="bg-primary/5 rounded-xl p-6 flex items-center justify-between border border-primary/10">
             <div className="space-y-1">
               <p className="text-[10px] font-black uppercase text-primary tracking-widest">Active SKU</p>
               <h4 className="text-lg font-black font-headline text-primary">{selectedVariant?.sku || product.baseSku}</h4>
@@ -144,7 +144,7 @@ export default function ProductDetailPage() {
 
           {/* Variants */}
           {product.variants && product.variants.length > 0 && (
-            <div className="space-y-4 bg-primary/5 p-6 rounded-2xl border border-primary/10">
+            <div className="space-y-4 bg-primary/5 p-6 rounded-xl border border-primary/10">
               <h3 className="text-xs font-black uppercase tracking-widest text-primary/60">Select Variant</h3>
               <div className="flex flex-wrap gap-3">
                 {product.variants.map((v) => (
@@ -203,11 +203,11 @@ export default function ProductDetailPage() {
             <Button 
               onClick={() => addToCart({ ...product, price: currentPrice, id: `${product.id}-${selectedVariant?.sku || 'base'}`, image: mainImage })} 
               size="lg" 
-              className="flex-1 bg-primary hover:bg-primary/90 h-16 text-lg font-black rounded-2xl shadow-xl uppercase tracking-tight text-white"
+              className="flex-1 bg-primary hover:bg-primary/90 h-16 text-lg font-black rounded-xl shadow-xl uppercase tracking-tight text-white"
             >
               <ShoppingCart className="mr-2" /> Add to Shopping Cart
             </Button>
-            <Button size="lg" variant="outline" className="flex-1 border-primary text-primary hover:bg-primary/5 h-16 text-lg font-black rounded-2xl uppercase tracking-tight">
+            <Button size="lg" variant="outline" className="flex-1 border-primary text-primary hover:bg-primary/5 h-16 text-lg font-black rounded-xl uppercase tracking-tight">
               Direct Buy
             </Button>
           </div>
@@ -217,14 +217,14 @@ export default function ProductDetailPage() {
       {/* Deep Details Tabs */}
       <div className="mb-20">
         <Tabs defaultValue="description" className="w-full">
-          <TabsList className="w-full justify-start h-auto p-1 bg-primary/5 rounded-2xl border border-primary/10 overflow-x-auto no-scrollbar">
+          <TabsList className="w-full justify-start h-auto p-1 bg-primary/5 rounded-xl border border-primary/10 overflow-x-auto no-scrollbar">
             <TabsTrigger value="description" className="px-8 py-3 rounded-xl font-black text-xs uppercase tracking-widest data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:shadow-sm">Description</TabsTrigger>
             <TabsTrigger value="specifications" className="px-8 py-3 rounded-xl font-black text-xs uppercase tracking-widest data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:shadow-sm">Specifications</TabsTrigger>
             <TabsTrigger value="warranty" className="px-8 py-3 rounded-xl font-black text-xs uppercase tracking-widest data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:shadow-sm">Warranty</TabsTrigger>
             <TabsTrigger value="manufacturer" className="px-8 py-3 rounded-xl font-black text-xs uppercase tracking-widest data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:shadow-sm">Manufacturer</TabsTrigger>
           </TabsList>
           
-          <TabsContent value="description" className="p-8 bg-white border border-primary/10 rounded-3xl mt-4 shadow-sm animate-in fade-in slide-in-from-top-2 duration-300">
+          <TabsContent value="description" className="p-8 bg-white border border-primary/10 rounded-xl mt-4 shadow-sm animate-in fade-in slide-in-from-top-2 duration-300">
             <div className="max-w-3xl space-y-4">
               <h3 className="text-2xl font-black font-headline uppercase tracking-tighter text-primary">Product Description</h3>
               <p className="text-muted-foreground leading-relaxed text-lg">{product.description}</p>
@@ -244,7 +244,7 @@ export default function ProductDetailPage() {
             </div>
           </TabsContent>
 
-          <TabsContent value="specifications" className="p-8 bg-white border border-primary/10 rounded-3xl mt-4 shadow-sm animate-in fade-in slide-in-from-top-2 duration-300">
+          <TabsContent value="specifications" className="p-8 bg-white border border-primary/10 rounded-xl mt-4 shadow-sm animate-in fade-in slide-in-from-top-2 duration-300">
             <div className="grid md:grid-cols-2 gap-4">
               {product.specifications?.map((spec, i) => (
                 <div key={i} className="flex items-center justify-between p-4 bg-primary/5 rounded-xl border border-primary/10">
@@ -255,9 +255,9 @@ export default function ProductDetailPage() {
             </div>
           </TabsContent>
 
-          <TabsContent value="warranty" className="p-8 bg-white border border-primary/10 rounded-3xl mt-4 shadow-sm animate-in fade-in slide-in-from-top-2 duration-300">
+          <TabsContent value="warranty" className="p-8 bg-white border border-primary/10 rounded-xl mt-4 shadow-sm animate-in fade-in slide-in-from-top-2 duration-300">
             <div className="flex items-start gap-6">
-              <div className="p-4 bg-primary/10 text-primary rounded-2xl">
+              <div className="p-4 bg-primary/10 text-primary rounded-xl">
                 <Shield size={40} />
               </div>
               <div className="space-y-2">
@@ -267,7 +267,7 @@ export default function ProductDetailPage() {
             </div>
           </TabsContent>
 
-          <TabsContent value="manufacturer" className="p-8 bg-white border border-primary/10 rounded-3xl mt-4 shadow-sm animate-in fade-in slide-in-from-top-2 duration-300">
+          <TabsContent value="manufacturer" className="p-8 bg-white border border-primary/10 rounded-xl mt-4 shadow-sm animate-in fade-in slide-in-from-top-2 duration-300">
             <div className="grid md:grid-cols-2 gap-12">
               <div className="space-y-4">
                 <div className="flex items-center gap-3">
@@ -300,7 +300,7 @@ export default function ProductDetailPage() {
         <div className="grid lg:grid-cols-3 gap-12">
           {/* Summary */}
           <div className="space-y-8">
-            <div className="bg-white p-8 rounded-3xl border border-primary/10 shadow-sm">
+            <div className="bg-white p-8 rounded-xl border border-primary/10 shadow-sm">
               <div className="text-center space-y-2 mb-6">
                 <p className="text-6xl font-black text-primary">{product.rating}</p>
                 <div className="flex justify-center text-yellow-500">
@@ -322,7 +322,7 @@ export default function ProductDetailPage() {
             </div>
 
             {/* Post Review Form Simulation */}
-            <div className="bg-primary/5 p-6 rounded-3xl border border-primary/10 space-y-4">
+            <div className="bg-primary/5 p-6 rounded-xl border border-primary/10 space-y-4">
               <h3 className="font-black text-sm uppercase tracking-widest text-primary">Post Your Review</h3>
               <div className="flex gap-2 mb-2">
                 {[1, 2, 3, 4, 5].map(s => (
@@ -349,7 +349,7 @@ export default function ProductDetailPage() {
           {/* Individual Reviews */}
           <div className="lg:col-span-2 space-y-6">
             {product.reviews?.map((review) => (
-              <div key={review.id} className="p-8 bg-white border border-primary/10 rounded-3xl shadow-sm space-y-4">
+              <div key={review.id} className="p-8 bg-white border border-primary/10 rounded-xl shadow-sm space-y-4">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 bg-primary text-white rounded-xl flex items-center justify-center font-black">

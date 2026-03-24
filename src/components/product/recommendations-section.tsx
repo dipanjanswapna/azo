@@ -55,7 +55,7 @@ export function RecommendationsSection() {
   if (recommendations.length === 0 && !loading) return null;
 
   return (
-    <section className="py-8 md:py-12 bg-primary/5 rounded-2xl px-4 md:px-8 my-8 md:my-12 border border-primary/10">
+    <section className="py-8 md:py-12 bg-primary/5 rounded-xl px-4 md:px-8 my-8 md:my-12 border border-primary/10">
       <div className="flex items-center gap-2 mb-6 md:mb-8">
         <div className="p-2 bg-primary rounded-lg text-white">
           <Sparkles size={20} className="md:w-6 md:h-6" />
