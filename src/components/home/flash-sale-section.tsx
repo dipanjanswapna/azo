@@ -15,7 +15,7 @@ export function FlashSaleSection() {
   const flashSaleProducts = PRODUCTS.slice(0, 6);
 
   return (
-    <section className="py-8 space-y-6 bg-white rounded-2xl border border-primary/5 p-4 md:p-6 shadow-sm mb-8">
+    <section className="py-8 space-y-6 bg-white rounded-2xl border-2 border-primary p-4 md:p-6 shadow-sm mb-8">
       {/* Title Badge */}
       <div className="flex items-center justify-between">
         <div className="flex items-center">
