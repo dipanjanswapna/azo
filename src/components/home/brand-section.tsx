@@ -13,14 +13,6 @@ const BRANDS = [
   { name: 'QCY', logo: 'https://picsum.photos/seed/qcy/200/100' },
   { name: 'OnePlus', logo: 'https://picsum.photos/seed/oneplus/200/100' },
   { name: 'Jisulife', logo: 'https://picsum.photos/seed/jisulife/200/100' },
-  { name: 'JBL', logo: 'https://picsum.photos/seed/jbl/200/100' },
-  { name: 'Hoco', logo: 'https://picsum.photos/seed/hoco/200/100' },
-  { name: 'Baseus', logo: 'https://picsum.photos/seed/baseus/200/100' },
-  { name: 'Bange', logo: 'https://picsum.photos/seed/bange/200/100' },
-  { name: 'Awei', logo: 'https://picsum.photos/seed/awei/200/100' },
-  { name: 'Apple', logo: 'https://picsum.photos/seed/apple/200/100' },
-  { name: 'Anker', logo: 'https://picsum.photos/seed/anker/200/100' },
-  { name: 'Amazfit', logo: 'https://picsum.photos/seed/amazfit/200/100' },
 ];
 
 export function BrandSection() {
