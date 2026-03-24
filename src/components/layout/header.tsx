@@ -1,6 +1,7 @@
 "use client";
 
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { 
   ShoppingCart, 
   Search, 
@@ -10,16 +11,14 @@ import {
   ChevronRight, 
   LayoutGrid, 
   List, 
-  ChevronDown, 
   Store, 
-  BellRing, 
-  Headset, 
-  Presentation 
+  ArrowRight
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useCart } from '@/app/lib/cart-context';
 import { CATEGORIES } from '@/app/lib/categories';
+import { PRODUCTS, Product } from '@/app/lib/products';
 import {
   Sheet,
   SheetContent,
@@ -28,19 +27,53 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Badge } from '@/components/ui/badge';
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 
 export function Header() {
   const { totalItems, cart, updateQuantity, removeFromCart, totalPrice } = useCart();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [suggestions, setSuggestions] = useState<Product[]>([]);
+  const searchRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
+
+  // Close search on click outside
+  useEffect(() => {
+    function handleClickOutside(event: MouseEvent) {
+      if (searchRef.current && !searchRef.current.contains(event.target as Node)) {
+        setIsSearchOpen(false);
+      }
+    }
+    if (isSearchOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [isSearchOpen]);
+
+  // Handle live suggestions
+  useEffect(() => {
+    if (searchQuery.trim().length > 1) {
+      const filtered = PRODUCTS.filter(p => 
+        p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        p.brand.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        p.category.toLowerCase().includes(searchQuery.toLowerCase())
+      ).slice(0, 5);
+      setSuggestions(filtered);
+    } else {
+      setSuggestions([]);
+    }
+  }, [searchQuery]);
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchQuery.trim()) {
+      setIsSearchOpen(false);
+      // Link to shop with query - logic can be extended to filter products
+      router.push(`/shop?search=${encodeURIComponent(searchQuery)}`);
+    }
+  };
 
   return (
     <header className="sticky top-0 z-[120] w-full border-b bg-white shadow-sm">
@@ -85,10 +118,6 @@ export function Header() {
                       </Link>
                       <Link href="/shop" className="text-lg font-black uppercase text-primary hover:text-primary/80 transition-colors flex items-center justify-between group">
                         Shop
-                        <ChevronRight size={18} className="text-primary" />
-                      </Link>
-                      <Link href="#" className="text-lg font-black uppercase hover:text-primary transition-colors flex items-center justify-between group">
-                        Deals
                         <ChevronRight size={18} className="text-primary" />
                       </Link>
                     </nav>
@@ -155,8 +184,13 @@ export function Header() {
 
         {/* Actions */}
         <div className="flex-1 flex items-center justify-end gap-1 md:gap-3">
-          <Button variant="ghost" size="icon" onClick={() => setIsSearchOpen(!isSearchOpen)} className="hover:bg-primary/5">
-            <Search size={22} className="text-primary" />
+          <Button 
+            variant="ghost" 
+            size="icon" 
+            onClick={() => setIsSearchOpen(!isSearchOpen)} 
+            className={`hover:bg-primary/5 transition-colors ${isSearchOpen ? 'bg-primary/10 text-primary' : ''}`}
+          >
+            {isSearchOpen ? <X size={22} className="text-primary" /> : <Search size={22} className="text-primary" />}
           </Button>
 
           <Sheet>
@@ -227,16 +261,77 @@ export function Header() {
         </div>
       </div>
 
-      {/* Mobile Search Overlay */}
+      {/* Dynamic Search Overlay */}
       {isSearchOpen && (
-        <div className="absolute top-full left-0 w-full bg-white p-4 shadow-xl border-b animate-in slide-in-from-top-2">
-          <div className="balanced-container relative">
-            <Input 
-              placeholder="Search premium products..." 
-              autoFocus
-              className="pl-12 h-12 bg-primary/5 border-primary/10 rounded-full focus-visible:ring-primary font-black uppercase text-xs"
-            />
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-primary" size={20} />
+        <div 
+          ref={searchRef}
+          className="absolute top-full left-0 w-full bg-white shadow-2xl border-b animate-in slide-in-from-top-4 duration-300 z-[110]"
+        >
+          <div className="balanced-container py-8 md:py-12 space-y-6">
+            <form onSubmit={handleSearchSubmit} className="relative">
+              <Input 
+                placeholder="Search premium tech products, brands, categories..." 
+                autoFocus
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-14 h-14 md:h-16 bg-primary/5 border-primary/10 rounded-2xl focus-visible:ring-primary font-black uppercase text-sm md:text-lg tracking-tight placeholder:opacity-50"
+              />
+              <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-primary" size={24} />
+              {searchQuery && (
+                <button 
+                  type="button" 
+                  onClick={() => setSearchQuery('')}
+                  className="absolute right-5 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-primary transition-colors"
+                >
+                  <X size={20} />
+                </button>
+              )}
+            </form>
+
+            {/* Suggestions View */}
+            {suggestions.length > 0 && (
+              <div className="space-y-4 animate-in fade-in slide-in-from-top-2">
+                <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest px-1">Top Suggestions</p>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                  {suggestions.map((p) => (
+                    <Link 
+                      key={p.id} 
+                      href={`/products/${p.id}`}
+                      onClick={() => setIsSearchOpen(false)}
+                      className="group flex items-center gap-4 p-3 bg-white border border-primary/10 rounded-2xl hover:border-primary hover:shadow-md transition-all"
+                    >
+                      <div className="w-14 h-14 rounded-xl overflow-hidden bg-primary/5 shrink-0">
+                        <img src={p.image} alt={p.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <h4 className="text-xs font-black uppercase truncate group-hover:text-primary transition-colors">{p.name}</h4>
+                        <div className="flex items-center gap-2">
+                          <span className="text-[10px] font-bold text-muted-foreground">{p.brand}</span>
+                          <span className="text-[10px] font-black text-primary">${p.price}</span>
+                        </div>
+                      </div>
+                      <ArrowRight size={14} className="text-primary opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all" />
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Quick Links */}
+            {!searchQuery && (
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-4">
+                {['Laptops', 'Audio', 'Gaming', 'Accessories'].map(tag => (
+                  <button 
+                    key={tag}
+                    onClick={() => setSearchQuery(tag)}
+                    className="flex items-center justify-between p-4 bg-primary/5 rounded-2xl border border-primary/10 hover:border-primary group transition-all"
+                  >
+                    <span className="text-[10px] font-black uppercase tracking-widest">{tag}</span>
+                    <ChevronRight size={14} className="text-primary group-hover:translate-x-1 transition-transform" />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       )}
