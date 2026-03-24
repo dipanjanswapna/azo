@@ -1,44 +1,20 @@
 
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import { CATEGORIES } from '@/app/lib/categories';
 import { cn } from '@/lib/utils';
 import { ChevronRight, Home } from 'lucide-react';
 
 export function CategoryBar() {
-  const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY;
-      
-      // Show/Hide logic: Hide on scroll down, show on scroll up
-      if (currentScrollY > lastScrollY && currentScrollY > 100) {
-        setIsVisible(false);
-        setActiveCategory(null);
-      } else {
-        setIsVisible(true);
-      }
-      
-      setLastScrollY(currentScrollY);
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [lastScrollY]);
 
   const activeCategoryData = CATEGORIES.find(c => c.id === activeCategory);
 
   return (
     <div 
-      className={cn(
-        "hidden md:block sticky top-16 z-[60] w-full bg-black text-white transition-transform duration-300 border-b border-white/10",
-        !isVisible && "-translate-y-full"
-      )}
+      className="hidden md:block sticky top-16 z-[60] w-full bg-black text-white border-b border-white/10"
       onMouseLeave={() => setActiveCategory(null)}
     >
       <div className="balanced-container relative flex items-center h-10">
@@ -68,10 +44,10 @@ export function CategoryBar() {
           ))}
         </div>
 
-        {/* Mega Menu Dropdown */}
+        {/* Mega Menu Dropdown - Absolutely positioned relative to the sticky bar */}
         {activeCategoryData && activeCategoryData.subCategories && (
           <div 
-            className="absolute top-full left-0 w-full bg-neutral-100 text-black shadow-[0_20px_50px_rgba(0,0,0,0.2)] rounded-b-xl animate-in fade-in slide-in-from-top-2 duration-300 z-[70] border-x border-b border-black/5"
+            className="absolute top-full left-0 w-full bg-neutral-100 text-black shadow-[0_20px_50px_rgba(0,0,0,0.3)] rounded-b-xl animate-in fade-in slide-in-from-top-1 duration-200 z-[100] border-x border-b border-black/5"
             onMouseEnter={() => setActiveCategory(activeCategoryData.id)}
           >
             <div className="balanced-container py-10 grid grid-cols-4 gap-8">
@@ -99,7 +75,7 @@ export function CategoryBar() {
             {/* Mega Menu Footer */}
             <div className="bg-neutral-200/50 p-4 text-center border-t border-black/5 rounded-b-xl">
                <Link href="#" className="text-[10px] font-black uppercase tracking-widest hover:text-primary transition-colors">
-                 View All {activeCategoryData.name} Collection
+                 Explore All {activeCategoryData.name} Products
                </Link>
             </div>
           </div>
