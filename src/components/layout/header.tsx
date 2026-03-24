@@ -22,7 +22,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-white shadow-sm">
       <div className="balanced-container h-16 flex items-center justify-between gap-4">
-        {/* Mobile Menu Trigger */}
+        {/* Left Side: Mobile Menu */}
         <div className="flex-1 md:hidden">
           <Sheet>
             <SheetTrigger asChild>
@@ -46,13 +46,13 @@ export function Header() {
           </Sheet>
         </div>
 
-        {/* Desktop Left Nav */}
+        {/* Desktop Navigation (Left-aligned) */}
         <nav className="hidden md:flex flex-1 items-center gap-6 text-sm font-medium">
           <Link href="/" className="hover:text-primary transition-colors">Home</Link>
           <Link href="#" className="hover:text-primary transition-colors">Shop</Link>
         </nav>
 
-        {/* Centered Logo & Name - V2.0 Design */}
+        {/* CENTER: Logo & Name (Consistent across Mobile/Desktop) */}
         <div className="flex-none flex justify-center">
           <Link href="/" className="flex flex-col items-center group">
             <div className="bg-primary p-1 rounded-lg text-white transition-transform group-hover:scale-105">
@@ -62,7 +62,7 @@ export function Header() {
           </Link>
         </div>
 
-        {/* Right Actions */}
+        {/* RIGHT: Actions */}
         <div className="flex-1 flex items-center justify-end gap-1 md:gap-3">
           <Button variant="ghost" size="icon" className="hidden sm:flex">
             <Heart size={20} className="text-primary" />
@@ -140,12 +140,12 @@ export function Header() {
         </div>
       </div>
 
-      {/* Search Overlay */}
+      {/* Mobile Search Overlay */}
       {isSearchOpen && (
         <div className="absolute top-full left-0 w-full bg-white p-4 shadow-md animate-in slide-in-from-top-2">
           <div className="balanced-container relative">
             <Input 
-              placeholder="What are you looking for?" 
+              placeholder="Search for gadgets..." 
               autoFocus
               className="pl-10 h-11 bg-secondary border-none rounded-xl"
             />

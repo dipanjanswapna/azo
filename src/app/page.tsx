@@ -14,6 +14,7 @@ export default function Home() {
     <div className="balanced-container pb-12">
       <Hero />
       
+      {/* Responsive Section */}
       <div className="py-8 space-y-6">
         <div className="text-center md:text-left">
           <h2 className="text-xl md:text-2xl font-black font-headline text-primary uppercase">
@@ -47,6 +48,7 @@ export default function Home() {
           </ScrollArea>
           
           <div className="mt-6">
+            {/* Grid Layout: 2 items on mobile, 4 items on desktop */}
             <TabsContent value="all" className="m-0">
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 justify-center">
                 {PRODUCTS.map(product => (

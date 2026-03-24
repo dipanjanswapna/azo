@@ -12,6 +12,7 @@ export function ProductCard({ product }: { product: Product }) {
 
   return (
     <Card className="group border border-transparent hover:border-primary/10 hover:shadow-soft transition-all duration-300 bg-white rounded-xl overflow-hidden flex flex-col h-full">
+      {/* Square Image Section */}
       <div className="relative aspect-square overflow-hidden bg-secondary/50">
         <Link href={`/products/${product.id}`} className="block h-full">
           <img 
@@ -20,6 +21,7 @@ export function ProductCard({ product }: { product: Product }) {
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         </Link>
+        {/* Wishlist Heart Icon */}
         <button 
           className="absolute top-2 right-2 h-7 w-7 rounded-full bg-white/90 shadow-sm flex items-center justify-center text-muted-foreground hover:text-primary transition-colors"
         >
@@ -29,15 +31,18 @@ export function ProductCard({ product }: { product: Product }) {
 
       <CardContent className="p-3 flex-1 flex flex-col justify-between gap-1">
         <div className="space-y-0.5">
+          {/* Rating */}
           <div className="flex items-center gap-1 text-yellow-500 mb-0.5">
             <Star size={10} fill="currentColor" />
             <span className="text-[10px] font-bold text-foreground">{product.rating}</span>
           </div>
+          {/* Product Name */}
           <h3 className="font-bold text-xs md:text-sm line-clamp-1 group-hover:text-primary transition-colors">
             <Link href={`/products/${product.id}`}>{product.name}</Link>
           </h3>
         </div>
         
+        {/* Pricing & Add Button */}
         <div className="flex items-center justify-between gap-2 mt-2">
           <div className="flex flex-col">
             <span className="text-sm md:text-base font-black text-primary">${product.price}</span>
