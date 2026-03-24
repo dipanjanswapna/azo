@@ -1,10 +1,10 @@
-
 "use client";
 
 import { HeroCarousel } from '@/components/home/hero-carousel';
 import { CategorySection } from '@/components/home/category-section';
 import { FlashSaleSection } from '@/components/home/flash-sale-section';
 import { ForYouSection } from '@/components/home/for-you-section';
+import { BrandSection } from '@/components/home/brand-section';
 import { RecommendationsSection } from '@/components/product/recommendations-section';
 
 export default function Home() {
@@ -21,6 +21,9 @@ export default function Home() {
       
       {/* Randomized "For You" Catalog with Load More */}
       <ForYouSection />
+
+      {/* Shop by Brands Section */}
+      <BrandSection />
 
       {/* AI-Powered Logic-Based Recommendations */}
       <RecommendationsSection />
