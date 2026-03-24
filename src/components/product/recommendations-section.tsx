@@ -49,21 +49,21 @@ export function RecommendationsSection() {
   if (recommendations.length === 0 && !loading) return null;
 
   return (
-    <section className="py-12 bg-primary/5 rounded-3xl px-8 my-12">
-      <div className="flex items-center gap-2 mb-8">
+    <section className="py-8 md:py-12 bg-primary/5 rounded-2xl px-4 md:px-8 my-8 md:my-12">
+      <div className="flex items-center gap-2 mb-6 md:mb-8">
         <div className="p-2 bg-accent rounded-lg text-accent-foreground">
-          <Sparkles size={24} />
+          <Sparkles size={20} className="md:w-6 md:h-6" />
         </div>
         <div>
-          <h2 className="text-3xl font-bold font-headline">Just For You</h2>
-          <p className="text-muted-foreground">AI-powered recommendations based on your taste</p>
+          <h2 className="text-xl md:text-3xl font-bold font-headline">Just For You</h2>
+          <p className="text-xs md:text-sm text-muted-foreground">AI-powered recommendations</p>
         </div>
       </div>
       
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-6">
         {loading ? (
           Array.from({ length: 4 }).map((_, i) => (
-            <div key={i} className="h-80 bg-muted animate-pulse rounded-2xl" />
+            <div key={i} className="aspect-[4/5] bg-muted animate-pulse rounded-xl" />
           ))
         ) : (
           recommendations.map(product => (
