@@ -5,7 +5,8 @@ import { useState, useEffect } from 'react';
 import { PRODUCTS, Product } from '@/app/lib/products';
 import { ProductCard } from './product-card';
 import { Button } from '@/components/ui/button';
-import { Sparkles, RefreshCw } from 'lucide-react';
+import { ChevronRight, RefreshCw } from 'lucide-react';
+import Link from 'next/link';
 
 export function ForYouSection() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -47,17 +48,19 @@ export function ForYouSection() {
   }
 
   return (
-    <section className="py-12 space-y-10">
-      <div className="flex flex-col items-center text-center space-y-3">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary text-[10px] font-black uppercase tracking-[0.2em]">
-          <Sparkles size={12} className="animate-pulse" /> Just For You
+    <section className="py-8 space-y-6">
+      {/* Simplified Header like Category Section */}
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-3">
+          <div className="w-1.5 h-8 bg-primary rounded-full" />
+          <h2 className="text-2xl font-black font-headline uppercase">For You</h2>
         </div>
-        <h2 className="text-3xl md:text-4xl font-black font-headline text-primary uppercase tracking-tighter">
-          Discover More
-        </h2>
-        <p className="text-muted-foreground text-xs md:text-sm max-w-lg leading-relaxed">
-          Our specialized recommendation engine has curated these premium gadgets randomly for your unique discovery journey.
-        </p>
+        <Link 
+          href="#" 
+          className="text-primary font-bold text-sm flex items-center gap-1 hover:underline"
+        >
+          View All <ChevronRight size={16} />
+        </Link>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6">
@@ -67,13 +70,13 @@ export function ForYouSection() {
       </div>
 
       {visibleCount < products.length && (
-        <div className="flex justify-center pt-10">
+        <div className="flex justify-center pt-8">
           <Button 
             onClick={handleLoadMore}
             variant="outline" 
-            className="h-14 px-12 border-2 border-primary text-primary hover:bg-primary hover:text-white rounded-xl font-black uppercase tracking-widest text-xs transition-all duration-300 shadow-lg hover:shadow-primary/20"
+            className="h-12 px-10 border-2 border-primary text-primary hover:bg-primary hover:text-white rounded-xl font-bold uppercase tracking-widest text-xs transition-all duration-300 shadow-md"
           >
-            Load More Products
+            Load More
           </Button>
         </div>
       )}
