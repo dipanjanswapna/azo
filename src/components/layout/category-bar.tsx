@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect, useRef } from 'react';
@@ -17,6 +16,7 @@ export function CategoryBar() {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
       
+      // Hide category bar on scroll down, show on scroll up
       if (currentScrollY > lastScrollY && currentScrollY > 100) {
         setIsVisible(false);
       } else {
