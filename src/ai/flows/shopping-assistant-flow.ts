@@ -50,7 +50,7 @@ Guidelines:
 
 Products available:
 {{#each availableProducts}}
-- {{{this.name}}} (ID: {{{this.id}}}): {{{this.description}}}. Category: {{{this.category}}}. Price: \${{{this.price}}}.
+- {{{this.name}}} (ID: {{{this.id}}}): {{{this.description}}}. Category: {{{this.category}}}. Price: \$ {{{this.price}}}.
 {{/each}}
 
 User message: {{{message}}}
