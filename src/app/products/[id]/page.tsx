@@ -22,7 +22,8 @@ import {
   QrCode,
   Camera,
   MessageCircle,
-  Image as ImageIcon
+  Image as ImageIcon,
+  ChevronRight
 } from 'lucide-react';
 import { RecommendationsSection } from '@/components/product/recommendations-section';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -76,8 +77,19 @@ export default function ProductDetailPage() {
 
   return (
     <div className="container mx-auto px-4 py-6 md:py-12 max-w-7xl">
+      {/* Breadcrumb Navigation */}
+      <nav className="flex items-center gap-1.5 md:gap-2 mb-6 md:mb-8 text-[11px] md:text-sm font-medium overflow-x-auto no-scrollbar whitespace-nowrap pb-2">
+        <Link href="/" className="text-muted-foreground hover:text-primary transition-colors">Home</Link>
+        <ChevronRight size={14} className="text-muted-foreground/40 shrink-0" />
+        <Link href={`/categories/${product.motherCategory.toLowerCase()}`} className="text-muted-foreground hover:text-primary transition-colors">{product.motherCategory}</Link>
+        <ChevronRight size={14} className="text-muted-foreground/40 shrink-0" />
+        <Link href={`/categories/${product.category.toLowerCase()}`} className="text-muted-foreground hover:text-primary transition-colors">{product.category}</Link>
+        <ChevronRight size={14} className="text-muted-foreground/40 shrink-0" />
+        <span className="font-bold text-foreground">{product.subCategory}</span>
+      </nav>
+
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 mb-12 md:mb-16">
-        {/* Visual Showcase - Responsive Sizing */}
+        {/* Visual Showcase */}
         <div className="space-y-4 md:space-y-6">
           <div className="aspect-square bg-white rounded-xl overflow-hidden shadow-xl border-4 border-white group relative">
             <img 
@@ -90,7 +102,6 @@ export default function ProductDetailPage() {
             </div>
           </div>
           
-          {/* SKU & QR Display - Compact for Mobile */}
           <div className="bg-primary/5 rounded-xl p-4 md:p-6 flex items-center justify-between border border-primary/10">
             <div className="space-y-0.5 md:space-y-1">
               <p className="text-[9px] md:text-[10px] font-black uppercase text-primary tracking-widest">Active SKU</p>
@@ -110,7 +121,7 @@ export default function ProductDetailPage() {
           </Button>
         </div>
 
-        {/* Product Info - Responsive Typography */}
+        {/* Product Info */}
         <div className="space-y-6 md:space-y-8">
           <div className="space-y-3 md:space-y-4">
             <div className="flex items-center gap-2">
@@ -147,7 +158,7 @@ export default function ProductDetailPage() {
             </div>
           </div>
 
-          {/* Variants - Responsive Buttons */}
+          {/* Variants */}
           {product.variants && product.variants.length > 0 && (
             <div className="space-y-3 md:space-y-4 bg-primary/5 p-4 md:p-6 rounded-xl border border-primary/10">
               <h3 className="text-[10px] font-black uppercase tracking-widest text-primary/60">Select Variant</h3>
@@ -173,7 +184,7 @@ export default function ProductDetailPage() {
             </div>
           )}
 
-          {/* Highlights - Responsive Grid */}
+          {/* Highlights */}
           {product.highlights && (
             <div className="space-y-3 md:space-y-4">
               <h3 className="flex items-center gap-2 font-black text-[10px] md:text-sm uppercase tracking-widest text-primary">
@@ -203,7 +214,7 @@ export default function ProductDetailPage() {
             </div>
           </div>
 
-          {/* Actions - Mobile & Desktop Optimized Pill Design */}
+          {/* Actions */}
           <div className="flex flex-col gap-4">
             <Button 
               onClick={() => addToCart({ ...product, price: currentPrice, id: `${product.id}-${selectedVariant?.sku || 'base'}`, image: mainImage })} 
@@ -221,7 +232,7 @@ export default function ProductDetailPage() {
         </div>
       </div>
 
-      {/* Deep Details Tabs - Responsive Tabs with Scroll */}
+      {/* Deep Details Tabs */}
       <div className="mb-12 md:mb-20">
         <Tabs defaultValue="description" className="w-full">
           <TabsList className="w-full justify-start h-auto p-1 bg-primary/5 rounded-xl border border-primary/10 overflow-x-auto no-scrollbar flex-nowrap">
@@ -231,7 +242,7 @@ export default function ProductDetailPage() {
             <TabsTrigger value="manufacturer" className="shrink-0 px-4 md:px-8 py-2.5 md:py-3 rounded-xl font-black text-[10px] md:text-xs uppercase tracking-widest data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:shadow-sm">Manufacturer</TabsTrigger>
           </TabsList>
           
-          <TabsContent value="description" className="p-5 md:p-8 bg-white border border-primary/10 rounded-xl mt-4 shadow-sm animate-in fade-in slide-in-from-top-2 duration-300">
+          <TabsContent value="description" className="p-5 md:p-8 bg-white border border-primary/10 rounded-xl mt-4 shadow-sm">
             <div className="max-w-3xl space-y-4">
               <h3 className="text-xl md:text-2xl font-black font-headline uppercase tracking-tighter text-primary">Product Description</h3>
               <p className="text-muted-foreground leading-relaxed text-sm md:text-lg">{product.description}</p>
@@ -251,7 +262,7 @@ export default function ProductDetailPage() {
             </div>
           </TabsContent>
 
-          <TabsContent value="specifications" className="p-5 md:p-8 bg-white border border-primary/10 rounded-xl mt-4 shadow-sm animate-in fade-in slide-in-from-top-2 duration-300">
+          <TabsContent value="specifications" className="p-5 md:p-8 bg-white border border-primary/10 rounded-xl mt-4 shadow-sm">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
               {product.specifications?.map((spec, i) => (
                 <div key={i} className="flex items-center justify-between p-3 md:p-4 bg-primary/5 rounded-xl border border-primary/10">
@@ -262,7 +273,7 @@ export default function ProductDetailPage() {
             </div>
           </TabsContent>
 
-          <TabsContent value="warranty" className="p-5 md:p-8 bg-white border border-primary/10 rounded-xl mt-4 shadow-sm animate-in fade-in slide-in-from-top-2 duration-300">
+          <TabsContent value="warranty" className="p-5 md:p-8 bg-white border border-primary/10 rounded-xl mt-4 shadow-sm">
             <div className="flex flex-col md:flex-row items-start gap-4 md:gap-6">
               <div className="p-3 md:p-4 bg-primary/10 text-primary rounded-xl shrink-0">
                 <Shield size={32} className="md:w-10 md:h-10" />
@@ -274,7 +285,7 @@ export default function ProductDetailPage() {
             </div>
           </TabsContent>
 
-          <TabsContent value="manufacturer" className="p-5 md:p-8 bg-white border border-primary/10 rounded-xl mt-4 shadow-sm animate-in fade-in slide-in-from-top-2 duration-300">
+          <TabsContent value="manufacturer" className="p-5 md:p-8 bg-white border border-primary/10 rounded-xl mt-4 shadow-sm">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
               <div className="space-y-4">
                 <div className="flex items-center gap-3">
@@ -295,7 +306,7 @@ export default function ProductDetailPage() {
         </Tabs>
       </div>
 
-      {/* Ratings & Reviews - Responsive Layout */}
+      {/* Ratings & Reviews */}
       <section className="mb-12 md:mb-20">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 md:gap-6 mb-6 md:mb-8">
           <h2 className="text-2xl md:text-3xl font-black font-headline uppercase tracking-tighter text-primary">Ratings & Reviews</h2>
@@ -305,55 +316,18 @@ export default function ProductDetailPage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
-          {/* Summary Dashboard */}
           <div className="space-y-6 md:space-y-8">
-            <div className="bg-white p-6 md:p-8 rounded-xl border border-primary/10 shadow-sm">
-              <div className="text-center space-y-1 md:space-y-2 mb-4 md:mb-6">
-                <p className="text-5xl md:text-6xl font-black text-primary">{product.rating}</p>
-                <div className="flex justify-center text-yellow-500">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} size={18} fill={i < 4 ? "currentColor" : "none"} strokeWidth={i < 4 ? 0 : 2} />
-                  ))}
-                </div>
-                <p className="text-[9px] md:text-xs font-bold text-muted-foreground uppercase tracking-widest">Based on {product.reviewsCount} verified reviews</p>
-              </div>
-              
-              <div className="space-y-2.5 md:space-y-3">
-                {[5, 4, 3, 2, 1].map((stars) => (
-                  <div key={stars} className="flex items-center gap-3 md:gap-4">
-                    <span className="w-2 md:w-3 text-[10px] md:text-xs font-black">{stars}</span>
-                    <Progress value={stars === 5 ? 85 : 10} className="h-1.5 md:h-2 rounded-full" />
-                  </div>
+            <div className="bg-white p-6 md:p-8 rounded-xl border border-primary/10 shadow-sm text-center">
+              <p className="text-5xl md:text-6xl font-black text-primary">{product.rating}</p>
+              <div className="flex justify-center text-yellow-500 mb-2">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star key={i} size={18} fill={i < 4 ? "currentColor" : "none"} strokeWidth={i < 4 ? 0 : 2} />
                 ))}
               </div>
-            </div>
-
-            {/* Post Review Form */}
-            <div className="bg-primary/5 p-5 md:p-6 rounded-xl border border-primary/10 space-y-4">
-              <h3 className="font-black text-[10px] md:text-xs uppercase tracking-widest text-primary">Post Your Review</h3>
-              <div className="flex gap-2">
-                {[1, 2, 3, 4, 5].map(s => (
-                  <Star key={s} size={18} className={cn("cursor-pointer md:w-5 md:h-5", s <= newReview.rating ? "text-yellow-500 fill-current" : "text-neutral-300")} onClick={() => setNewReview({...newReview, rating: s})} />
-                ))}
-              </div>
-              <Textarea 
-                placeholder="Share your experience..." 
-                className="bg-white border-none rounded-xl text-xs md:text-sm min-h-[100px]"
-                value={newReview.comment}
-                onChange={e => setNewReview({...newReview, comment: e.target.value})}
-              />
-              <div className="flex gap-2">
-                <Button variant="outline" className="flex-1 rounded-xl border-primary/20 text-primary text-[10px] md:text-xs h-10 md:h-11">
-                  <Camera size={14} className="mr-1.5 md:mr-2" /> Add Photos
-                </Button>
-                <Button onClick={handlePostReview} className="flex-1 bg-primary hover:bg-primary/90 rounded-xl text-[10px] md:text-xs h-10 md:h-11 font-black uppercase">
-                  Post
-                </Button>
-              </div>
+              <p className="text-[9px] md:text-xs font-bold text-muted-foreground uppercase tracking-widest">Based on {product.reviewsCount} verified reviews</p>
             </div>
           </div>
 
-          {/* Review Feed */}
           <div className="lg:col-span-2 space-y-4 md:space-y-6">
             {product.reviews?.map((review) => (
               <div key={review.id} className="p-5 md:p-8 bg-white border border-primary/10 rounded-xl shadow-sm space-y-3 md:space-y-4">
@@ -373,25 +347,13 @@ export default function ProductDetailPage() {
                     ))}
                   </div>
                 </div>
-                
                 <p className="text-muted-foreground font-medium leading-relaxed text-xs md:text-base">{review.comment}</p>
-
-                {review.images && review.images.length > 0 && (
-                  <div className="flex flex-wrap gap-2 pt-1 md:pt-2">
-                    {review.images.map((img, idx) => (
-                      <div key={idx} className="w-16 h-16 md:w-20 md:h-20 rounded-xl overflow-hidden border border-primary/10 bg-muted">
-                        <img src={img} alt={`Review photo ${idx + 1}`} className="w-full h-full object-cover" />
-                      </div>
-                    ))}
-                  </div>
-                )}
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Recommendations - Fully Responsive Container */}
       <RecommendationsSection />
     </div>
   );

@@ -26,7 +26,9 @@ export interface Product {
   id: string;
   name: string;
   description: string;
-  category: string;
+  motherCategory: string; // e.g., Electronics
+  category: string;       // e.g., Audio
+  subCategory: string;    // e.g., Wireless Headphones
   price: number;
   oldPrice?: number;
   image: string;
@@ -50,7 +52,9 @@ export const PRODUCTS: Product[] = [
     id: '1',
     name: 'Sync Prime Headphones',
     description: 'Experience crystal clear audio with our flagship wireless headphones. Designed for maximum comfort and acoustic precision, the Sync Prime series sets a new standard for portable audio.',
+    motherCategory: 'Electronics',
     category: 'Audio',
+    subCategory: 'Over-Ear Headphones',
     price: 249.99,
     oldPrice: 299.99,
     image: 'https://picsum.photos/seed/headphone/600/600',
@@ -117,7 +121,9 @@ export const PRODUCTS: Product[] = [
     id: '2',
     name: 'SyncWatch Pro 2',
     description: 'The ultimate companion for your fitness journey. Tracks every move, every heartbeat, and keeps you connected to the world.',
+    motherCategory: 'Electronics',
     category: 'Wearables',
+    subCategory: 'Smart Watches',
     price: 159.99,
     oldPrice: 199.99,
     image: 'https://picsum.photos/seed/watch/600/600',
