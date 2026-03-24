@@ -64,9 +64,9 @@ export default function CategoryShopPage() {
 
           {filteredProducts.length > 0 ? (
             <>
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
-                {/* Simulated 32 products for layout demonstration */}
-                {Array.from({ length: Math.min(32, filteredProducts.length * 8) }).map((_, i) => (
+              {/* Responsive Grid: 2 cols on mobile, 4 cols on desktop */}
+              <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+                {Array.from({ length: 32 }).map((_, i) => (
                   <ProductCard 
                     key={`${filteredProducts[i % filteredProducts.length].id}-${i}`} 
                     product={filteredProducts[i % filteredProducts.length]} 
@@ -74,9 +74,9 @@ export default function CategoryShopPage() {
                 ))}
               </div>
 
-              {/* Professional Pagination Footer */}
+              {/* Pagination block */}
               <div className="pt-16 pb-8 border-t flex flex-col items-center gap-6">
-                <div className="flex items-center gap-1.5 md:gap-3">
+                <div className="flex flex-wrap items-center justify-center gap-1.5 md:gap-3">
                   <Button 
                     variant="outline" 
                     size="sm"
@@ -94,7 +94,7 @@ export default function CategoryShopPage() {
                         variant={currentPage === p ? "default" : "ghost"}
                         size="sm"
                         className={cn(
-                          "w-9 h-9 rounded-xl font-black text-xs transition-all",
+                          "w-9 h-9 min-w-[36px] rounded-xl font-black text-xs transition-all",
                           currentPage === p ? "bg-primary text-white shadow-lg" : "text-muted-foreground hover:text-primary"
                         )}
                         onClick={() => setCurrentPage(p)}
@@ -102,8 +102,8 @@ export default function CategoryShopPage() {
                         {p}
                       </Button>
                     ))}
-                    <span className="px-2 text-muted-foreground">...</span>
-                    <Button variant="ghost" size="sm" className="w-9 h-9 rounded-xl font-black text-xs text-muted-foreground">166</Button>
+                    <span className="px-1 text-muted-foreground">...</span>
+                    <Button variant="ghost" size="sm" className="w-10 h-9 rounded-xl font-black text-xs text-muted-foreground">166</Button>
                   </div>
 
                   <Button 

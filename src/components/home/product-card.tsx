@@ -31,15 +31,15 @@ export function ProductCard({ product }: { product: Product }) {
 
       <CardContent className="p-3 flex-1 flex flex-col justify-between gap-1">
         <div className="space-y-0.5">
-          {/* Rating and Stock */}
+          {/* Rating and Stock - Matches Screenshot */}
           <div className="flex items-center justify-between mb-0.5">
             <div className="flex items-center gap-1 text-yellow-500">
               <Star size={10} fill="currentColor" />
               <span className="text-[10px] font-bold text-foreground">{product.rating}</span>
             </div>
             {product.stock !== undefined && (
-              <span className="text-[9px] font-bold text-primary/60 uppercase tracking-tighter">
-                {product.stock} Left
+              <span className="text-[9px] font-black text-primary uppercase tracking-tighter">
+                {product.stock} LEFT
               </span>
             )}
           </div>
@@ -49,12 +49,12 @@ export function ProductCard({ product }: { product: Product }) {
           </h3>
         </div>
         
-        {/* Pricing & Add Button */}
+        {/* Pricing & Add Button - Matches Screenshot Layout */}
         <div className="flex items-center justify-between gap-2 mt-2">
-          <div className="flex flex-col">
+          <div className="flex flex-col leading-tight">
             <span className="text-sm md:text-base font-black text-primary">${product.price}</span>
             {product.oldPrice && (
-              <span className="text-[10px] text-muted-foreground line-through">
+              <span className="text-[10px] text-muted-foreground line-through font-bold">
                 ${product.oldPrice}
               </span>
             )}
@@ -62,9 +62,9 @@ export function ProductCard({ product }: { product: Product }) {
           <Button 
             onClick={() => addToCart(product)} 
             size="icon"
-            className="h-8 w-8 rounded-lg bg-primary hover:bg-primary/90 text-white shadow-sm"
+            className="h-8 w-8 rounded-lg bg-primary hover:bg-primary/90 text-white shadow-sm shrink-0"
           >
-            <Plus size={16} />
+            <Plus size={16} strokeWidth={3} />
           </Button>
         </div>
       </CardContent>

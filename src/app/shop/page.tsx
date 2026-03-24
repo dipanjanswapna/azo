@@ -14,7 +14,7 @@ import { cn } from '@/lib/utils';
 export default function ShopPage() {
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 32;
-  const totalPages = Math.ceil(PRODUCTS.length / itemsPerPage) || 166; // Simulated 166 pages for prototype
+  const totalPages = 166; // Simulated for prototype
 
   return (
     <div className="balanced-container py-8 md:py-12">
@@ -49,23 +49,23 @@ export default function ShopPage() {
                 </Button>
               </SheetTrigger>
               <SheetContent side="left" className="p-0 w-[280px]">
-                <FilterSidebar onClose={() => {}} onFilterChange={(f) => console.log('Auto-apply:', f)} />
+                <FilterSidebar onFilterChange={(f) => console.log('Auto-apply:', f)} />
               </SheetContent>
             </Sheet>
           </div>
 
-          {/* Grid - 4 Columns on Desktop */}
+          {/* Grid - 4 Columns on Desktop, 2 Columns on Mobile (Matches Reference) */}
           <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
-            {/* Show 32 products (simulated expanded list for prototype) */}
+            {/* Show 32 products (simulated expanded list) */}
             {Array.from({ length: 32 }).map((_, i) => {
               const product = PRODUCTS[i % PRODUCTS.length];
               return <ProductCard key={`${product.id}-${i}`} product={product} />;
             })}
           </div>
 
-          {/* Professional Pagination Footer */}
+          {/* Professional Pagination Footer - Fully Responsive */}
           <div className="pt-16 pb-8 border-t flex flex-col items-center gap-6">
-            <div className="flex items-center gap-1.5 md:gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-1.5 md:gap-3">
               <Button 
                 variant="outline" 
                 size="sm"
@@ -76,14 +76,14 @@ export default function ShopPage() {
                 <ChevronLeft size={14} className="mr-1" /> Previous
               </Button>
 
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-1 overflow-x-auto no-scrollbar max-w-[200px] sm:max-w-none">
                 {[1, 2, 3, 4, 5].map(p => (
                   <Button
                     key={p}
                     variant={currentPage === p ? "default" : "ghost"}
                     size="sm"
                     className={cn(
-                      "w-9 h-9 rounded-xl font-black text-xs transition-all",
+                      "w-9 h-9 min-w-[36px] rounded-xl font-black text-xs transition-all",
                       currentPage === p ? "bg-primary text-white shadow-lg" : "text-muted-foreground hover:text-primary"
                     )}
                     onClick={() => setCurrentPage(p)}
@@ -91,8 +91,15 @@ export default function ShopPage() {
                     {p}
                   </Button>
                 ))}
-                <span className="px-2 text-muted-foreground">...</span>
-                <Button variant="ghost" size="sm" className="w-9 h-9 rounded-xl font-black text-xs text-muted-foreground" onClick={() => setCurrentPage(166)}>166</Button>
+                <span className="px-1 text-muted-foreground">...</span>
+                <Button 
+                  variant="ghost" 
+                  size="sm" 
+                  className="w-10 h-9 min-w-[40px] rounded-xl font-black text-xs text-muted-foreground" 
+                  onClick={() => setCurrentPage(166)}
+                >
+                  166
+                </Button>
               </div>
 
               <Button 
