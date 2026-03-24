@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, LayoutGrid, ShoppingCart, Heart, User } from 'lucide-react';
+import { Home, LayoutGrid, Store, Heart, User } from 'lucide-react';
 import { useCart } from '@/app/lib/cart-context';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
@@ -15,7 +15,7 @@ export function BottomNav() {
   const navItems = [
     { label: 'Home', icon: Home, href: '/' },
     { label: 'Categories', icon: LayoutGrid, href: '#' },
-    { label: 'Cart', icon: ShoppingCart, href: '/checkout', badge: totalItems },
+    { label: 'Shop', icon: Store, href: '/shop' },
     { label: 'Wishlist', icon: Heart, href: '#' },
     { label: 'Account', icon: User, href: '#' },
   ];
@@ -42,13 +42,6 @@ export function BottomNav() {
                   strokeWidth={isActive ? 2.5 : 2}
                   className={cn("transition-transform duration-300", isActive && "scale-110")}
                 />
-                {item.badge !== undefined && item.badge > 0 && (
-                  <Badge 
-                    className="absolute -top-2 -right-3 px-1.5 min-w-[18px] h-4.5 flex items-center justify-center bg-primary text-white border-2 border-white text-[10px] animate-in zoom-in-50 duration-300"
-                  >
-                    {item.badge > 99 ? '99+' : item.badge}
-                  </Badge>
-                )}
               </div>
               <span className={cn(
                 "text-[10px] font-bold tracking-tight uppercase transition-all duration-300",

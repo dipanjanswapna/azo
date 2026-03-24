@@ -27,6 +27,10 @@ export function FilterSidebar({ onClose, className }: FilterSidebarProps) {
       items: ['Audio', 'Wearables', 'Laptop', 'Monitor', 'Gaming']
     },
     {
+      title: 'Sub Category',
+      items: ['Over-Ear', 'Ultrabook', 'Smartwatch', '4K Display', 'Mechanical']
+    },
+    {
       title: 'Brand',
       items: ['Sony', 'Samsung', 'Apple', 'LG', 'Logitech', 'Razer']
     },
@@ -42,9 +46,10 @@ export function FilterSidebar({ onClose, className }: FilterSidebarProps) {
 
   return (
     <div className={cn("flex flex-col h-full bg-white md:bg-transparent", className)}>
+      {/* Mobile Header */}
       <div className="flex items-center justify-between p-4 md:hidden border-b">
         <h2 className="text-lg font-black uppercase tracking-tighter flex items-center gap-2">
-          <Filter size={18} className="text-primary" /> Filter
+          <Filter size={18} className="text-primary" /> Filter Options
         </h2>
         <Button variant="ghost" size="icon" onClick={onClose} className="rounded-full">
           <X size={20} />
@@ -74,6 +79,7 @@ export function FilterSidebar({ onClose, className }: FilterSidebarProps) {
             </AccordionItem>
           ))}
 
+          {/* Price Range Slider */}
           <AccordionItem value="Price Range" className="border-none py-1">
             <AccordionTrigger className="hover:no-underline hover:text-primary py-3">
               <span className="text-xs font-black uppercase tracking-widest">Price Range</span>
@@ -99,6 +105,7 @@ export function FilterSidebar({ onClose, className }: FilterSidebarProps) {
         </Accordion>
       </div>
 
+      {/* Action Buttons */}
       <div className="p-4 border-t md:border-none md:pt-6 space-y-2 mt-auto md:mt-0">
         <Button className="w-full bg-primary hover:bg-primary/90 text-white font-black rounded-full h-11 uppercase tracking-widest text-[10px] shadow-lg shadow-primary/20">
           Apply Filters

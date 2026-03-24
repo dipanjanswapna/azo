@@ -62,7 +62,6 @@ export function Header() {
               </SheetHeader>
               
               <Tabs defaultValue="menu" className="flex-1 flex flex-col overflow-hidden">
-                {/* Drawer Tabs */}
                 <TabsList className="grid w-full grid-cols-2 rounded-none bg-muted/50 p-0 h-12 border-b">
                   <TabsTrigger 
                     value="menu" 
@@ -78,11 +77,14 @@ export function Header() {
                   </TabsTrigger>
                 </TabsList>
 
-                {/* Main Menu Tab */}
                 <TabsContent value="menu" className="flex-1 overflow-y-auto p-6 m-0 no-scrollbar">
                   <nav className="flex flex-col gap-4">
                     <Link href="/" className="text-lg font-bold hover:text-primary transition-colors flex items-center justify-between group">
                       Home
+                      <ChevronRight size={18} className="opacity-0 group-hover:opacity-100 transition-all text-primary" />
+                    </Link>
+                    <Link href="/shop" className="text-lg font-bold hover:text-primary transition-colors flex items-center justify-between group">
+                      Shop
                       <ChevronRight size={18} className="opacity-0 group-hover:opacity-100 transition-all text-primary" />
                     </Link>
                     <Link href="#" className="text-lg font-bold hover:text-primary transition-colors flex items-center justify-between group">
@@ -91,10 +93,6 @@ export function Header() {
                     </Link>
                     <Link href="#" className="text-lg font-bold hover:text-primary transition-colors flex items-center justify-between group">
                       Flash Deals
-                      <ChevronRight size={18} className="opacity-0 group-hover:opacity-100 transition-all text-primary" />
-                    </Link>
-                    <Link href="#" className="text-lg font-bold hover:text-primary transition-colors flex items-center justify-between group">
-                      Support
                       <ChevronRight size={18} className="opacity-0 group-hover:opacity-100 transition-all text-primary" />
                     </Link>
                     
@@ -108,35 +106,10 @@ export function Header() {
                         My Orders
                         <ChevronRight size={18} className="opacity-0 group-hover:opacity-100 transition-all text-primary" />
                       </Link>
-                      <Link href="#" className="text-lg font-bold hover:text-primary transition-colors flex items-center justify-between group">
-                        Wishlist
-                        <ChevronRight size={18} className="opacity-0 group-hover:opacity-100 transition-all text-primary" />
-                      </Link>
-                    </div>
-
-                    <div className="pt-8 border-t space-y-4 pb-8">
-                      <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest">More</p>
-                      <Link href="#" className="text-lg font-bold hover:text-primary transition-colors flex items-center gap-3 group">
-                        <Store size={20} className="text-primary" />
-                        <span>Become a Seller</span>
-                      </Link>
-                      <Link href="#" className="text-lg font-bold hover:text-primary transition-colors flex items-center gap-3 group">
-                        <BellRing size={20} className="text-primary" />
-                        <span>Notifications</span>
-                      </Link>
-                      <Link href="#" className="text-lg font-bold hover:text-primary transition-colors flex items-center gap-3 group">
-                        <Headset size={20} className="text-primary" />
-                        <span>Customer Care</span>
-                      </Link>
-                      <Link href="#" className="text-lg font-bold hover:text-primary transition-colors flex items-center gap-3 group">
-                        <Presentation size={20} className="text-primary" />
-                        <span>Advertise</span>
-                      </Link>
                     </div>
                   </nav>
                 </TabsContent>
 
-                {/* Categories Tab (Accordion) */}
                 <TabsContent value="categories" className="flex-1 overflow-y-auto p-6 m-0 no-scrollbar">
                   <Accordion type="single" collapsible className="w-full">
                     {CATEGORIES.map((cat) => (
@@ -145,21 +118,20 @@ export function Header() {
                           {cat.name}
                         </AccordionTrigger>
                         <AccordionContent className="pb-4 pl-4 border-l-2 border-primary/10 ml-1">
-                          {cat.subCategories ? (
+                          <Link href={`/shop/${cat.slug}`} className="text-xs font-black uppercase text-primary py-2 block mb-2">View All {cat.name}</Link>
+                          {cat.subCategories && (
                             <div className="space-y-4 pt-2">
                               {cat.subCategories.map((sub, idx) => (
                                 <div key={idx} className="space-y-2">
                                   <p className="text-[10px] font-black uppercase opacity-60 text-primary">{sub.title}</p>
                                   <div className="flex flex-col gap-1">
                                     {sub.items.map((item, itemIdx) => (
-                                      <Link key={itemIdx} href="#" className="text-xs hover:text-primary py-2 block border-b border-muted/30 last:border-none">{item}</Link>
+                                      <Link key={itemIdx} href={`/shop/${cat.slug}`} className="text-xs hover:text-primary py-2 block border-b border-muted/30 last:border-none">{item}</Link>
                                     ))}
                                   </div>
                                 </div>
                               ))}
                             </div>
-                          ) : (
-                            <Link href="#" className="text-xs hover:text-primary py-2 block">View All {cat.name}</Link>
                           )}
                         </AccordionContent>
                       </AccordionItem>
@@ -171,10 +143,10 @@ export function Header() {
           </Sheet>
         </div>
 
-        {/* Desktop Navigation (Left-aligned) */}
+        {/* Desktop Navigation */}
         <nav className="hidden md:flex flex-1 items-center gap-6 text-sm font-medium">
           <Link href="/" className="hover:text-primary transition-colors font-bold uppercase tracking-tight text-xs">Home</Link>
-          <Link href="#" className="hover:text-primary transition-colors font-bold uppercase tracking-tight text-xs">Shop</Link>
+          <Link href="/shop" className="hover:text-primary transition-colors font-bold uppercase tracking-tight text-xs">Shop</Link>
           
           <DropdownMenu>
             <DropdownMenuTrigger className="flex items-center gap-1 hover:text-primary transition-colors font-bold uppercase tracking-tight text-xs outline-none group">
@@ -209,7 +181,7 @@ export function Header() {
           </DropdownMenu>
         </nav>
 
-        {/* CENTER: Logo (Text Only) */}
+        {/* Logo */}
         <div className="flex-none flex justify-center">
           <Link href="/" className="group">
             <span className="font-headline font-black text-xl md:text-2xl text-primary tracking-tighter uppercase transition-transform group-hover:scale-105 inline-block">
@@ -218,7 +190,7 @@ export function Header() {
           </Link>
         </div>
 
-        {/* RIGHT: Actions */}
+        {/* Actions */}
         <div className="flex-1 flex items-center justify-end gap-1 md:gap-3">
           <Button variant="ghost" size="icon" className="hidden sm:flex">
             <Heart size={20} className="text-primary" />
@@ -242,7 +214,7 @@ export function Header() {
             <SheetContent className="w-full sm:max-w-md flex flex-col p-0">
               <div className="p-6 border-b">
                 <SheetHeader>
-                  <SheetTitle className="flex items-center gap-2 text-2xl text-primary">
+                  <SheetTitle className="flex items-center gap-2 text-2xl text-primary uppercase font-black">
                     <ShoppingCart /> Your Cart
                   </SheetTitle>
                 </SheetHeader>
@@ -254,25 +226,25 @@ export function Header() {
                     <div className="bg-secondary p-6 rounded-full text-primary/40">
                       <ShoppingCart size={48} />
                     </div>
-                    <p className="text-muted-foreground">Your cart is empty.</p>
-                    <Button asChild variant="outline" className="border-primary text-primary"><Link href="/">Shop Now</Link></Button>
+                    <p className="text-muted-foreground font-bold">Your cart is empty.</p>
+                    <Button asChild variant="outline" className="border-primary text-primary rounded-xl px-8"><Link href="/shop">Go Shopping</Link></Button>
                   </div>
                 ) : (
                   cart.map(item => (
-                    <div key={item.id} className="flex gap-4">
-                      <div className="h-16 w-16 shrink-0 rounded-xl bg-secondary overflow-hidden">
+                    <div key={item.id} className="flex gap-4 p-3 bg-primary/5 rounded-xl border border-primary/10">
+                      <div className="h-16 w-16 shrink-0 rounded-xl bg-white overflow-hidden shadow-sm">
                         <img src={item.image} alt={item.name} className="h-full w-full object-cover" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <h4 className="font-semibold text-sm truncate">{item.name}</h4>
-                        <p className="text-primary font-bold text-xs">${item.price}</p>
-                        <div className="flex items-center gap-2 mt-1">
-                          <button onClick={() => updateQuantity(item.id, -1)} className="w-6 h-6 rounded-full border border-primary text-primary flex items-center justify-center">-</button>
-                          <span className="text-xs">{item.quantity}</span>
-                          <button onClick={() => updateQuantity(item.id, 1)} className="w-6 h-6 rounded-full border border-primary text-primary flex items-center justify-center">+</button>
+                        <h4 className="font-bold text-sm truncate uppercase tracking-tighter">{item.name}</h4>
+                        <p className="text-primary font-black text-sm">${item.price}</p>
+                        <div className="flex items-center gap-2 mt-2">
+                          <button onClick={() => updateQuantity(item.id, -1)} className="w-6 h-6 rounded-lg bg-white border border-primary/20 text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors">-</button>
+                          <span className="text-xs font-black w-4 text-center">{item.quantity}</span>
+                          <button onClick={() => updateQuantity(item.id, 1)} className="w-6 h-6 rounded-lg bg-white border border-primary/20 text-primary flex items-center justify-center hover:bg-primary hover:text-white transition-colors">+</button>
                         </div>
                       </div>
-                      <Button variant="ghost" size="icon" className="text-destructive h-8 w-8" onClick={() => removeFromCart(item.id)}>
+                      <Button variant="ghost" size="icon" className="text-destructive h-8 w-8 hover:bg-destructive/10" onClick={() => removeFromCart(item.id)}>
                         <X size={16} />
                       </Button>
                     </div>
@@ -281,13 +253,13 @@ export function Header() {
               </div>
 
               {cart.length > 0 && (
-                <div className="p-6 bg-secondary/50 border-t space-y-4">
-                  <div className="flex justify-between items-center">
-                    <span className="text-muted-foreground font-medium">Total</span>
-                    <span className="font-bold text-xl text-primary">${totalPrice.toFixed(2)}</span>
+                <div className="p-6 bg-white border-t space-y-4 shadow-[0_-10px_40px_rgba(0,0,0,0.05)]">
+                  <div className="flex justify-between items-center px-2">
+                    <span className="text-muted-foreground font-black uppercase tracking-widest text-[10px]">Total Payable</span>
+                    <span className="font-black text-2xl text-primary">${totalPrice.toFixed(2)}</span>
                   </div>
-                  <Button asChild className="w-full h-12 bg-primary hover:bg-primary/90 text-white font-bold rounded-xl">
-                    <Link href="/checkout">Checkout</Link>
+                  <Button asChild className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-black rounded-xl uppercase tracking-widest text-sm shadow-lg shadow-primary/20">
+                    <Link href="/checkout">Proceed to Checkout</Link>
                   </Button>
                 </div>
               )}
@@ -298,18 +270,17 @@ export function Header() {
 
       {/* Mobile Search Overlay */}
       {isSearchOpen && (
-        <div className="absolute top-full left-0 w-full bg-white p-4 shadow-md animate-in slide-in-from-top-2">
+        <div className="absolute top-full left-0 w-full bg-white p-4 shadow-xl border-b animate-in slide-in-from-top-2">
           <div className="balanced-container relative">
             <Input 
-              placeholder="Search for gadgets..." 
+              placeholder="Search for premium gadgets..." 
               autoFocus
-              className="pl-10 h-11 bg-secondary border-none rounded-xl"
+              className="pl-12 h-12 bg-primary/5 border-primary/10 rounded-full focus-visible:ring-primary font-bold"
             />
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-primary" size={18} />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-primary" size={20} />
           </div>
         </div>
       )}
     </header>
   );
 }
-
