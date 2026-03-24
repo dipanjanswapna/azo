@@ -18,7 +18,7 @@ export function FilterSidebar({ onClose, className, onFilterChange }: FilterSide
   const [priceRange, setPriceRange] = useState([0, 2000]);
   const [selectedFilters, setSelectedFilters] = useState<Record<string, string[]>>({});
 
-  // Auto-apply logic: trigger callback whenever local state changes
+  // Auto-apply filters when state changes
   useEffect(() => {
     if (onFilterChange) {
       onFilterChange({ priceRange, selectedFilters });
@@ -41,35 +41,16 @@ export function FilterSidebar({ onClose, className, onFilterChange }: FilterSide
   };
 
   const sections = [
-    {
-      title: 'Mother Category',
-      items: ['Electronics', 'Computing', 'Office', 'Gadget']
-    },
-    {
-      title: 'Categories',
-      items: ['Audio', 'Wearables', 'Laptop', 'Monitor', 'Gaming']
-    },
-    {
-      title: 'Sub Category',
-      items: ['Over-Ear', 'Ultrabook', 'Smartwatch', '4K Display', 'Mechanical']
-    },
-    {
-      title: 'Brand',
-      items: ['Sony', 'Samsung', 'Apple', 'LG', 'Logitech', 'Razer']
-    },
-    {
-      title: 'Color',
-      items: ['Black', 'Silver', 'White', 'Space Gray', 'Rose Gold']
-    },
-    {
-      title: 'Discount Range',
-      items: ['10% and above', '20% and above', '30% and above', '50% and above']
-    }
+    { title: 'Mother Category', items: ['Electronics', 'Computing', 'Office', 'Gadget'] },
+    { title: 'Categories', items: ['Audio', 'Wearables', 'Laptop', 'Monitor', 'Gaming'] },
+    { title: 'Sub Category', items: ['Over-Ear', 'Ultrabook', 'Smartwatch', '4K Display', 'Mechanical'] },
+    { title: 'Brand', items: ['Sony', 'Samsung', 'Apple', 'LG', 'Logitech', 'Razer'] },
+    { title: 'Color', items: ['Black', 'Silver', 'White', 'Space Gray', 'Rose Gold'] },
+    { title: 'Discount Range', items: ['10% and above', '20% and above', '30% and above', '50% and above'] }
   ];
 
   return (
     <div className={cn("flex flex-col h-full bg-white md:bg-transparent", className)}>
-      {/* Mobile Header */}
       <div className="flex items-center justify-between p-4 md:hidden border-b">
         <h2 className="text-lg font-black uppercase tracking-tighter flex items-center gap-2 text-primary">
           <Filter size={18} /> Filters
@@ -80,7 +61,6 @@ export function FilterSidebar({ onClose, className, onFilterChange }: FilterSide
       </div>
 
       <div className="flex-1 overflow-y-auto p-4 md:p-0 space-y-4 no-scrollbar">
-        {/* Reset All (Visible on Desktop) */}
         <div className="hidden md:flex justify-end mb-2">
           <Button 
             variant="ghost" 
@@ -107,10 +87,7 @@ export function FilterSidebar({ onClose, className, onFilterChange }: FilterSide
                       checked={(selectedFilters[section.title] || []).includes(item)}
                       onCheckedChange={() => handleCheckboxChange(section.title, item)}
                     />
-                    <label 
-                      htmlFor={`${section.title}-${item}`} 
-                      className="text-[10px] font-bold leading-none cursor-pointer group-hover:text-primary transition-colors text-muted-foreground"
-                    >
+                    <label htmlFor={`${section.title}-${item}`} className="text-[10px] font-bold leading-none cursor-pointer group-hover:text-primary transition-colors text-muted-foreground">
                       {item}
                     </label>
                   </div>
@@ -119,41 +96,19 @@ export function FilterSidebar({ onClose, className, onFilterChange }: FilterSide
             </AccordionItem>
           ))}
 
-          {/* Price Range Slider */}
           <AccordionItem value="Price Range" className="border-none py-0.5">
             <AccordionTrigger className="hover:no-underline hover:text-primary py-2.5">
               <span className="text-[10px] font-black uppercase tracking-widest">Price Range</span>
             </AccordionTrigger>
             <AccordionContent className="space-y-4 pt-4 px-1">
-              <Slider 
-                value={priceRange} 
-                max={5000} 
-                step={50} 
-                onValueChange={setPriceRange}
-                className="text-primary"
-              />
-              <div className="flex items-center justify-between">
-                <div className="bg-primary/5 border px-2 py-1 rounded-lg text-[9px] font-black">
-                  ${priceRange[0]}
-                </div>
-                <div className="bg-primary/5 border px-2 py-1 rounded-lg text-[9px] font-black">
-                  ${priceRange[1]}
-                </div>
+              <Slider value={priceRange} max={5000} step={50} onValueChange={setPriceRange} />
+              <div className="flex items-center justify-between text-[9px] font-black">
+                <div className="bg-primary/5 border px-2 py-1 rounded-lg">${priceRange[0]}</div>
+                <div className="bg-primary/5 border px-2 py-1 rounded-lg">${priceRange[1]}</div>
               </div>
             </AccordionContent>
           </AccordionItem>
         </Accordion>
-      </div>
-
-      {/* Mobile Only Reset Button */}
-      <div className="p-4 border-t md:hidden">
-        <Button 
-          variant="outline" 
-          onClick={handleReset}
-          className="w-full border-primary/20 text-primary font-black rounded-full h-10 uppercase tracking-widest text-[10px]"
-        >
-          Reset All
-        </Button>
       </div>
     </div>
   );
