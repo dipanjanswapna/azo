@@ -19,6 +19,23 @@
       },
       "required": ["id", "name", "price", "category"]
     },
+    "Banner": {
+      "title": "Banner",
+      "description": "Marketing banner for the hero carousel",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "image_desktop": { "type": "string" },
+        "image_mobile": { "type": "string" },
+        "redirect_url": { "type": "string" },
+        "priority": { "type": "number" },
+        "active": { "type": "boolean" },
+        "start_date": { "type": "string", "format": "date-time" },
+        "end_date": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "image_desktop", "image_mobile", "redirect_url"]
+    },
     "CartItem": {
       "title": "Cart Item",
       "description": "An item in a user's shopping cart",
@@ -56,6 +73,10 @@
     "/products/{productId}": {
       "schema": "Product",
       "description": "Collection of available products"
+    },
+    "/banners/{bannerId}": {
+      "schema": "Banner",
+      "description": "Marketing campaign banners"
     },
     "/users/{userId}/cart": {
       "schema": "CartItem",
