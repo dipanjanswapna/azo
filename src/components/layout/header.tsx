@@ -44,7 +44,7 @@ export function Header() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-white shadow-sm">
+    <header className="sticky top-0 z-[70] w-full border-b bg-white shadow-sm">
       <div className="balanced-container h-16 flex items-center justify-between gap-4">
         {/* Left Side: Mobile Menu */}
         <div className="flex-1 md:hidden">
@@ -157,32 +157,26 @@ export function Header() {
           <Link href="#" className="hover:text-primary transition-colors font-bold uppercase tracking-tight text-xs">Shop</Link>
           
           <DropdownMenu>
-            <DropdownMenuTrigger className="flex items-center gap-1 hover:text-primary transition-colors font-bold uppercase tracking-tight text-xs outline-none">
-              More <ChevronDown size={14} className="text-muted-foreground" />
+            <DropdownMenuTrigger className="flex items-center gap-1 hover:text-primary transition-colors font-bold uppercase tracking-tight text-xs outline-none group">
+              More <ChevronDown size={14} className="text-muted-foreground transition-transform group-data-[state=open]:rotate-180" />
             </DropdownMenuTrigger>
-            <DropdownMenuContent className="w-56 p-2 rounded-xl border shadow-xl">
+            <DropdownMenuContent className="w-64 p-2 rounded-xl border shadow-2xl z-[110] animate-in fade-in slide-in-from-top-2 duration-200">
               <DropdownMenuItem asChild>
-                <Link href="#" className="flex items-center gap-3 py-3 px-3 cursor-pointer group">
-                  <Store size={18} className="text-primary" />
-                  <span className="font-medium">Become a Seller</span>
+                <Link href="#" className="flex items-center gap-4 py-4 px-3 cursor-pointer group hover:bg-primary/5 rounded-lg transition-colors">
+                  <BellRing size={20} className="text-primary" />
+                  <span className="font-semibold text-sm">Notification Settings</span>
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
-                <Link href="#" className="flex items-center gap-3 py-3 px-3 cursor-pointer group">
-                  <BellRing size={18} className="text-primary" />
-                  <span className="font-medium">Notification Settings</span>
+                <Link href="#" className="flex items-center gap-4 py-4 px-3 cursor-pointer group hover:bg-primary/5 rounded-lg transition-colors">
+                  <Headset size={20} className="text-primary" />
+                  <span className="font-semibold text-sm">24x7 Customer Care</span>
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild>
-                <Link href="#" className="flex items-center gap-3 py-3 px-3 cursor-pointer group">
-                  <Headset size={18} className="text-primary" />
-                  <span className="font-medium">24x7 Customer Care</span>
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild>
-                <Link href="#" className="flex items-center gap-3 py-3 px-3 cursor-pointer group">
-                  <Presentation size={18} className="text-primary" />
-                  <span className="font-medium">Advertise</span>
+                <Link href="#" className="flex items-center gap-4 py-4 px-3 cursor-pointer group hover:bg-primary/5 rounded-lg transition-colors">
+                  <Presentation size={20} className="text-primary" />
+                  <span className="font-semibold text-sm">Advertise</span>
                 </Link>
               </DropdownMenuItem>
             </DropdownMenuContent>
