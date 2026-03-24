@@ -1,4 +1,3 @@
-
 import type { Metadata } from 'next';
 import './globals.css';
 import { CartProvider } from './lib/cart-context';
@@ -7,6 +6,7 @@ import { CategoryBar } from '@/components/layout/category-bar';
 import { Footer } from '@/components/layout/footer';
 import { BottomNav } from '@/components/layout/bottom-nav';
 import { Toaster } from '@/components/ui/toaster';
+import { ChatBot } from '@/components/ai/chat-bot';
 
 export const metadata: Metadata = {
   title: 'ShopSync v2.0 | Simple & Accessible',
@@ -35,6 +35,7 @@ export default function RootLayout({
           </main>
           <BottomNav />
           <Footer />
+          <ChatBot />
           <Toaster />
         </CartProvider>
       </body>
