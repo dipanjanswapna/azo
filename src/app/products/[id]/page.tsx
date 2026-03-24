@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useParams } from 'next/navigation';
@@ -72,9 +73,9 @@ export default function ProductDetailPage() {
           <div className="bg-primary/5 rounded-2xl p-6 flex items-center justify-between border border-primary/10">
             <div className="space-y-1">
               <p className="text-[10px] font-black uppercase text-primary tracking-widest">Active SKU</p>
-              <h4 className="text-lg font-black font-headline">{selectedVariant?.sku || product.baseSku}</h4>
+              <h4 className="text-lg font-black font-headline text-primary">{selectedVariant?.sku || product.baseSku}</h4>
             </div>
-            <div className="bg-white p-3 rounded-xl shadow-md">
+            <div className="bg-white p-3 rounded-xl shadow-md border border-primary/10">
               <QrCode size={48} className="text-primary" />
             </div>
           </div>
@@ -90,7 +91,7 @@ export default function ProductDetailPage() {
         <div className="space-y-8">
           <div className="space-y-4">
             <div className="flex items-center gap-2">
-              <Badge className="bg-primary text-white uppercase font-black px-3 py-1 rounded-full text-[10px] tracking-widest">
+              <Badge className="bg-primary text-white uppercase font-black px-3 py-1 rounded-full text-[10px] tracking-widest border-none">
                 {product.category}
               </Badge>
               {product.stock && product.stock < 10 && (
@@ -100,7 +101,7 @@ export default function ProductDetailPage() {
               )}
             </div>
             
-            <h1 className="text-4xl md:text-5xl font-black font-headline tracking-tighter uppercase leading-none">
+            <h1 className="text-4xl md:text-5xl font-black font-headline tracking-tighter uppercase leading-none text-primary">
               {product.name}
             </h1>
 
@@ -123,8 +124,8 @@ export default function ProductDetailPage() {
 
           {/* Variants */}
           {product.variants && product.variants.length > 0 && (
-            <div className="space-y-4 bg-muted/30 p-6 rounded-2xl border">
-              <h3 className="text-xs font-black uppercase tracking-widest text-muted-foreground">Select Variant</h3>
+            <div className="space-y-4 bg-primary/5 p-6 rounded-2xl border border-primary/10">
+              <h3 className="text-xs font-black uppercase tracking-widest text-primary/60">Select Variant</h3>
               <div className="flex flex-wrap gap-3">
                 {product.variants.map((v) => (
                   <button
@@ -134,7 +135,7 @@ export default function ProductDetailPage() {
                       "px-4 py-2.5 rounded-xl border-2 text-xs font-bold transition-all",
                       selectedVariant?.sku === v.sku 
                         ? "border-primary bg-primary text-white shadow-lg scale-105" 
-                        : "border-white bg-white hover:border-primary/50"
+                        : "border-white bg-white hover:border-primary/50 text-neutral-600"
                     )}
                   >
                     {v.color && `${v.color} `}
@@ -150,12 +151,12 @@ export default function ProductDetailPage() {
           {/* Highlights */}
           {product.highlights && (
             <div className="space-y-4">
-              <h3 className="flex items-center gap-2 font-black text-sm uppercase tracking-widest">
+              <h3 className="flex items-center gap-2 font-black text-sm uppercase tracking-widest text-primary">
                 <Info size={16} className="text-primary" /> Key Highlights
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {product.highlights.map((h, i) => (
-                  <div key={i} className="flex items-center gap-3 p-3 bg-white border rounded-xl shadow-sm">
+                  <div key={i} className="flex items-center gap-3 p-3 bg-white border border-primary/10 rounded-xl shadow-sm">
                     <div className="p-1 bg-primary/10 text-primary rounded-full">
                       <Check size={12} strokeWidth={4} />
                     </div>
@@ -167,12 +168,12 @@ export default function ProductDetailPage() {
           )}
 
           {/* Delivery Details */}
-          <div className="p-4 bg-green-50 border border-green-100 rounded-xl flex items-center gap-4">
-            <div className="p-3 bg-white rounded-xl shadow-sm text-green-600">
+          <div className="p-4 bg-primary/5 border border-primary/10 rounded-xl flex items-center gap-4">
+            <div className="p-3 bg-white rounded-xl shadow-sm text-primary">
               <Truck size={24} />
             </div>
             <div className="space-y-0.5">
-              <p className="text-[10px] font-black uppercase text-green-600 tracking-widest">Delivery Info</p>
+              <p className="text-[10px] font-black uppercase text-primary tracking-widest">Delivery Info</p>
               <p className="text-xs font-bold">{product.deliveryDetails || "Standard Shipping: 3-5 Days"}</p>
             </div>
           </div>
@@ -182,7 +183,7 @@ export default function ProductDetailPage() {
             <Button 
               onClick={() => addToCart({ ...product, price: currentPrice, id: `${product.id}-${selectedVariant?.sku || 'base'}` })} 
               size="lg" 
-              className="flex-1 bg-primary hover:bg-primary/90 h-16 text-lg font-black rounded-2xl shadow-xl uppercase tracking-tight"
+              className="flex-1 bg-primary hover:bg-primary/90 h-16 text-lg font-black rounded-2xl shadow-xl uppercase tracking-tight text-white"
             >
               <ShoppingCart className="mr-2" /> Add to Shopping Cart
             </Button>
@@ -196,16 +197,16 @@ export default function ProductDetailPage() {
       {/* Deep Details Tabs */}
       <div className="mb-20">
         <Tabs defaultValue="description" className="w-full">
-          <TabsList className="w-full justify-start h-auto p-1 bg-muted/50 rounded-2xl border overflow-x-auto no-scrollbar">
-            <TabsTrigger value="description" className="px-8 py-3 rounded-xl font-black text-xs uppercase tracking-widest data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-sm">Description</TabsTrigger>
-            <TabsTrigger value="specifications" className="px-8 py-3 rounded-xl font-black text-xs uppercase tracking-widest data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-sm">Specifications</TabsTrigger>
-            <TabsTrigger value="warranty" className="px-8 py-3 rounded-xl font-black text-xs uppercase tracking-widest data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-sm">Warranty</TabsTrigger>
-            <TabsTrigger value="manufacturer" className="px-8 py-3 rounded-xl font-black text-xs uppercase tracking-widest data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-sm">Manufacturer</TabsTrigger>
+          <TabsList className="w-full justify-start h-auto p-1 bg-primary/5 rounded-2xl border border-primary/10 overflow-x-auto no-scrollbar">
+            <TabsTrigger value="description" className="px-8 py-3 rounded-xl font-black text-xs uppercase tracking-widest data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:shadow-sm">Description</TabsTrigger>
+            <TabsTrigger value="specifications" className="px-8 py-3 rounded-xl font-black text-xs uppercase tracking-widest data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:shadow-sm">Specifications</TabsTrigger>
+            <TabsTrigger value="warranty" className="px-8 py-3 rounded-xl font-black text-xs uppercase tracking-widest data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:shadow-sm">Warranty</TabsTrigger>
+            <TabsTrigger value="manufacturer" className="px-8 py-3 rounded-xl font-black text-xs uppercase tracking-widest data-[state=active]:bg-primary data-[state=active]:text-white data-[state=active]:shadow-sm">Manufacturer</TabsTrigger>
           </TabsList>
           
-          <TabsContent value="description" className="p-8 bg-white border rounded-3xl mt-4 shadow-sm animate-in fade-in slide-in-from-top-2 duration-300">
+          <TabsContent value="description" className="p-8 bg-white border border-primary/10 rounded-3xl mt-4 shadow-sm animate-in fade-in slide-in-from-top-2 duration-300">
             <div className="max-w-3xl space-y-4">
-              <h3 className="text-2xl font-black font-headline uppercase tracking-tighter">Product Description</h3>
+              <h3 className="text-2xl font-black font-headline uppercase tracking-tighter text-primary">Product Description</h3>
               <p className="text-muted-foreground leading-relaxed text-lg">{product.description}</p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-6">
                 {product.features.map((f, i) => (
@@ -214,7 +215,7 @@ export default function ProductDetailPage() {
                       <Package size={20} />
                     </div>
                     <div>
-                      <h4 className="font-bold text-sm uppercase">{f}</h4>
+                      <h4 className="font-bold text-sm uppercase text-primary">{f}</h4>
                       <p className="text-xs text-muted-foreground">Certified premium grade quality.</p>
                     </div>
                   </div>
@@ -223,43 +224,43 @@ export default function ProductDetailPage() {
             </div>
           </TabsContent>
 
-          <TabsContent value="specifications" className="p-8 bg-white border rounded-3xl mt-4 shadow-sm animate-in fade-in slide-in-from-top-2 duration-300">
+          <TabsContent value="specifications" className="p-8 bg-white border border-primary/10 rounded-3xl mt-4 shadow-sm animate-in fade-in slide-in-from-top-2 duration-300">
             <div className="grid md:grid-cols-2 gap-4">
               {product.specifications?.map((spec, i) => (
-                <div key={i} className="flex items-center justify-between p-4 bg-muted/20 rounded-xl border">
-                  <span className="text-xs font-black uppercase text-muted-foreground tracking-widest">{spec.label}</span>
+                <div key={i} className="flex items-center justify-between p-4 bg-primary/5 rounded-xl border border-primary/10">
+                  <span className="text-xs font-black uppercase text-primary/60 tracking-widest">{spec.label}</span>
                   <span className="text-sm font-bold text-primary">{spec.value}</span>
                 </div>
               ))}
             </div>
           </TabsContent>
 
-          <TabsContent value="warranty" className="p-8 bg-white border rounded-3xl mt-4 shadow-sm animate-in fade-in slide-in-from-top-2 duration-300">
+          <TabsContent value="warranty" className="p-8 bg-white border border-primary/10 rounded-3xl mt-4 shadow-sm animate-in fade-in slide-in-from-top-2 duration-300">
             <div className="flex items-start gap-6">
               <div className="p-4 bg-primary/10 text-primary rounded-2xl">
                 <Shield size={40} />
               </div>
               <div className="space-y-2">
-                <h3 className="text-xl font-black font-headline uppercase tracking-tight">Warranty & Protection</h3>
+                <h3 className="text-xl font-black font-headline uppercase tracking-tight text-primary">Warranty & Protection</h3>
                 <p className="text-muted-foreground text-lg leading-relaxed">{product.warranty || "Standard 1-year limited warranty applies."}</p>
                 <Button variant="link" className="p-0 text-primary font-bold uppercase text-[10px]">Read Full Terms & Conditions</Button>
               </div>
             </div>
           </TabsContent>
 
-          <TabsContent value="manufacturer" className="p-8 bg-white border rounded-3xl mt-4 shadow-sm animate-in fade-in slide-in-from-top-2 duration-300">
+          <TabsContent value="manufacturer" className="p-8 bg-white border border-primary/10 rounded-3xl mt-4 shadow-sm animate-in fade-in slide-in-from-top-2 duration-300">
             <div className="grid md:grid-cols-2 gap-12">
               <div className="space-y-4">
                 <div className="flex items-center gap-3">
                   <Globe className="text-primary" />
-                  <h3 className="text-xl font-black font-headline uppercase tracking-tight">Origin & Factory</h3>
+                  <h3 className="text-xl font-black font-headline uppercase tracking-tight text-primary">Origin & Factory</h3>
                 </div>
                 <p className="text-muted-foreground text-lg leading-relaxed">{product.manufacturerInfo || "Manufactured by SyncTech Global Partners."}</p>
               </div>
               <div className="space-y-4">
                 <div className="flex items-center gap-3">
                   <Settings className="text-primary" />
-                  <h3 className="text-xl font-black font-headline uppercase tracking-tight">Quality Control</h3>
+                  <h3 className="text-xl font-black font-headline uppercase tracking-tight text-primary">Quality Control</h3>
                 </div>
                 <p className="text-muted-foreground text-lg leading-relaxed">Every unit undergoes a rigorous 52-point inspection before leaving our facility.</p>
               </div>
@@ -271,13 +272,13 @@ export default function ProductDetailPage() {
       {/* Ratings & Reviews */}
       <section className="mb-20">
         <div className="flex items-center justify-between mb-8">
-          <h2 className="text-3xl font-black font-headline uppercase tracking-tighter">Ratings & Reviews</h2>
+          <h2 className="text-3xl font-black font-headline uppercase tracking-tighter text-primary">Ratings & Reviews</h2>
           <Button variant="outline" className="border-primary text-primary font-bold uppercase rounded-xl">Write a Review</Button>
         </div>
         
         <div className="grid lg:grid-cols-3 gap-12">
           {/* Summary */}
-          <div className="space-y-6 bg-white p-8 rounded-3xl border shadow-sm h-fit">
+          <div className="space-y-6 bg-white p-8 rounded-3xl border border-primary/10 shadow-sm h-fit">
             <div className="text-center space-y-2">
               <p className="text-6xl font-black text-primary">{product.rating}</p>
               <div className="flex justify-center text-yellow-500">
@@ -292,7 +293,7 @@ export default function ProductDetailPage() {
               {[5, 4, 3, 2, 1].map((stars) => (
                 <div key={stars} className="flex items-center gap-4">
                   <span className="w-3 text-xs font-black">{stars}</span>
-                  <Progress value={stars === 5 ? 85 : stars === 4 ? 10 : 2} className="h-2 rounded-full" />
+                  <Progress value={stars === 5 ? 85 : stars === 4 ? 10 : 2} className="h-2 rounded-full bg-primary/10" />
                   <span className="w-8 text-[10px] font-bold text-muted-foreground">{stars === 5 ? '85%' : stars === 4 ? '10%' : '2%'}</span>
                 </div>
               ))}
@@ -302,14 +303,14 @@ export default function ProductDetailPage() {
           {/* Individual Reviews */}
           <div className="lg:col-span-2 space-y-6">
             {product.reviews?.map((review) => (
-              <div key={review.id} className="p-8 bg-white border rounded-3xl shadow-sm hover:shadow-md transition-shadow duration-300">
+              <div key={review.id} className="p-8 bg-white border border-primary/10 rounded-3xl shadow-sm hover:shadow-md transition-shadow duration-300">
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 bg-primary text-white rounded-xl flex items-center justify-center font-black">
                       {review.user.charAt(0)}
                     </div>
                     <div>
-                      <p className="font-black text-sm uppercase">{review.user}</p>
+                      <p className="font-black text-sm uppercase text-primary">{review.user}</p>
                       <p className="text-[10px] text-muted-foreground font-bold">{review.date}</p>
                     </div>
                   </div>
@@ -321,14 +322,14 @@ export default function ProductDetailPage() {
                 </div>
                 <p className="text-muted-foreground font-medium leading-relaxed">{review.comment}</p>
                 <div className="mt-4 flex gap-4">
-                  <Button variant="ghost" size="sm" className="text-[10px] font-black uppercase text-muted-foreground hover:text-primary">Helpful (12)</Button>
-                  <Button variant="ghost" size="sm" className="text-[10px] font-black uppercase text-muted-foreground hover:text-primary">Report</Button>
+                  <Button variant="ghost" size="sm" className="text-[10px] font-black uppercase text-primary/60 hover:text-primary">Helpful (12)</Button>
+                  <Button variant="ghost" size="sm" className="text-[10px] font-black uppercase text-primary/60 hover:text-primary">Report</Button>
                 </div>
               </div>
             ))}
             {(!product.reviews || product.reviews.length === 0) && (
-              <div className="p-12 text-center bg-muted/20 rounded-3xl border-2 border-dashed">
-                <p className="font-bold text-muted-foreground">No reviews yet. Be the first to share your experience!</p>
+              <div className="p-12 text-center bg-primary/5 rounded-3xl border-2 border-dashed border-primary/20">
+                <p className="font-bold text-primary/60">No reviews yet. Be the first to share your experience!</p>
               </div>
             )}
           </div>

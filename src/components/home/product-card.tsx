@@ -12,9 +12,9 @@ export function ProductCard({ product }: { product: Product }) {
   const { addToCart } = useCart();
 
   return (
-    <Card className="group border border-transparent hover:border-primary/10 hover:shadow-soft transition-all duration-300 bg-white rounded-xl overflow-hidden flex flex-col h-full">
+    <Card className="group border border-primary/5 hover:border-primary/20 hover:shadow-soft transition-all duration-300 bg-white rounded-xl overflow-hidden flex flex-col h-full">
       {/* Square Image Section */}
-      <div className="relative aspect-square overflow-hidden bg-secondary/50">
+      <div className="relative aspect-square overflow-hidden bg-primary/5">
         <Link href={`/products/${product.id}`} className="block h-full">
           <img 
             src={product.image} 
@@ -39,13 +39,13 @@ export function ProductCard({ product }: { product: Product }) {
               <span className="text-[10px] font-bold text-foreground">{product.rating}</span>
             </div>
             {product.stock !== undefined && (
-              <span className="text-[9px] font-bold text-muted-foreground uppercase tracking-tighter">
+              <span className="text-[9px] font-bold text-primary/60 uppercase tracking-tighter">
                 {product.stock} Left
               </span>
             )}
           </div>
           {/* Product Name */}
-          <h3 className="font-bold text-xs md:text-sm line-clamp-1 group-hover:text-primary transition-colors">
+          <h3 className="font-bold text-xs md:text-sm line-clamp-1 group-hover:text-primary transition-colors text-neutral-800">
             <Link href={`/products/${product.id}`}>{product.name}</Link>
           </h3>
         </div>
