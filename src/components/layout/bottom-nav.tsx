@@ -4,13 +4,10 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Home, LayoutGrid, Store, Heart, User } from 'lucide-react';
-import { useCart } from '@/app/lib/cart-context';
 import { cn } from '@/lib/utils';
-import { Badge } from '@/components/ui/badge';
 
 export function BottomNav() {
   const pathname = usePathname();
-  const { totalItems } = useCart();
 
   const navItems = [
     { label: 'Home', icon: Home, href: '/' },

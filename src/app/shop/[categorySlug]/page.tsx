@@ -8,7 +8,7 @@ import { PRODUCTS } from '@/app/lib/products';
 import { CATEGORIES } from '@/app/lib/categories';
 import { ShopHeroCarousel } from '@/components/shop/shop-hero-carousel';
 import { Button } from '@/components/ui/button';
-import { Filter, SlidersHorizontal, ChevronRight } from 'lucide-react';
+import { Filter, ChevronRight } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import Link from 'next/link';
 
@@ -20,15 +20,6 @@ export default function CategoryShopPage() {
     p.category.toLowerCase() === categorySlug || 
     p.motherCategory.toLowerCase() === categorySlug
   );
-
-  if (!categoryData && filteredProducts.length === 0) {
-    return (
-      <div className="container py-20 text-center space-y-6">
-        <h1 className="text-3xl font-black font-headline uppercase text-primary">Category Not Found</h1>
-        <Button asChild className="rounded-full bg-primary hover:bg-primary/90 px-8"><Link href="/shop">Back to Shop</Link></Button>
-      </div>
-    );
-  }
 
   const title = categoryData?.name || (typeof categorySlug === 'string' ? categorySlug.toUpperCase() : 'Category');
 
@@ -47,12 +38,6 @@ export default function CategoryShopPage() {
 
       <div className="flex flex-col md:flex-row gap-8 lg:gap-12 items-start">
         <aside className="hidden md:block w-64 lg:w-72 sticky top-24 shrink-0">
-          <div className="flex items-center gap-3 mb-6 border-b pb-4">
-            <div className="w-1 h-5 bg-primary rounded-full" />
-            <h2 className="text-sm font-black uppercase tracking-widest flex items-center gap-2">
-              <SlidersHorizontal size={14} className="text-primary" /> Filter {title}
-            </h2>
-          </div>
           <FilterSidebar />
         </aside>
 

@@ -1,19 +1,16 @@
 
 "use client";
 
-import { useState } from 'react';
 import { FilterSidebar } from '@/components/shop/filter-sidebar';
 import { ProductCard } from '@/components/home/product-card';
 import { PRODUCTS } from '@/app/lib/products';
 import { ShopHeroCarousel } from '@/components/shop/shop-hero-carousel';
 import { Button } from '@/components/ui/button';
-import { Filter, SlidersHorizontal, ChevronRight } from 'lucide-react';
+import { Filter, ChevronRight } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import Link from 'next/link';
 
 export default function ShopPage() {
-  const [isFilterOpen, setIsFilterOpen] = useState(false);
-
   return (
     <div className="balanced-container py-8 md:py-12">
       {/* breadcrumb */}
@@ -28,12 +25,6 @@ export default function ShopPage() {
       <div className="flex flex-col md:flex-row gap-8 lg:gap-12 items-start">
         {/* Desktop Sidebar Filters */}
         <aside className="hidden md:block w-64 lg:w-72 sticky top-24 shrink-0">
-          <div className="flex items-center gap-3 mb-6 border-b pb-4">
-            <div className="w-1 h-5 bg-primary rounded-full" />
-            <h2 className="text-sm font-black uppercase tracking-widest flex items-center gap-2">
-              <SlidersHorizontal size={14} className="text-primary" /> Filter Options
-            </h2>
-          </div>
           <FilterSidebar />
         </aside>
 
@@ -53,7 +44,7 @@ export default function ShopPage() {
                 </Button>
               </SheetTrigger>
               <SheetContent side="left" className="p-0 w-[300px]">
-                <FilterSidebar onClose={() => setIsFilterOpen(false)} />
+                <FilterSidebar />
               </SheetContent>
             </Sheet>
           </div>
@@ -65,9 +56,8 @@ export default function ShopPage() {
             ))}
           </div>
 
-          {/* Pagination Placeholder */}
           <div className="pt-12 flex justify-center">
-            <Button variant="outline" className="border-2 border-primary text-primary hover:bg-primary hover:text-white rounded-full h-12 px-10 font-black uppercase tracking-widest text-[10px] shadow-lg transition-all duration-300">
+            <Button variant="outline" className="border-2 border-primary text-primary hover:bg-primary hover:text-white rounded-xl h-12 px-10 font-black uppercase tracking-widest text-[10px] shadow-lg transition-all duration-300">
               Load More Products
             </Button>
           </div>
