@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useParams } from 'next/navigation';
@@ -204,17 +203,19 @@ export default function ProductDetailPage() {
             </div>
           </div>
 
-          {/* Actions - Mobile Optimized */}
-          <div className="flex flex-col sm:flex-row gap-3 md:gap-4">
+          {/* Actions - Mobile & Desktop Optimized Pill Design */}
+          <div className="flex flex-col gap-4">
             <Button 
               onClick={() => addToCart({ ...product, price: currentPrice, id: `${product.id}-${selectedVariant?.sku || 'base'}`, image: mainImage })} 
-              size="lg" 
-              className="flex-1 bg-primary hover:bg-primary/90 h-14 md:h-16 text-base md:text-lg font-black rounded-xl shadow-xl uppercase tracking-tight text-white"
+              className="w-full bg-primary hover:bg-primary/90 h-14 md:h-16 text-sm md:text-base font-black rounded-full shadow-lg uppercase tracking-wider text-white flex items-center justify-center gap-2 transition-transform active:scale-95"
             >
-              <ShoppingCart className="mr-2 h-5 w-5" /> Add to Shopping Cart
+              <ShoppingCart className="h-5 w-5" /> ADD TO SHOPPING CART
             </Button>
-            <Button size="lg" variant="outline" className="flex-1 border-primary text-primary hover:bg-primary/5 h-14 md:h-16 text-base md:text-lg font-black rounded-xl uppercase tracking-tight">
-              Direct Buy
+            <Button 
+              variant="outline"
+              className="w-full border-2 border-primary text-primary hover:bg-primary/5 h-14 md:h-16 text-sm md:text-base font-black rounded-full uppercase tracking-wider flex items-center justify-center transition-transform active:scale-95"
+            >
+              DIRECT BUY
             </Button>
           </div>
         </div>
