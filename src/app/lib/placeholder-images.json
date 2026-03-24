@@ -1,10 +1,21 @@
-
 {
   "placeholderImages": [
     {
-      "id": "hero-image",
-      "description": "Modern gadgets and lifestyle products",
-      "imageUrl": "https://picsum.photos/seed/shop1/1200/600",
+      "id": "banner-1",
+      "description": "Flash Sale Campaign",
+      "imageUrl": "https://picsum.photos/seed/banner1/1200/450",
+      "imageHint": "tech sale banner"
+    },
+    {
+      "id": "banner-2",
+      "description": "New Arrival Campaign",
+      "imageUrl": "https://picsum.photos/seed/banner2/1200/450",
+      "imageHint": "gadget banner"
+    },
+    {
+      "id": "banner-3",
+      "description": "Premium Quality Banner",
+      "imageUrl": "https://picsum.photos/seed/banner3/1200/450",
       "imageHint": "lifestyle tech"
     },
     {

@@ -2,7 +2,7 @@
 
 import { PRODUCTS } from '@/app/lib/products';
 import { ProductCard } from '@/components/home/product-card';
-import { Hero } from '@/components/home/hero';
+import { HeroCarousel } from '@/components/home/hero-carousel';
 import { RecommendationsSection } from '@/components/product/recommendations-section';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
@@ -12,7 +12,7 @@ export default function Home() {
 
   return (
     <div className="balanced-container pb-12">
-      <Hero />
+      <HeroCarousel />
       
       {/* Responsive Section */}
       <div className="py-8 space-y-6">
@@ -48,7 +48,7 @@ export default function Home() {
           </ScrollArea>
           
           <div className="mt-6">
-            {/* Grid Layout: 2 items on mobile, 3 on tablet, 5 items on desktop */}
+            {/* Grid Layout: 2 items on mobile, 5 items on desktop */}
             <TabsContent value="all" className="m-0">
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6 justify-center">
                 {PRODUCTS.map(product => (
