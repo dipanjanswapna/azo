@@ -50,10 +50,6 @@ export default function PrintSkusPage() {
           ))}
         </div>
       </div>
-      
-      <div className="mt-8 text-center text-xs text-muted-foreground print:hidden">
-        <p>Tip: Use "Print to PDF" for high-resolution digital SKU records.</p>
-      </div>
     </div>
   );
 }

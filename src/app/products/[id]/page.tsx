@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useParams } from 'next/navigation';
@@ -152,7 +151,7 @@ export default function ProductDetailPage() {
           {product.highlights && (
             <div className="space-y-4">
               <h3 className="flex items-center gap-2 font-black text-sm uppercase tracking-widest text-primary">
-                <Info size={16} className="text-primary" /> Key Highlights
+                <span className="p-1 bg-primary/10 rounded-lg"><Info size={16} /></span> Key Highlights
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {product.highlights.map((h, i) => (
@@ -243,7 +242,6 @@ export default function ProductDetailPage() {
               <div className="space-y-2">
                 <h3 className="text-xl font-black font-headline uppercase tracking-tight text-primary">Warranty & Protection</h3>
                 <p className="text-muted-foreground text-lg leading-relaxed">{product.warranty || "Standard 1-year limited warranty applies."}</p>
-                <Button variant="link" className="p-0 text-primary font-bold uppercase text-[10px]">Read Full Terms & Conditions</Button>
               </div>
             </div>
           </TabsContent>
@@ -262,7 +260,7 @@ export default function ProductDetailPage() {
                   <Settings className="text-primary" />
                   <h3 className="text-xl font-black font-headline uppercase tracking-tight text-primary">Quality Control</h3>
                 </div>
-                <p className="text-muted-foreground text-lg leading-relaxed">Every unit undergoes a rigorous 52-point inspection before leaving our facility.</p>
+                <p className="text-muted-foreground text-lg leading-relaxed">Every unit undergoes a rigorous inspection before leaving our facility.</p>
               </div>
             </div>
           </TabsContent>
@@ -271,11 +269,7 @@ export default function ProductDetailPage() {
 
       {/* Ratings & Reviews */}
       <section className="mb-20">
-        <div className="flex items-center justify-between mb-8">
-          <h2 className="text-3xl font-black font-headline uppercase tracking-tighter text-primary">Ratings & Reviews</h2>
-          <Button variant="outline" className="border-primary text-primary font-bold uppercase rounded-xl">Write a Review</Button>
-        </div>
-        
+        <h2 className="text-3xl font-black font-headline uppercase tracking-tighter text-primary mb-8">Ratings & Reviews</h2>
         <div className="grid lg:grid-cols-3 gap-12">
           {/* Summary */}
           <div className="space-y-6 bg-white p-8 rounded-3xl border border-primary/10 shadow-sm h-fit">
@@ -293,8 +287,7 @@ export default function ProductDetailPage() {
               {[5, 4, 3, 2, 1].map((stars) => (
                 <div key={stars} className="flex items-center gap-4">
                   <span className="w-3 text-xs font-black">{stars}</span>
-                  <Progress value={stars === 5 ? 85 : stars === 4 ? 10 : 2} className="h-2 rounded-full bg-primary/10" />
-                  <span className="w-8 text-[10px] font-bold text-muted-foreground">{stars === 5 ? '85%' : stars === 4 ? '10%' : '2%'}</span>
+                  <Progress value={stars === 5 ? 85 : 10} className="h-2 rounded-full" />
                 </div>
               ))}
             </div>
@@ -303,7 +296,7 @@ export default function ProductDetailPage() {
           {/* Individual Reviews */}
           <div className="lg:col-span-2 space-y-6">
             {product.reviews?.map((review) => (
-              <div key={review.id} className="p-8 bg-white border border-primary/10 rounded-3xl shadow-sm hover:shadow-md transition-shadow duration-300">
+              <div key={review.id} className="p-8 bg-white border border-primary/10 rounded-3xl shadow-sm">
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 bg-primary text-white rounded-xl flex items-center justify-center font-black">
@@ -321,17 +314,8 @@ export default function ProductDetailPage() {
                   </div>
                 </div>
                 <p className="text-muted-foreground font-medium leading-relaxed">{review.comment}</p>
-                <div className="mt-4 flex gap-4">
-                  <Button variant="ghost" size="sm" className="text-[10px] font-black uppercase text-primary/60 hover:text-primary">Helpful (12)</Button>
-                  <Button variant="ghost" size="sm" className="text-[10px] font-black uppercase text-primary/60 hover:text-primary">Report</Button>
-                </div>
               </div>
             ))}
-            {(!product.reviews || product.reviews.length === 0) && (
-              <div className="p-12 text-center bg-primary/5 rounded-3xl border-2 border-dashed border-primary/20">
-                <p className="font-bold text-primary/60">No reviews yet. Be the first to share your experience!</p>
-              </div>
-            )}
           </div>
         </div>
       </section>
