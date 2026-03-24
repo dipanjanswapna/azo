@@ -1,3 +1,4 @@
+
 export interface ProductVariant {
   sku: string;
   color?: string;
