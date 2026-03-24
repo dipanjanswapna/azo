@@ -1,7 +1,7 @@
 "use client";
 
 import Link from 'next/link';
-import { ShoppingCart, Search, Menu, Package2, X, Heart } from 'lucide-react';
+import { ShoppingCart, Search, Menu, X, Heart } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useCart } from '@/app/lib/cart-context';
@@ -52,13 +52,12 @@ export function Header() {
           <Link href="#" className="hover:text-primary transition-colors">Shop</Link>
         </nav>
 
-        {/* CENTER: Logo & Name (Consistent across Mobile/Desktop) */}
+        {/* CENTER: Logo (Text Only) */}
         <div className="flex-none flex justify-center">
-          <Link href="/" className="flex flex-col items-center group">
-            <div className="bg-primary p-1 rounded-lg text-white transition-transform group-hover:scale-105">
-              <Package2 size={24} />
-            </div>
-            <span className="font-headline font-bold text-lg md:text-xl text-primary tracking-tight">ShopSync</span>
+          <Link href="/" className="group">
+            <span className="font-headline font-black text-xl md:text-2xl text-primary tracking-tighter uppercase transition-transform group-hover:scale-105 inline-block">
+              ShopSync
+            </span>
           </Link>
         </div>
 
