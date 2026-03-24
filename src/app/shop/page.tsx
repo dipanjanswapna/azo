@@ -1,6 +1,7 @@
+
 "use client";
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { FilterSidebar } from '@/components/shop/filter-sidebar';
 import { ProductCard } from '@/components/home/product-card';
 import { PRODUCTS } from '@/app/lib/products';
@@ -13,7 +14,44 @@ import { cn } from '@/lib/utils';
 
 export default function ShopPage() {
   const [currentPage, setCurrentPage] = useState(1);
-  const totalPages = 166;
+  const ITEMS_PER_PAGE = 32;
+  
+  // Simulate a large catalog for pagination demonstration (e.g., 5312 items = 166 pages)
+  const TOTAL_SIMULATED_ITEMS = 5312; 
+  const totalPages = Math.ceil(TOTAL_SIMULATED_ITEMS / ITEMS_PER_PAGE);
+
+  const displayProducts = useMemo(() => {
+    return Array.from({ length: ITEMS_PER_PAGE }).map((_, i) => {
+      const baseProduct = PRODUCTS[i % PRODUCTS.length];
+      return {
+        ...baseProduct,
+        id: `shop-${currentPage}-${i}` // Unique ID for simulated items
+      };
+    });
+  }, [currentPage]);
+
+  const getPageNumbers = () => {
+    const pages = [];
+    if (totalPages <= 7) {
+      for (let i = 1; i <= totalPages; i++) pages.push(i);
+    } else {
+      if (currentPage <= 4) {
+        pages.push(1, 2, 3, 4, 5, '...', totalPages);
+      } else if (currentPage >= totalPages - 3) {
+        pages.push(1, '...', totalPages - 4, totalPages - 3, totalPages - 2, totalPages - 1, totalPages);
+      } else {
+        pages.push(1, '...', currentPage - 1, currentPage, currentPage + 1, '...', totalPages);
+      }
+    }
+    return pages;
+  };
+
+  const handlePageChange = (page: number | string) => {
+    if (typeof page === 'number') {
+      setCurrentPage(page);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   return (
     <div className="balanced-container py-8 md:py-12">
@@ -34,7 +72,9 @@ export default function ShopPage() {
           <div className="flex items-center justify-between md:mb-6">
             <div className="space-y-0.5">
               <h1 className="text-2xl md:text-3xl font-black font-headline uppercase tracking-tighter text-primary">Explore All</h1>
-              <p className="text-[10px] md:text-xs font-bold text-muted-foreground uppercase tracking-widest">32 Premium Products Found</p>
+              <p className="text-[10px] md:text-xs font-bold text-muted-foreground uppercase tracking-widest">
+                Showing {ITEMS_PER_PAGE} of {TOTAL_SIMULATED_ITEMS} Premium Products
+              </p>
             </div>
             
             <Sheet>
@@ -50,11 +90,12 @@ export default function ShopPage() {
           </div>
 
           <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
-            {Array.from({ length: 32 }).map((_, i) => (
-              <ProductCard key={i} product={PRODUCTS[i % PRODUCTS.length]} />
+            {displayProducts.map((product) => (
+              <ProductCard key={product.id} product={product} />
             ))}
           </div>
 
+          {/* Pagination Section */}
           <div className="pt-16 pb-8 border-t flex flex-col items-center gap-6">
             <div className="flex flex-wrap items-center justify-center gap-1.5 md:gap-3">
               <Button 
@@ -62,42 +103,42 @@ export default function ShopPage() {
                 size="sm"
                 className="h-9 px-4 rounded-xl border-primary/20 text-primary font-black uppercase text-[10px] tracking-widest"
                 disabled={currentPage === 1}
-                onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+                onClick={() => handlePageChange(currentPage - 1)}
               >
                 <ChevronLeft size={14} className="mr-1" /> Previous
               </Button>
 
               <div className="flex items-center gap-1">
-                {[1, 2, 3, 4, 5].map(p => (
+                {getPageNumbers().map((p, i) => (
                   <Button
-                    key={p}
+                    key={i}
                     variant={currentPage === p ? "default" : "ghost"}
                     size="sm"
                     className={cn(
                       "w-9 h-9 min-w-[36px] rounded-xl font-black text-xs",
-                      currentPage === p ? "bg-primary text-white shadow-lg" : "text-muted-foreground"
+                      currentPage === p ? "bg-primary text-white shadow-lg" : "text-muted-foreground",
+                      p === '...' && "cursor-default hover:bg-transparent"
                     )}
-                    onClick={() => setCurrentPage(p)}
+                    onClick={() => p !== '...' && handlePageChange(p as number)}
                   >
                     {p}
                   </Button>
                 ))}
-                <span className="px-1 text-muted-foreground">...</span>
-                <Button variant="ghost" size="sm" className="w-10 h-9 rounded-xl font-black text-xs text-muted-foreground">166</Button>
               </div>
 
               <Button 
                 variant="outline" 
                 size="sm"
                 className="h-9 px-4 rounded-xl border-primary/20 text-primary font-black uppercase text-[10px] tracking-widest"
-                onClick={() => setCurrentPage(p => Math.min(166, p + 1))}
+                disabled={currentPage === totalPages}
+                onClick={() => handlePageChange(currentPage + 1)}
               >
                 Next <ChevronRight size={14} className="ml-1" />
               </Button>
             </div>
 
             <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
-              Page <span className="text-primary">{currentPage}</span> of <span className="text-primary">166</span>
+              Page <span className="text-primary">{currentPage}</span> of <span className="text-primary">{totalPages}</span>
             </p>
           </div>
         </div>
