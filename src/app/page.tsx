@@ -6,6 +6,7 @@ import { FlashSaleSection } from '@/components/home/flash-sale-section';
 import { ForYouSection } from '@/components/home/for-you-section';
 import { BrandSection } from '@/components/home/brand-section';
 import { RecommendationsSection } from '@/components/product/recommendations-section';
+import { CategoryDiscountSection } from '@/components/home/category-discount-section';
 
 export default function Home() {
   return (
@@ -18,6 +19,9 @@ export default function Home() {
       
       {/* High Urgency Flash Sale */}
       <FlashSaleSection />
+
+      {/* Zero-Gap Category Discounts Section */}
+      <CategoryDiscountSection />
       
       {/* Randomized "For You" Catalog with Load More */}
       <ForYouSection />
