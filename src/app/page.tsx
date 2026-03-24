@@ -48,9 +48,9 @@ export default function Home() {
           </ScrollArea>
           
           <div className="mt-6">
-            {/* Grid Layout: 2 items on mobile, 4 items on desktop */}
+            {/* Grid Layout: 2 items on mobile, 3 on tablet, 5 items on desktop */}
             <TabsContent value="all" className="m-0">
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 justify-center">
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6 justify-center">
                 {PRODUCTS.map(product => (
                   <ProductCard key={product.id} product={product} />
                 ))}
@@ -59,7 +59,7 @@ export default function Home() {
 
             {categories.map(cat => (
               <TabsContent key={cat} value={cat.toLowerCase()} className="m-0">
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 justify-center">
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6 justify-center">
                   {PRODUCTS.filter(p => p.category === cat).map(product => (
                     <ProductCard key={product.id} product={product} />
                   ))}
