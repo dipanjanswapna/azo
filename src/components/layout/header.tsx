@@ -1,10 +1,12 @@
+
 "use client";
 
 import Link from 'next/link';
-import { ShoppingCart, Search, Menu, X, Heart } from 'lucide-react';
+import { ShoppingCart, Search, Menu, X, Heart, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useCart } from '@/app/lib/cart-context';
+import { CATEGORIES } from '@/app/lib/categories';
 import {
   Sheet,
   SheetContent,
@@ -14,6 +16,7 @@ import {
 } from "@/components/ui/sheet";
 import { Badge } from '@/components/ui/badge';
 import { useState } from 'react';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 export function Header() {
   const { totalItems, cart, updateQuantity, removeFromCart, totalPrice } = useCart();
@@ -30,26 +33,59 @@ export function Header() {
                 <Menu className="h-6 w-6 text-primary" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="left" className="w-[300px]">
-              <SheetHeader>
+            <SheetContent side="left" className="w-[300px] flex flex-col p-0">
+              <SheetHeader className="p-6 border-b">
                 <SheetTitle className="text-left font-headline font-bold text-2xl text-primary">
                   Menu
                 </SheetTitle>
               </SheetHeader>
-              <nav className="flex flex-col gap-4 mt-8">
-                <Link href="/" className="text-lg font-medium hover:text-primary transition-colors">Home</Link>
-                <Link href="#" className="text-lg font-medium hover:text-primary transition-colors">Categories</Link>
-                <Link href="#" className="text-lg font-medium hover:text-primary transition-colors">New Arrivals</Link>
-                <Link href="#" className="text-lg font-medium hover:text-primary transition-colors">Support</Link>
-              </nav>
+              <div className="flex-1 overflow-y-auto p-6">
+                <nav className="flex flex-col gap-2">
+                  <Link href="/" className="text-lg font-bold hover:text-primary transition-colors py-2">Home</Link>
+                  
+                  <div className="pt-4 pb-2">
+                    <h4 className="text-[10px] font-black uppercase text-muted-foreground tracking-widest mb-2">Categories</h4>
+                    <Accordion type="single" collapsible className="w-full">
+                      {CATEGORIES.map((cat) => (
+                        <AccordionItem value={cat.id} key={cat.id} className="border-none">
+                          <AccordionTrigger className="py-2 text-sm font-bold hover:no-underline hover:text-primary">
+                            {cat.name}
+                          </AccordionTrigger>
+                          <AccordionContent className="pb-2 pl-4 border-l-2 border-primary/10 ml-1">
+                            {cat.subCategories ? (
+                              <div className="space-y-4 pt-2">
+                                {cat.subCategories.map((sub, idx) => (
+                                  <div key={idx} className="space-y-2">
+                                    <p className="text-[10px] font-black uppercase opacity-60">{sub.title}</p>
+                                    <div className="flex flex-col gap-1">
+                                      {sub.items.map((item, itemIdx) => (
+                                        <Link key={itemIdx} href="#" className="text-xs hover:text-primary py-1">{item}</Link>
+                                      ))}
+                                    </div>
+                                  </div>
+                                ))}
+                              </div>
+                            ) : (
+                              <Link href="#" className="text-xs hover:text-primary py-1 block">View All {cat.name}</Link>
+                            )}
+                          </AccordionContent>
+                        </AccordionItem>
+                      ))}
+                    </Accordion>
+                  </div>
+
+                  <Link href="#" className="text-lg font-bold hover:text-primary transition-colors py-2 border-t mt-4">New Arrivals</Link>
+                  <Link href="#" className="text-lg font-bold hover:text-primary transition-colors py-2">Support</Link>
+                </nav>
+              </div>
             </SheetContent>
           </Sheet>
         </div>
 
         {/* Desktop Navigation (Left-aligned) */}
         <nav className="hidden md:flex flex-1 items-center gap-6 text-sm font-medium">
-          <Link href="/" className="hover:text-primary transition-colors">Home</Link>
-          <Link href="#" className="hover:text-primary transition-colors">Shop</Link>
+          <Link href="/" className="hover:text-primary transition-colors font-bold uppercase tracking-tight text-xs">Home</Link>
+          <Link href="#" className="hover:text-primary transition-colors font-bold uppercase tracking-tight text-xs">Shop</Link>
         </nav>
 
         {/* CENTER: Logo (Text Only) */}
