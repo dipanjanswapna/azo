@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useParams } from 'next/navigation';
@@ -34,7 +33,7 @@ export default function ProductDetailPage() {
     <div className="container mx-auto px-4 py-12">
       <div className="grid md:grid-cols-2 gap-12 mb-20">
         <div className="space-y-4">
-          <div className="aspect-square bg-white rounded-3xl overflow-hidden shadow-lg border">
+          <div className="aspect-square bg-white rounded-xl overflow-hidden shadow-lg border">
             <img 
               src={product.image} 
               alt={product.name} 
@@ -88,11 +87,11 @@ export default function ProductDetailPage() {
             <Button 
               onClick={() => addToCart(product)} 
               size="lg" 
-              className="flex-1 bg-primary hover:bg-primary/90 h-14 text-lg font-bold rounded-2xl shadow-lg"
+              className="flex-1 bg-primary hover:bg-primary/90 h-14 text-lg font-bold rounded-xl shadow-lg"
             >
               <ShoppingCart className="mr-2" /> Add to Shopping Cart
             </Button>
-            <Button size="lg" variant="outline" className="flex-1 border-primary text-primary hover:bg-primary/5 h-14 text-lg font-bold rounded-2xl">
+            <Button size="lg" variant="outline" className="flex-1 border-primary text-primary hover:bg-primary/5 h-14 text-lg font-bold rounded-xl">
               Buy Now
             </Button>
           </div>

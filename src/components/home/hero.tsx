@@ -2,7 +2,7 @@
 
 export function Hero() {
   return (
-    <section className="relative h-[200px] md:h-[300px] flex items-center overflow-hidden rounded-2xl my-6 bg-[#F5F5F5] border border-primary/5">
+    <section className="relative h-[200px] md:h-[300px] flex items-center overflow-hidden rounded-xl my-6 bg-[#F5F5F5] border border-primary/5">
       <div className="absolute inset-0 bg-gradient-to-r from-primary/5 to-transparent z-0" />
       <div className="balanced-container relative z-10 flex flex-col items-center justify-center text-center">
         <div className="bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-bold mb-4">
