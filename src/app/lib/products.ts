@@ -5,63 +5,84 @@ export interface Product {
   description: string;
   category: string;
   price: number;
+  oldPrice?: number;
   image: string;
   features: string[];
+  rating: number;
+  reviews: number;
 }
 
 export const PRODUCTS: Product[] = [
   {
     id: '1',
-    name: 'ShopSync Prime Headphones',
-    description: 'Experience crystal clear audio with our flagship wireless headphones featuring active noise cancellation.',
+    name: 'Sync Prime Headphones',
+    description: 'Experience crystal clear audio with our flagship wireless headphones.',
     category: 'Audio',
-    price: 299.99,
+    price: 249.99,
+    oldPrice: 299.99,
     image: 'https://picsum.photos/seed/headphone/600/600',
-    features: ['40h Battery', 'Noise Cancellation', 'Bluetooth 5.2']
+    features: ['40h Battery', 'Noise Cancellation'],
+    rating: 4.8,
+    reviews: 128
   },
   {
     id: '2',
-    name: 'SyncWatch Pro',
-    description: 'The ultimate companion for your fitness journey. Track heart rate, sleep, and workouts in style.',
+    name: 'SyncWatch Pro 2',
+    description: 'The ultimate companion for your fitness journey.',
     category: 'Wearables',
-    price: 199.99,
+    price: 159.99,
+    oldPrice: 199.99,
     image: 'https://picsum.photos/seed/watch/600/600',
-    features: ['OLED Display', 'Waterproof', 'GPS Tracking']
+    features: ['OLED Display', 'Waterproof'],
+    rating: 4.5,
+    reviews: 85
   },
   {
     id: '3',
-    name: 'SonicBoom Portable Speaker',
-    description: 'Small size, massive sound. This rugged speaker is perfect for any outdoor adventure.',
+    name: 'SonicBoom Mini',
+    description: 'Small size, massive sound for any outdoor adventure.',
     category: 'Audio',
-    price: 89.99,
+    price: 69.99,
+    oldPrice: 89.99,
     image: 'https://picsum.photos/seed/speaker/600/600',
-    features: ['12h Playtime', 'IPX7 Rated', 'Rich Bass']
+    features: ['12h Playtime', 'IPX7 Rated'],
+    rating: 4.2,
+    reviews: 210
   },
   {
     id: '4',
-    name: 'Precision Gaming Mouse',
-    description: 'Ultra-lightweight design with high-precision sensors for competitive gaming dominance.',
+    name: 'Precision Mouse X',
+    description: 'High-precision sensors for competitive gaming dominance.',
     category: 'Accessories',
-    price: 59.99,
+    price: 49.99,
+    oldPrice: 59.99,
     image: 'https://picsum.photos/seed/mouse/600/600',
-    features: ['16k DPI', 'RGB Lighting', '6 Buttons']
+    features: ['16k DPI', 'RGB Lighting'],
+    rating: 4.7,
+    reviews: 56
   },
   {
     id: '5',
-    name: 'Tactile Mechanical Keyboard',
-    description: 'Satisfying clicks and lightning-fast response times for work and play.',
+    name: 'Tactile Mechanical K1',
+    description: 'Satisfying clicks and lightning-fast response times.',
     category: 'Accessories',
-    price: 129.99,
+    price: 99.99,
+    oldPrice: 129.99,
     image: 'https://picsum.photos/seed/keyboard/600/600',
-    features: ['Blue Switches', 'Aluminium Frame', 'Hot Swappable']
+    features: ['Blue Switches', 'Aluminium Frame'],
+    rating: 4.9,
+    reviews: 142
   },
   {
     id: '6',
-    name: 'UltraWide 4K Monitor',
-    description: 'Breathtaking visuals with color-accurate display for creative professionals.',
+    name: 'UltraWide 4K Pro',
+    description: 'Breathtaking visuals for creative professionals.',
     category: 'Displays',
-    price: 449.99,
+    price: 399.99,
+    oldPrice: 449.99,
     image: 'https://picsum.photos/seed/monitor/600/600',
-    features: ['4K Resolution', '144Hz Refresh', 'HDR10 Support']
+    features: ['4K Resolution', '144Hz Refresh'],
+    rating: 4.6,
+    reviews: 93
   }
 ];
