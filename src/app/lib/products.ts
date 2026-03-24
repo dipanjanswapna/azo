@@ -10,6 +10,8 @@ export interface Product {
   features: string[];
   rating: number;
   reviews: number;
+  stock?: number;
+  discount?: number;
 }
 
 export const PRODUCTS: Product[] = [
@@ -23,7 +25,9 @@ export const PRODUCTS: Product[] = [
     image: 'https://picsum.photos/seed/headphone/600/600',
     features: ['40h Battery', 'Noise Cancellation'],
     rating: 4.8,
-    reviews: 128
+    reviews: 128,
+    stock: 45,
+    discount: 17
   },
   {
     id: '2',
@@ -35,7 +39,9 @@ export const PRODUCTS: Product[] = [
     image: 'https://picsum.photos/seed/watch/600/600',
     features: ['OLED Display', 'Waterproof'],
     rating: 4.5,
-    reviews: 85
+    reviews: 85,
+    stock: 12,
+    discount: 20
   },
   {
     id: '3',
@@ -47,7 +53,9 @@ export const PRODUCTS: Product[] = [
     image: 'https://picsum.photos/seed/speaker/600/600',
     features: ['12h Playtime', 'IPX7 Rated'],
     rating: 4.2,
-    reviews: 210
+    reviews: 210,
+    stock: 88,
+    discount: 22
   },
   {
     id: '4',
@@ -59,7 +67,9 @@ export const PRODUCTS: Product[] = [
     image: 'https://picsum.photos/seed/mouse/600/600',
     features: ['16k DPI', 'RGB Lighting'],
     rating: 4.7,
-    reviews: 56
+    reviews: 56,
+    stock: 34,
+    discount: 15
   },
   {
     id: '5',
@@ -71,7 +81,9 @@ export const PRODUCTS: Product[] = [
     image: 'https://picsum.photos/seed/keyboard/600/600',
     features: ['Blue Switches', 'Aluminium Frame'],
     rating: 4.9,
-    reviews: 142
+    reviews: 142,
+    stock: 15,
+    discount: 23
   },
   {
     id: '6',
@@ -83,6 +95,8 @@ export const PRODUCTS: Product[] = [
     image: 'https://picsum.photos/seed/monitor/600/600',
     features: ['4K Resolution', '144Hz Refresh'],
     rating: 4.6,
-    reviews: 93
+    reviews: 93,
+    stock: 8,
+    discount: 11
   }
 ];

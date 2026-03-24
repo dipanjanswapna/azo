@@ -1,9 +1,11 @@
+
 "use client";
 
 import { PRODUCTS } from '@/app/lib/products';
 import { ProductCard } from '@/components/home/product-card';
 import { HeroCarousel } from '@/components/home/hero-carousel';
 import { CategorySection } from '@/components/home/category-section';
+import { FlashSaleSection } from '@/components/home/flash-sale-section';
 import { RecommendationsSection } from '@/components/product/recommendations-section';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
@@ -15,6 +17,8 @@ export default function Home() {
     <div className="balanced-container pb-12">
       <HeroCarousel />
       
+      <FlashSaleSection />
+
       <CategorySection />
       
       {/* Responsive Section */}

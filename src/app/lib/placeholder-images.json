@@ -1,3 +1,4 @@
+
 {
   "placeholderImages": [
     {
@@ -17,6 +18,12 @@
       "description": "Premium Quality Banner",
       "imageUrl": "https://picsum.photos/seed/banner3/1200/450",
       "imageHint": "lifestyle tech"
+    },
+    {
+      "id": "flash-campaign",
+      "description": "Flash Sale Campaign Thin",
+      "imageUrl": "https://picsum.photos/seed/flash-campaign/1200/300",
+      "imageHint": "electronic campaign banner"
     },
     {
       "id": "product-1",
