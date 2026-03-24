@@ -44,7 +44,7 @@ export function Header() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-[70] w-full border-b bg-white shadow-sm">
+    <header className="sticky top-0 z-[120] w-full border-b bg-white shadow-sm">
       <div className="balanced-container h-16 flex items-center justify-between gap-4">
         {/* Left Side: Mobile Menu */}
         <div className="flex-1 md:hidden">
@@ -79,7 +79,7 @@ export function Header() {
                 </TabsList>
 
                 {/* Main Menu Tab */}
-                <TabsContent value="menu" className="flex-1 overflow-y-auto p-6 m-0">
+                <TabsContent value="menu" className="flex-1 overflow-y-auto p-6 m-0 no-scrollbar">
                   <nav className="flex flex-col gap-4">
                     <Link href="/" className="text-lg font-bold hover:text-primary transition-colors flex items-center justify-between group">
                       Home
@@ -113,11 +113,31 @@ export function Header() {
                         <ChevronRight size={18} className="opacity-0 group-hover:opacity-100 transition-all text-primary" />
                       </Link>
                     </div>
+
+                    <div className="pt-8 border-t space-y-4 pb-8">
+                      <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest">More</p>
+                      <Link href="#" className="text-lg font-bold hover:text-primary transition-colors flex items-center gap-3 group">
+                        <Store size={20} className="text-primary" />
+                        <span>Become a Seller</span>
+                      </Link>
+                      <Link href="#" className="text-lg font-bold hover:text-primary transition-colors flex items-center gap-3 group">
+                        <BellRing size={20} className="text-primary" />
+                        <span>Notifications</span>
+                      </Link>
+                      <Link href="#" className="text-lg font-bold hover:text-primary transition-colors flex items-center gap-3 group">
+                        <Headset size={20} className="text-primary" />
+                        <span>Customer Care</span>
+                      </Link>
+                      <Link href="#" className="text-lg font-bold hover:text-primary transition-colors flex items-center gap-3 group">
+                        <Presentation size={20} className="text-primary" />
+                        <span>Advertise</span>
+                      </Link>
+                    </div>
                   </nav>
                 </TabsContent>
 
                 {/* Categories Tab (Accordion) */}
-                <TabsContent value="categories" className="flex-1 overflow-y-auto p-6 m-0">
+                <TabsContent value="categories" className="flex-1 overflow-y-auto p-6 m-0 no-scrollbar">
                   <Accordion type="single" collapsible className="w-full">
                     {CATEGORIES.map((cat) => (
                       <AccordionItem value={cat.id} key={cat.id} className="border-b last:border-none">
@@ -160,7 +180,13 @@ export function Header() {
             <DropdownMenuTrigger className="flex items-center gap-1 hover:text-primary transition-colors font-bold uppercase tracking-tight text-xs outline-none group">
               More <ChevronDown size={14} className="text-muted-foreground transition-transform group-data-[state=open]:rotate-180" />
             </DropdownMenuTrigger>
-            <DropdownMenuContent className="w-64 p-2 rounded-xl border shadow-2xl z-[110] animate-in fade-in slide-in-from-top-2 duration-200">
+            <DropdownMenuContent className="w-64 p-2 rounded-xl border shadow-2xl z-[130] animate-in fade-in slide-in-from-top-2 duration-200">
+              <DropdownMenuItem asChild>
+                <Link href="#" className="flex items-center gap-4 py-4 px-3 cursor-pointer group hover:bg-primary/5 rounded-lg transition-colors">
+                  <Store size={20} className="text-primary" />
+                  <span className="font-semibold text-sm">Become a Seller</span>
+                </Link>
+              </DropdownMenuItem>
               <DropdownMenuItem asChild>
                 <Link href="#" className="flex items-center gap-4 py-4 px-3 cursor-pointer group hover:bg-primary/5 rounded-lg transition-colors">
                   <BellRing size={20} className="text-primary" />
@@ -286,3 +312,4 @@ export function Header() {
     </header>
   );
 }
+
