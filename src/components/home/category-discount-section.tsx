@@ -54,7 +54,7 @@ export function CategoryDiscountSection() {
           {DISCOUNTS.map((item) => (
             <div 
               key={item.id} 
-              className="relative group w-[220px] md:w-[300px] aspect-[4/5] shrink-0 overflow-hidden border-r last:border-r-0"
+              className="relative group w-[150px] md:w-[245px] aspect-[4/5] shrink-0 overflow-hidden border-r last:border-r-0"
             >
               {/* Background Image */}
               <img 
@@ -65,23 +65,23 @@ export function CategoryDiscountSection() {
               />
               
               {/* White Box Overlay */}
-              <div className="absolute bottom-0 left-0 right-0 bg-white p-4 md:p-6 text-center space-y-2 border-t">
+              <div className="absolute bottom-0 left-0 right-0 bg-white p-3 md:p-5 text-center space-y-1 border-t">
                 {/* Brand Placeholder Logos */}
-                <div className="flex items-center justify-center gap-4 mb-1">
+                <div className="flex items-center justify-center gap-2 mb-1">
                   {item.brands.map((brand, bIdx) => (
-                    <span key={bIdx} className="text-[10px] md:text-xs font-black uppercase tracking-widest text-muted-foreground/60 border-x px-2">
+                    <span key={bIdx} className="text-[8px] md:text-[10px] font-black uppercase tracking-widest text-muted-foreground/60 border-x px-1.5">
                       {brand}
                     </span>
                   ))}
                 </div>
                 
                 {/* Title */}
-                <p className="text-[11px] md:text-sm font-medium text-neutral-600 truncate uppercase tracking-tight">
+                <p className="text-[9px] md:text-xs font-medium text-neutral-600 truncate uppercase tracking-tight">
                   {item.title}
                 </p>
                 
                 {/* Offer */}
-                <p className="text-lg md:text-2xl font-black text-black uppercase tracking-tighter">
+                <p className="text-sm md:text-xl font-black text-black uppercase tracking-tighter">
                   {item.offer}
                 </p>
               </div>
