@@ -1,6 +1,6 @@
-
 "use client";
 
+import { useState } from 'react';
 import { useParams } from 'next/navigation';
 import { FilterSidebar } from '@/components/shop/filter-sidebar';
 import { ProductCard } from '@/components/home/product-card';
@@ -8,12 +8,14 @@ import { PRODUCTS } from '@/app/lib/products';
 import { CATEGORIES } from '@/app/lib/categories';
 import { ShopHeroCarousel } from '@/components/shop/shop-hero-carousel';
 import { Button } from '@/components/ui/button';
-import { Filter, ChevronRight } from 'lucide-react';
+import { Filter, ChevronRight, ChevronLeft } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import Link from 'next/link';
+import { cn } from '@/lib/utils';
 
 export default function CategoryShopPage() {
   const { categorySlug } = useParams();
+  const [currentPage, setCurrentPage] = useState(1);
   const categoryData = CATEGORIES.find(c => c.slug === categorySlug);
   
   const filteredProducts = PRODUCTS.filter(p => 
@@ -36,9 +38,9 @@ export default function CategoryShopPage() {
 
       <ShopHeroCarousel category={typeof categorySlug === 'string' ? categorySlug : undefined} />
 
-      <div className="flex flex-col md:flex-row gap-8 lg:gap-12 items-start">
-        <aside className="hidden md:block w-64 lg:w-72 sticky top-24 shrink-0">
-          <FilterSidebar />
+      <div className="flex flex-col md:flex-row gap-6 lg:gap-10 items-start">
+        <aside className="hidden md:block w-48 lg:w-56 sticky top-24 shrink-0">
+          <FilterSidebar onFilterChange={(f) => console.log('Auto-apply filters:', f)} />
         </aside>
 
         <div className="flex-1 space-y-8">
@@ -54,18 +56,71 @@ export default function CategoryShopPage() {
                   <Filter size={14} /> Filter
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="p-0 w-[300px]">
-                <FilterSidebar />
+              <SheetContent side="left" className="p-0 w-[280px]">
+                <FilterSidebar onFilterChange={(f) => console.log('Auto-apply:', f)} />
               </SheetContent>
             </Sheet>
           </div>
 
           {filteredProducts.length > 0 ? (
-            <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
-              {filteredProducts.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </div>
+            <>
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+                {/* Simulated 32 products for layout demonstration */}
+                {Array.from({ length: Math.min(32, filteredProducts.length * 8) }).map((_, i) => (
+                  <ProductCard 
+                    key={`${filteredProducts[i % filteredProducts.length].id}-${i}`} 
+                    product={filteredProducts[i % filteredProducts.length]} 
+                  />
+                ))}
+              </div>
+
+              {/* Professional Pagination Footer */}
+              <div className="pt-16 pb-8 border-t flex flex-col items-center gap-6">
+                <div className="flex items-center gap-1.5 md:gap-3">
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    className="h-9 px-4 rounded-xl border-primary/20 text-primary font-black uppercase text-[10px] tracking-widest hover:bg-primary hover:text-white transition-all"
+                    disabled={currentPage === 1}
+                    onClick={() => setCurrentPage(p => Math.max(1, p - 1))}
+                  >
+                    <ChevronLeft size={14} className="mr-1" /> Previous
+                  </Button>
+
+                  <div className="flex items-center gap-1">
+                    {[1, 2, 3, 4, 5].map(p => (
+                      <Button
+                        key={p}
+                        variant={currentPage === p ? "default" : "ghost"}
+                        size="sm"
+                        className={cn(
+                          "w-9 h-9 rounded-xl font-black text-xs transition-all",
+                          currentPage === p ? "bg-primary text-white shadow-lg" : "text-muted-foreground hover:text-primary"
+                        )}
+                        onClick={() => setCurrentPage(p)}
+                      >
+                        {p}
+                      </Button>
+                    ))}
+                    <span className="px-2 text-muted-foreground">...</span>
+                    <Button variant="ghost" size="sm" className="w-9 h-9 rounded-xl font-black text-xs text-muted-foreground">166</Button>
+                  </div>
+
+                  <Button 
+                    variant="outline" 
+                    size="sm"
+                    className="h-9 px-4 rounded-xl border-primary/20 text-primary font-black uppercase text-[10px] tracking-widest hover:bg-primary hover:text-white transition-all"
+                    onClick={() => setCurrentPage(p => p + 1)}
+                  >
+                    Next <ChevronRight size={14} className="ml-1" />
+                  </Button>
+                </div>
+
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground">
+                  Page <span className="text-primary">{currentPage}</span> of <span className="text-primary">166</span>
+                </p>
+              </div>
+            </>
           ) : (
             <div className="py-20 text-center bg-primary/5 rounded-xl border border-dashed border-primary/20">
               <p className="font-bold text-muted-foreground">No products found in this category.</p>

@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from 'next/link';
@@ -83,9 +82,9 @@ export function Header() {
                       Home
                       <ChevronRight size={18} className="opacity-0 group-hover:opacity-100 transition-all text-primary" />
                     </Link>
-                    <Link href="/shop" className="text-lg font-bold hover:text-primary transition-colors flex items-center justify-between group">
+                    <Link href="/shop" className="text-lg font-bold hover:text-primary transition-colors flex items-center justify-between group text-primary">
                       Shop
-                      <ChevronRight size={18} className="opacity-0 group-hover:opacity-100 transition-all text-primary" />
+                      <ChevronRight size={18} className="opacity-100 transition-all text-primary" />
                     </Link>
                     <Link href="#" className="text-lg font-bold hover:text-primary transition-colors flex items-center justify-between group">
                       New Arrivals
@@ -95,18 +94,6 @@ export function Header() {
                       Flash Deals
                       <ChevronRight size={18} className="opacity-0 group-hover:opacity-100 transition-all text-primary" />
                     </Link>
-                    
-                    <div className="pt-8 border-t space-y-4">
-                      <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest">Personal</p>
-                      <Link href="#" className="text-lg font-bold hover:text-primary transition-colors flex items-center justify-between group">
-                        My Account
-                        <ChevronRight size={18} className="opacity-0 group-hover:opacity-100 transition-all text-primary" />
-                      </Link>
-                      <Link href="#" className="text-lg font-bold hover:text-primary transition-colors flex items-center justify-between group">
-                        My Orders
-                        <ChevronRight size={18} className="opacity-0 group-hover:opacity-100 transition-all text-primary" />
-                      </Link>
-                    </div>
                   </nav>
                 </TabsContent>
 
@@ -146,7 +133,7 @@ export function Header() {
         {/* Desktop Navigation */}
         <nav className="hidden md:flex flex-1 items-center gap-6 text-sm font-medium">
           <Link href="/" className="hover:text-primary transition-colors font-bold uppercase tracking-tight text-xs">Home</Link>
-          <Link href="/shop" className="hover:text-primary transition-colors font-bold uppercase tracking-tight text-xs">Shop</Link>
+          <Link href="/shop" className="text-primary hover:text-primary/80 transition-colors font-black uppercase tracking-tight text-xs border-b-2 border-primary">Shop</Link>
           
           <DropdownMenu>
             <DropdownMenuTrigger className="flex items-center gap-1 hover:text-primary transition-colors font-bold uppercase tracking-tight text-xs outline-none group">
