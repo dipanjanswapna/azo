@@ -1,7 +1,7 @@
 "use client";
 
 import Link from 'next/link';
-import { ShoppingCart, Search, Menu, X, Heart, ChevronRight } from 'lucide-react';
+import { ShoppingCart, Search, Menu, X, Heart, ChevronRight, LayoutGrid, List } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useCart } from '@/app/lib/cart-context';
@@ -16,6 +16,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { useState } from 'react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 export function Header() {
   const { totalItems, cart, updateQuantity, removeFromCart, totalPrice } = useCart();
@@ -38,45 +39,90 @@ export function Header() {
                   Menu
                 </SheetTitle>
               </SheetHeader>
-              <div className="flex-1 overflow-y-auto p-6">
-                <nav className="flex flex-col gap-2">
-                  <Link href="/" className="text-lg font-bold hover:text-primary transition-colors py-2">Home</Link>
-                  
-                  <div className="pt-4 pb-2">
-                    <h4 className="text-[10px] font-black uppercase text-muted-foreground tracking-widest mb-2">Categories</h4>
-                    <Accordion type="single" collapsible className="w-full">
-                      {CATEGORIES.map((cat) => (
-                        <AccordionItem value={cat.id} key={cat.id} className="border-none">
-                          <AccordionTrigger className="py-2 text-sm font-bold hover:no-underline hover:text-primary">
-                            {cat.name}
-                          </AccordionTrigger>
-                          <AccordionContent className="pb-2 pl-4 border-l-2 border-primary/10 ml-1">
-                            {cat.subCategories ? (
-                              <div className="space-y-4 pt-2">
-                                {cat.subCategories.map((sub, idx) => (
-                                  <div key={idx} className="space-y-2">
-                                    <p className="text-[10px] font-black uppercase opacity-60">{sub.title}</p>
-                                    <div className="flex flex-col gap-1">
-                                      {sub.items.map((item, itemIdx) => (
-                                        <Link key={itemIdx} href="#" className="text-xs hover:text-primary py-1">{item}</Link>
-                                      ))}
-                                    </div>
-                                  </div>
-                                ))}
-                              </div>
-                            ) : (
-                              <Link href="#" className="text-xs hover:text-primary py-1 block">View All {cat.name}</Link>
-                            )}
-                          </AccordionContent>
-                        </AccordionItem>
-                      ))}
-                    </Accordion>
-                  </div>
+              
+              <Tabs defaultValue="menu" className="flex-1 flex flex-col overflow-hidden">
+                <TabsList className="grid w-full grid-cols-2 rounded-none bg-muted/50 p-0 h-12 border-b">
+                  <TabsTrigger 
+                    value="menu" 
+                    className="rounded-none data-[state=active]:bg-white data-[state=active]:text-primary border-r flex items-center gap-2 font-bold text-xs uppercase"
+                  >
+                    <List size={16} /> Main Menu
+                  </TabsTrigger>
+                  <TabsTrigger 
+                    value="categories" 
+                    className="rounded-none data-[state=active]:bg-white data-[state=active]:text-primary flex items-center gap-2 font-bold text-xs uppercase"
+                  >
+                    <LayoutGrid size={16} /> Categories
+                  </TabsTrigger>
+                </TabsList>
 
-                  <Link href="#" className="text-lg font-bold hover:text-primary transition-colors py-2 border-t mt-4">New Arrivals</Link>
-                  <Link href="#" className="text-lg font-bold hover:text-primary transition-colors py-2">Support</Link>
-                </nav>
-              </div>
+                <TabsContent value="menu" className="flex-1 overflow-y-auto p-6 m-0">
+                  <nav className="flex flex-col gap-4">
+                    <Link href="/" className="text-lg font-bold hover:text-primary transition-colors flex items-center justify-between group">
+                      Home
+                      <ChevronRight size={18} className="opacity-0 group-hover:opacity-100 transition-all text-primary" />
+                    </Link>
+                    <Link href="#" className="text-lg font-bold hover:text-primary transition-colors flex items-center justify-between group">
+                      New Arrivals
+                      <ChevronRight size={18} className="opacity-0 group-hover:opacity-100 transition-all text-primary" />
+                    </Link>
+                    <Link href="#" className="text-lg font-bold hover:text-primary transition-colors flex items-center justify-between group">
+                      Flash Deals
+                      <ChevronRight size={18} className="opacity-0 group-hover:opacity-100 transition-all text-primary" />
+                    </Link>
+                    <Link href="#" className="text-lg font-bold hover:text-primary transition-colors flex items-center justify-between group">
+                      Support
+                      <ChevronRight size={18} className="opacity-0 group-hover:opacity-100 transition-all text-primary" />
+                    </Link>
+                    
+                    <div className="pt-8 border-t space-y-4">
+                      <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest">Personal</p>
+                      <Link href="#" className="text-lg font-bold hover:text-primary transition-colors flex items-center justify-between group">
+                        My Account
+                        <ChevronRight size={18} className="opacity-0 group-hover:opacity-100 transition-all text-primary" />
+                      </Link>
+                      <Link href="#" className="text-lg font-bold hover:text-primary transition-colors flex items-center justify-between group">
+                        My Orders
+                        <ChevronRight size={18} className="opacity-0 group-hover:opacity-100 transition-all text-primary" />
+                      </Link>
+                      <Link href="#" className="text-lg font-bold hover:text-primary transition-colors flex items-center justify-between group">
+                        Wishlist
+                        <ChevronRight size={18} className="opacity-0 group-hover:opacity-100 transition-all text-primary" />
+                      </Link>
+                    </div>
+                  </nav>
+                </TabsContent>
+
+                <TabsContent value="categories" className="flex-1 overflow-y-auto p-6 m-0">
+                  <Accordion type="single" collapsible className="w-full">
+                    {CATEGORIES.map((cat) => (
+                      <AccordionItem value={cat.id} key={cat.id} className="border-b last:border-none">
+                        <AccordionTrigger className="py-4 text-sm font-bold hover:no-underline hover:text-primary uppercase tracking-tight">
+                          {cat.name}
+                        </AccordionTrigger>
+                        <AccordionContent className="pb-4 pl-4 border-l-2 border-primary/10 ml-1">
+                          {cat.subCategories ? (
+                            <div className="space-y-4 pt-2">
+                              {cat.subCategories.map((sub, idx) => (
+                                <div key={idx} className="space-y-2">
+                                  <p className="text-[10px] font-black uppercase opacity-60 text-primary">{sub.title}</p>
+                                  <div className="flex flex-col gap-1">
+                                    {sub.items.map((item, itemIdx) => (
+                                      <Link key={itemIdx} href="#" className="text-xs hover:text-primary py-2 block border-b border-muted/30 last:border-none">{item}</Link>
+                                    ))}
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          ) : (
+                            <Link href="#" className="text-xs hover:text-primary py-2 block">View All {cat.name}</Link>
+                          )}
+                        </AccordionContent>
+                      </AccordionItem>
+                    ))}
+                  </Accordion>
+                </TabsContent>
+              </Tabs>
             </SheetContent>
           </Sheet>
         </div>
