@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from 'next/link';
@@ -41,6 +42,7 @@ export function Header() {
               </SheetHeader>
               
               <Tabs defaultValue="menu" className="flex-1 flex flex-col overflow-hidden">
+                {/* Drawer Tabs */}
                 <TabsList className="grid w-full grid-cols-2 rounded-none bg-muted/50 p-0 h-12 border-b">
                   <TabsTrigger 
                     value="menu" 
@@ -56,6 +58,7 @@ export function Header() {
                   </TabsTrigger>
                 </TabsList>
 
+                {/* Main Menu Tab */}
                 <TabsContent value="menu" className="flex-1 overflow-y-auto p-6 m-0">
                   <nav className="flex flex-col gap-4">
                     <Link href="/" className="text-lg font-bold hover:text-primary transition-colors flex items-center justify-between group">
@@ -93,6 +96,7 @@ export function Header() {
                   </nav>
                 </TabsContent>
 
+                {/* Categories Tab (Accordion) */}
                 <TabsContent value="categories" className="flex-1 overflow-y-auto p-6 m-0">
                   <Accordion type="single" collapsible className="w-full">
                     {CATEGORIES.map((cat) => (
