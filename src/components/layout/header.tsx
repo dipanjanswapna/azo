@@ -2,7 +2,21 @@
 "use client";
 
 import Link from 'next/link';
-import { ShoppingCart, Search, Menu, X, Heart, ChevronRight, LayoutGrid, List } from 'lucide-react';
+import { 
+  ShoppingCart, 
+  Search, 
+  Menu, 
+  X, 
+  Heart, 
+  ChevronRight, 
+  LayoutGrid, 
+  List, 
+  ChevronDown, 
+  Store, 
+  BellRing, 
+  Headset, 
+  Presentation 
+} from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useCart } from '@/app/lib/cart-context';
@@ -18,6 +32,12 @@ import { Badge } from '@/components/ui/badge';
 import { useState } from 'react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export function Header() {
   const { totalItems, cart, updateQuantity, removeFromCart, totalPrice } = useCart();
@@ -135,6 +155,38 @@ export function Header() {
         <nav className="hidden md:flex flex-1 items-center gap-6 text-sm font-medium">
           <Link href="/" className="hover:text-primary transition-colors font-bold uppercase tracking-tight text-xs">Home</Link>
           <Link href="#" className="hover:text-primary transition-colors font-bold uppercase tracking-tight text-xs">Shop</Link>
+          
+          <DropdownMenu>
+            <DropdownMenuTrigger className="flex items-center gap-1 hover:text-primary transition-colors font-bold uppercase tracking-tight text-xs outline-none">
+              More <ChevronDown size={14} className="text-muted-foreground" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="w-56 p-2 rounded-xl border shadow-xl">
+              <DropdownMenuItem asChild>
+                <Link href="#" className="flex items-center gap-3 py-3 px-3 cursor-pointer group">
+                  <Store size={18} className="text-primary" />
+                  <span className="font-medium">Become a Seller</span>
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link href="#" className="flex items-center gap-3 py-3 px-3 cursor-pointer group">
+                  <BellRing size={18} className="text-primary" />
+                  <span className="font-medium">Notification Settings</span>
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link href="#" className="flex items-center gap-3 py-3 px-3 cursor-pointer group">
+                  <Headset size={18} className="text-primary" />
+                  <span className="font-medium">24x7 Customer Care</span>
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild>
+                <Link href="#" className="flex items-center gap-3 py-3 px-3 cursor-pointer group">
+                  <Presentation size={18} className="text-primary" />
+                  <span className="font-medium">Advertise</span>
+                </Link>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         </nav>
 
         {/* CENTER: Logo (Text Only) */}
