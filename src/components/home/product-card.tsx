@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from 'next/link';
@@ -31,10 +32,17 @@ export function ProductCard({ product }: { product: Product }) {
 
       <CardContent className="p-3 flex-1 flex flex-col justify-between gap-1">
         <div className="space-y-0.5">
-          {/* Rating */}
-          <div className="flex items-center gap-1 text-yellow-500 mb-0.5">
-            <Star size={10} fill="currentColor" />
-            <span className="text-[10px] font-bold text-foreground">{product.rating}</span>
+          {/* Rating and Stock */}
+          <div className="flex items-center justify-between mb-0.5">
+            <div className="flex items-center gap-1 text-yellow-500">
+              <Star size={10} fill="currentColor" />
+              <span className="text-[10px] font-bold text-foreground">{product.rating}</span>
+            </div>
+            {product.stock !== undefined && (
+              <span className="text-[9px] font-bold text-muted-foreground uppercase tracking-tighter">
+                {product.stock} Left
+              </span>
+            )}
           </div>
           {/* Product Name */}
           <h3 className="font-bold text-xs md:text-sm line-clamp-1 group-hover:text-primary transition-colors">

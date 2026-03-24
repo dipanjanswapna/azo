@@ -98,5 +98,53 @@ export const PRODUCTS: Product[] = [
     reviews: 93,
     stock: 8,
     discount: 11
+  },
+  {
+    id: '7',
+    name: 'Smart Home Hub v3',
+    description: 'Control your entire home with one simple device.',
+    category: 'Gadget',
+    price: 129.00,
+    image: 'https://picsum.photos/seed/hub/600/600',
+    features: ['Voice Control', 'Zigbee Support'],
+    rating: 4.4,
+    reviews: 42,
+    stock: 25
+  },
+  {
+    id: '8',
+    name: 'Portable SSD 2TB',
+    description: 'Lightning fast storage for your files and media.',
+    category: 'Accessories',
+    price: 189.99,
+    image: 'https://picsum.photos/seed/ssd/600/600',
+    features: ['USB-C', 'Drop Proof'],
+    rating: 4.9,
+    reviews: 156,
+    stock: 18
+  },
+  {
+    id: '9',
+    name: 'Pro Camera Lens 50mm',
+    description: 'The perfect portrait lens for every photographer.',
+    category: 'Camera',
+    price: 299.00,
+    image: 'https://picsum.photos/seed/lens/600/600',
+    features: ['f/1.8 Aperture', 'Fast Focus'],
+    rating: 4.7,
+    reviews: 78,
+    stock: 5
+  },
+  {
+    id: '10',
+    name: 'Ergo Desk Chair',
+    description: 'Work in comfort all day long.',
+    category: 'Office',
+    price: 259.00,
+    image: 'https://picsum.photos/seed/chair/600/600',
+    features: ['Lumbar Support', 'Mesh Back'],
+    rating: 4.5,
+    reviews: 230,
+    stock: 30
   }
 ];
