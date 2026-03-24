@@ -17,9 +17,9 @@ export default function Home() {
     <div className="balanced-container pb-12">
       <HeroCarousel />
       
-      <FlashSaleSection />
-
       <CategorySection />
+      
+      <FlashSaleSection />
       
       {/* Responsive Section */}
       <div className="py-8 space-y-6">
