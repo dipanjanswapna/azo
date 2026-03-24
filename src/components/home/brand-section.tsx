@@ -18,9 +18,9 @@ const BRANDS = [
 export function BrandSection() {
   return (
     <section className="py-8 md:py-12 relative">
-      {/* Red Brand Badge - Adjusted for mobile */}
+      {/* Pink Brand Badge - Replaces the old red badge */}
       <div className="absolute top-4 md:top-8 left-2 md:left-4 z-10">
-        <div className="bg-[#FF3B30] text-white px-4 md:px-6 py-1.5 md:py-2 rounded-full font-bold text-sm md:text-lg shadow-lg uppercase tracking-tight">
+        <div className="bg-primary text-white px-4 md:px-6 py-1.5 md:py-2 rounded-full font-bold text-sm md:text-lg shadow-lg uppercase tracking-tight">
           Shop by Brands
         </div>
       </div>
