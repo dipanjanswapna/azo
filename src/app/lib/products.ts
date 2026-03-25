@@ -48,6 +48,9 @@ export interface Product {
   deliveryDetails?: string;
   reviews?: Review[];
   color?: string;
+  isPreOrder?: boolean;
+  isPreBook?: boolean;
+  releaseDate?: string;
 }
 
 export const PRODUCTS: Product[] = [
@@ -103,47 +106,39 @@ export const PRODUCTS: Product[] = [
     reviews: [{ id: 'r3', user: 'Mike K.', rating: 5, comment: 'Solid battery.', date: '2024-01-20' }]
   },
   {
-    id: '3',
-    name: 'SyncBook Air 13',
-    description: 'Power meets portability.',
+    id: 'pre-1',
+    name: 'SyncVision VR Max',
+    description: 'The future of spatial computing is here. Pre-order now to be the first to experience it.',
     motherCategory: 'Computing',
-    category: 'Laptop',
-    subCategory: 'Ultrabook',
-    brand: 'Apple',
-    price: 999.99,
-    oldPrice: 1099.99,
-    image: 'https://picsum.photos/seed/laptop/600/600',
-    features: ['M2 Chip', 'Liquid Retina'],
-    rating: 4.9,
-    reviewsCount: 240,
-    stock: 30,
-    discount: 10,
-    baseSku: 'SB-A13-M2',
-    color: 'Space Gray',
-    specifications: [{ label: 'Processor', value: 'M2' }],
-    warranty: '1 Year Warranty',
-    deliveryDetails: '2-3 Business Days'
+    category: 'VR',
+    subCategory: 'Headsets',
+    brand: 'SyncTech',
+    price: 3499.99,
+    image: 'https://picsum.photos/seed/vr/600/600',
+    features: ['8K Display', 'Eye Tracking'],
+    rating: 5.0,
+    reviewsCount: 0,
+    baseSku: 'SV-VR-MAX',
+    isPreOrder: true,
+    releaseDate: '2024-12-15',
+    deliveryDetails: 'Ships on release date: Dec 15, 2024',
+    highlights: ['Spatial Audio', 'Mixed Reality Pass-through']
   },
   {
-    id: '4',
-    name: 'SyncDisplay Ultra',
-    description: 'Beautify your workstation.',
-    motherCategory: 'Computing',
-    category: 'Monitor',
-    subCategory: '4K Display',
-    brand: 'LG',
-    price: 349.99,
-    oldPrice: 399.99,
-    image: 'https://picsum.photos/seed/monitor/600/600',
-    features: ['4K UHD', 'HDR10'],
-    rating: 4.7,
-    reviewsCount: 156,
-    stock: 18,
-    discount: 12,
-    baseSku: 'SD-U27-4K',
-    color: 'Black',
-    specifications: [{ label: 'Resolution', value: '3840 x 2160' }],
-    warranty: '3 Years Warranty',
-    deliveryDetails: 'Express Shipping Available'
+    id: 'book-1',
+    name: 'SyncTesla Drone X',
+    description: 'Revolutionary autonomous drone. Pre-book your production slot today.',
+    motherCategory: 'Gadget',
+    category: 'Drones',
+    subCategory: 'Autonomous',
+    brand: 'SyncTesla',
+    price: 1299.99,
+    image: 'https://picsum.photos/seed/drone/600/600',
+    features: ['AI Navigation', '40min Flight'],
+    rating: 4.9,
+    reviewsCount: 12,
+    baseSku: 'ST-DRONE-X',
+    isPreBook: true,
+    deliveryDetails: 'Batch 1 shipping in Q1 2025'
   }
 ];

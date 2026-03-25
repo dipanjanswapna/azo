@@ -20,7 +20,9 @@ import {
   QrCode,
   ImageIcon,
   ChevronRight,
-  Zap
+  Zap,
+  Calendar,
+  Bookmark
 } from 'lucide-react';
 import { RecommendationsSection } from '@/components/product/recommendations-section';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -63,7 +65,7 @@ export default function ProductDetailPage() {
       image: mainImage 
     });
     toast({
-      title: "Added to Cart",
+      title: product.isPreOrder ? "Pre-order Added!" : product.isPreBook ? "Pre-booking Added!" : "Added to Cart",
       description: `${product.name} is now in your cart.`,
     });
   };
@@ -88,6 +90,10 @@ export default function ProductDetailPage() {
     );
   }
 
+  const isSpecialAction = product.isPreOrder || product.isPreBook;
+  const actionText = product.isPreOrder ? "PRE-ORDER NOW" : product.isPreBook ? "PRE-BOOK NOW" : "BUY IT NOW";
+  const actionColor = product.isPreOrder ? "bg-blue-600 hover:bg-blue-700" : product.isPreBook ? "bg-emerald-600 hover:bg-emerald-700" : "bg-primary hover:bg-primary/90";
+
   return (
     <div className="container mx-auto px-4 py-6 md:py-12 max-w-7xl">
       <nav className="flex items-center gap-1.5 md:gap-2 mb-6 md:mb-8 text-[11px] md:text-sm font-medium overflow-x-auto no-scrollbar whitespace-nowrap pb-2">
@@ -106,9 +112,16 @@ export default function ProductDetailPage() {
               alt={product.name} 
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
-            <div className="absolute top-4 right-4 bg-white px-3 py-1.5 rounded-full shadow-md flex items-center gap-2 text-[10px] font-black text-primary border border-primary/10">
-              <ImageIcon size={12} /> SKU SYNCED IMAGE
-            </div>
+            {product.isPreOrder && (
+              <div className="absolute top-4 left-4 bg-blue-600 text-white px-4 py-2 rounded-full shadow-lg flex items-center gap-2 text-[10px] font-black uppercase tracking-widest">
+                <Calendar size={14} /> Pre-order Active
+              </div>
+            )}
+            {product.isPreBook && (
+              <div className="absolute top-4 left-4 bg-emerald-600 text-white px-4 py-2 rounded-full shadow-lg flex items-center gap-2 text-[10px] font-black uppercase tracking-widest">
+                <Bookmark size={14} /> Pre-booking Live
+              </div>
+            )}
           </div>
           
           <div className="bg-primary/5 rounded-xl p-4 md:p-6 flex items-center justify-between border border-primary/10">
@@ -127,10 +140,10 @@ export default function ProductDetailPage() {
         <div className="space-y-6 md:space-y-8">
           <div className="space-y-3 md:space-y-4">
             <div className="flex items-center gap-2">
-              <Badge className="bg-primary text-white uppercase font-black px-2 md:px-3 py-0.5 md:py-1 rounded-full text-[9px] md:text-[10px] tracking-widest border-none">
-                {product.category}
+              <Badge className={cn("text-white uppercase font-black px-2 md:px-3 py-0.5 md:py-1 rounded-full text-[9px] md:text-[10px] tracking-widest border-none", product.isPreOrder ? "bg-blue-600" : product.isPreBook ? "bg-emerald-600" : "bg-primary")}>
+                {product.isPreOrder ? "Upcoming" : product.isPreBook ? "Exclusive" : product.category}
               </Badge>
-              {product.stock && product.stock < 10 && (
+              {product.stock && product.stock < 10 && !isSpecialAction && (
                 <Badge variant="destructive" className="rounded-full px-2 md:px-3 text-[9px] md:text-[10px] font-black uppercase tracking-widest">
                   Low Stock
                 </Badge>
@@ -147,7 +160,9 @@ export default function ProductDetailPage() {
                   <Star key={i} size={14} fill={i < Math.floor(product.rating) ? "currentColor" : "none"} strokeWidth={i < Math.floor(product.rating) ? 0 : 2} />
                 ))}
               </div>
-              <span className="text-[10px] md:text-sm font-bold text-muted-foreground">({product.rating}/5 from {product.reviewsCount} reviews)</span>
+              <span className="text-[10px] md:text-sm font-bold text-muted-foreground">
+                {isSpecialAction ? "Highly Anticipated" : `(${product.rating}/5 from ${product.reviewsCount} reviews)`}
+              </span>
             </div>
 
             <div className="flex items-end gap-3">
@@ -206,16 +221,20 @@ export default function ProductDetailPage() {
           <div className="flex flex-col gap-4">
             <Button 
               onClick={handleBuyNow} 
-              className="w-full bg-primary hover:bg-primary/90 h-14 md:h-16 text-sm md:text-base font-black rounded-xl shadow-lg uppercase tracking-wider text-white flex items-center justify-center gap-2 transition-transform active:scale-95"
+              className={cn(
+                "w-full h-14 md:h-16 text-sm md:text-base font-black rounded-xl shadow-lg uppercase tracking-wider text-white flex items-center justify-center gap-2 transition-transform active:scale-95",
+                actionColor
+              )}
             >
-              <Zap size={20} fill="currentColor" /> BUY IT NOW
+              {product.isPreOrder ? <Calendar size={20} /> : product.isPreBook ? <Bookmark size={20} /> : <Zap size={20} fill="currentColor" />} 
+              {actionText}
             </Button>
             <Button 
               onClick={handleAddToCart}
               variant="outline"
               className="w-full border-2 border-primary text-primary hover:bg-primary/5 h-14 md:h-16 text-sm md:text-base font-black rounded-xl uppercase tracking-wider flex items-center justify-center transition-transform active:scale-95"
             >
-              <ShoppingCart size={20} /> ADD TO CART
+              <ShoppingCart size={20} /> {isSpecialAction ? "RESERVE ITEM" : "ADD TO CART"}
             </Button>
           </div>
 

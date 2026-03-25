@@ -3,12 +3,13 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Plus, Star, Heart, Zap } from 'lucide-react';
+import { Plus, Star, Heart, Zap, Calendar, Bookmark } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Product } from '@/app/lib/products';
 import { useCart } from '@/app/lib/cart-context';
 import { useToast } from '@/hooks/use-toast';
+import { cn } from '@/lib/utils';
 
 export function ProductCard({ product }: { product: Product }) {
   const { addToCart } = useCart();
@@ -20,21 +21,36 @@ export function ProductCard({ product }: { product: Product }) {
     e.stopPropagation();
     addToCart(product);
     toast({
-      title: "Added to Cart!",
+      title: product.isPreOrder ? "Pre-order Added!" : product.isPreBook ? "Pre-booking Added!" : "Added to Cart!",
       description: `${product.name} has been added to your shopping cart.`,
     });
   };
 
-  const handleBuyNow = (e: React.MouseEvent) => {
+  const handleAction = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
     addToCart(product);
     router.push('/checkout');
   };
 
+  const actionText = product.isPreOrder ? "Pre-order" : product.isPreBook ? "Pre-book" : "Buy Now";
+  const actionColor = product.isPreOrder ? "bg-blue-600" : product.isPreBook ? "bg-emerald-600" : "bg-primary";
+
   return (
     <Card className="group border border-primary/5 hover:border-primary/20 hover:shadow-soft transition-all duration-300 bg-white rounded-xl overflow-hidden flex flex-col h-full">
       <div className="relative aspect-square overflow-hidden bg-primary/5">
+        {/* Special Status Badges */}
+        {product.isPreOrder && (
+          <div className="absolute top-2 left-2 z-10 bg-blue-600 text-white text-[9px] font-black px-2 py-0.5 rounded-full shadow-sm flex items-center gap-1 uppercase tracking-widest">
+            <Calendar size={10} /> Pre-order
+          </div>
+        )}
+        {product.isPreBook && (
+          <div className="absolute top-2 left-2 z-10 bg-emerald-600 text-white text-[9px] font-black px-2 py-0.5 rounded-full shadow-sm flex items-center gap-1 uppercase tracking-widest">
+            <Bookmark size={10} /> Pre-book
+          </div>
+        )}
+
         <Link href={`/products/${product.id}`} className="block h-full">
           <img 
             src={product.image} 
@@ -47,12 +63,17 @@ export function ProductCard({ product }: { product: Product }) {
         >
           <Heart size={14} />
         </button>
-        {/* Buy Now Overlay Button */}
+        
+        {/* Action Overlay Button */}
         <button 
-          onClick={handleBuyNow}
-          className="absolute bottom-2 left-2 right-2 bg-primary text-white text-[10px] font-black py-2 rounded-lg opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all flex items-center justify-center gap-1 uppercase tracking-widest shadow-lg"
+          onClick={handleAction}
+          className={cn(
+            "absolute bottom-2 left-2 right-2 text-white text-[10px] font-black py-2 rounded-lg opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all flex items-center justify-center gap-1 uppercase tracking-widest shadow-lg",
+            actionColor
+          )}
         >
-          <Zap size={10} fill="currentColor" /> Buy Now
+          {product.isPreOrder ? <Calendar size={10} /> : product.isPreBook ? <Bookmark size={10} /> : <Zap size={10} fill="currentColor" />} 
+          {actionText}
         </button>
       </div>
 
@@ -63,9 +84,14 @@ export function ProductCard({ product }: { product: Product }) {
               <Star size={10} fill="currentColor" />
               <span className="text-[10px] font-bold text-foreground">{product.rating || '4.8'}</span>
             </div>
-            {product.stock !== undefined && (
+            {product.stock !== undefined && !product.isPreOrder && !product.isPreBook && (
               <span className="text-[9px] font-black text-primary uppercase tracking-tighter">
                 {product.stock} LEFT
+              </span>
+            )}
+            {(product.isPreOrder || product.isPreBook) && (
+              <span className="text-[9px] font-black text-muted-foreground uppercase tracking-tighter">
+                Limited Slots
               </span>
             )}
           </div>
@@ -86,7 +112,10 @@ export function ProductCard({ product }: { product: Product }) {
           <Button 
             onClick={handleAddToCart} 
             size="icon"
-            className="h-8 w-8 rounded-lg bg-primary hover:bg-primary/90 text-white shadow-sm shrink-0"
+            className={cn(
+              "h-8 w-8 rounded-lg text-white shadow-sm shrink-0",
+              actionColor
+            )}
           >
             <Plus size={16} strokeWidth={3} />
           </Button>
