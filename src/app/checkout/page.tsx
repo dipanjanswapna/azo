@@ -281,7 +281,7 @@ export default function CheckoutPage() {
             <div className="text-center py-16 space-y-8 animate-in zoom-in-95 duration-700 bg-white rounded-2xl shadow-xl">
               <div className="flex justify-center">
                 <div className="bg-primary/10 p-8 rounded-full text-primary shadow-inner">
-                  <CheckCircle2 size={80} md:size={100} strokeWidth={2.5} />
+                  <CheckCircle2 size={80} strokeWidth={2.5} />
                 </div>
               </div>
               <div className="space-y-2 px-4">
