@@ -13,7 +13,8 @@ import {
   LayoutGrid, 
   List, 
   Store, 
-  ArrowRight
+  ArrowRight,
+  Home
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -84,14 +85,14 @@ export function Header() {
                   <Menu className="h-6 w-6 text-primary" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="w-[300px] flex flex-col p-0">
+              <SheetContent side="left" className="w-[300px] flex flex-col p-0 bg-white">
                 <SheetHeader className="p-6 border-b bg-white">
                   <SheetTitle className="text-left font-headline font-black text-2xl text-primary uppercase">
                     Menu
                   </SheetTitle>
                 </SheetHeader>
                 
-                <Tabs defaultValue="menu" className="flex-1 flex flex-col overflow-hidden">
+                <Tabs defaultValue="menu" className="flex-1 flex flex-col overflow-hidden bg-white">
                   <TabsList className="grid w-full grid-cols-2 rounded-none bg-muted/50 p-0 h-12 border-b">
                     <TabsTrigger 
                       value="menu" 
@@ -156,15 +157,15 @@ export function Header() {
           <nav className="hidden md:flex items-center gap-8">
             <Link 
               href="/" 
-              className="text-[10px] font-black uppercase tracking-[0.2em] text-primary hover:opacity-70 transition-all active:scale-95"
+              className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-primary hover:opacity-70 transition-all active:scale-95"
             >
-              Home
+              <Home size={14} /> Home
             </Link>
             <Link 
               href="/shop" 
-              className="text-[10px] font-black uppercase tracking-[0.2em] text-primary hover:opacity-70 transition-all active:scale-95"
+              className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-primary hover:opacity-70 transition-all active:scale-95"
             >
-              Shop
+              <Store size={14} /> Shop
             </Link>
           </nav>
         </div>
@@ -198,7 +199,7 @@ export function Header() {
                 )}
               </Button>
             </SheetTrigger>
-            <SheetContent className="w-full sm:max-w-md flex flex-col p-0 bg-white">
+            <SheetContent className="w-full sm:max-w-md flex flex-col p-0 bg-white shadow-2xl">
               <div className="p-6 border-b bg-white">
                 <SheetHeader>
                   <SheetTitle className="flex items-center gap-2 text-2xl text-primary uppercase font-black">
@@ -260,7 +261,7 @@ export function Header() {
           ref={searchRef}
           className="absolute top-full left-0 w-full bg-white shadow-2xl border-b animate-in slide-in-from-top-4 duration-300 z-[110]"
         >
-          <div className="balanced-container py-8 md:py-12 space-y-6">
+          <div className="balanced-container py-8 md:py-12 space-y-6 bg-white">
             <form onSubmit={handleSearchSubmit} className="relative">
               <Input 
                 placeholder="Search premium tech products, brands, categories..." 
@@ -306,21 +307,6 @@ export function Header() {
                     </Link>
                   ))}
                 </div>
-              </div>
-            )}
-
-            {!searchQuery && (
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-4">
-                {['Laptops', 'Audio', 'Gaming', 'Accessories'].map(tag => (
-                  <button 
-                    key={tag}
-                    onClick={() => setSearchQuery(tag)}
-                    className="flex items-center justify-between p-4 bg-primary/5 rounded-2xl border border-primary/10 hover:border-primary group transition-all"
-                  >
-                    <span className="text-[10px] font-black uppercase tracking-widest">{tag}</span>
-                    <ChevronRight size={14} className="text-primary group-hover:translate-x-1 transition-transform" />
-                  </button>
-                ))}
               </div>
             )}
           </div>

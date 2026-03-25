@@ -47,6 +47,7 @@ export function ProductCard({ product }: { product: Product }) {
         >
           <Heart size={14} />
         </button>
+        {/* Buy Now Overlay Button */}
         <button 
           onClick={handleBuyNow}
           className="absolute bottom-2 left-2 right-2 bg-primary text-white text-[10px] font-black py-2 rounded-lg opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all flex items-center justify-center gap-1 uppercase tracking-widest shadow-lg"

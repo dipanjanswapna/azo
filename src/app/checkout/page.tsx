@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -61,48 +62,48 @@ export default function CheckoutPage() {
       <div className="grid md:grid-cols-3 gap-8">
         <div className="md:col-span-2">
           {step === 1 && (
-            <Card className="border-none shadow-xl rounded-xl overflow-hidden">
+            <Card className="border-none shadow-xl rounded-xl overflow-hidden bg-white">
               <CardHeader className="bg-primary/5">
                 <CardTitle className="flex items-center gap-2"><User size={20} className="text-primary" /> Personal Information</CardTitle>
               </CardHeader>
               <CardContent className="p-6 space-y-4">
                 <div className="grid gap-2">
                   <Label htmlFor="name">Full Name</Label>
-                  <Input id="name" placeholder="John Doe" value={form.name} onChange={e => setForm({...form, name: e.target.value})} />
+                  <Input id="name" placeholder="John Doe" value={form.name} onChange={e => setForm({...form, name: e.target.value})} className="rounded-xl" />
                 </div>
                 <div className="grid gap-2">
                   <Label htmlFor="email">Email Address</Label>
-                  <Input id="email" type="email" placeholder="john@example.com" value={form.email} onChange={e => setForm({...form, email: e.target.value})} />
+                  <Input id="email" type="email" placeholder="john@example.com" value={form.email} onChange={e => setForm({...form, email: e.target.value})} className="rounded-xl" />
                 </div>
-                <Button onClick={nextStep} className="w-full h-12 text-lg bg-primary hover:bg-primary/90 rounded-xl">Continue to Shipping</Button>
+                <Button onClick={nextStep} className="w-full h-12 text-lg bg-primary hover:bg-primary/90 rounded-xl font-bold">Continue to Shipping</Button>
               </CardContent>
             </Card>
           )}
 
           {step === 2 && (
-            <Card className="border-none shadow-xl rounded-xl overflow-hidden">
+            <Card className="border-none shadow-xl rounded-xl overflow-hidden bg-white">
               <CardHeader className="bg-primary/5">
                 <CardTitle className="flex items-center gap-2"><Truck size={20} className="text-primary" /> Shipping Details</CardTitle>
               </CardHeader>
               <CardContent className="p-6 space-y-4">
                 <div className="grid gap-2">
                   <Label htmlFor="address">Address</Label>
-                  <Input id="address" placeholder="123 Street Name" value={form.address} onChange={e => setForm({...form, address: e.target.value})} />
+                  <Input id="address" placeholder="123 Street Name" value={form.address} onChange={e => setForm({...form, address: e.target.value})} className="rounded-xl" />
                 </div>
                 <div className="grid gap-2">
                   <Label htmlFor="city">City</Label>
-                  <Input id="city" placeholder="New York" value={form.city} onChange={e => setForm({...form, city: e.target.value})} />
+                  <Input id="city" placeholder="New York" value={form.city} onChange={e => setForm({...form, city: e.target.value})} className="rounded-xl" />
                 </div>
                 <div className="flex gap-4 pt-4">
-                  <Button variant="outline" onClick={() => setStep(1)} className="flex-1 h-12 border-primary text-primary rounded-xl">Back</Button>
-                  <Button onClick={nextStep} className="flex-1 h-12 bg-primary hover:bg-primary/90 rounded-xl">Continue to Payment</Button>
+                  <Button variant="outline" onClick={() => setStep(1)} className="flex-1 h-12 border-primary text-primary rounded-xl font-bold">Back</Button>
+                  <Button onClick={nextStep} className="flex-1 h-12 bg-primary hover:bg-primary/90 rounded-xl font-bold">Continue to Payment</Button>
                 </div>
               </CardContent>
             </Card>
           )}
 
           {step === 3 && (
-            <Card className="border-none shadow-xl rounded-xl overflow-hidden">
+            <Card className="border-none shadow-xl rounded-xl overflow-hidden bg-white">
               <CardHeader className="bg-primary/5">
                 <CardTitle className="flex items-center gap-2"><CreditCard size={20} className="text-primary" /> Payment Method</CardTitle>
               </CardHeader>
@@ -114,10 +115,10 @@ export default function CheckoutPage() {
                 </div>
                 <div className="grid gap-2">
                   <Label htmlFor="card">Card Number</Label>
-                  <Input id="card" placeholder="**** **** **** ****" value={form.card} onChange={e => setForm({...form, card: e.target.value})} />
+                  <Input id="card" placeholder="**** **** **** ****" value={form.card} onChange={e => setForm({...form, card: e.target.value})} className="rounded-xl" />
                 </div>
                 <div className="flex gap-4 pt-4">
-                  <Button variant="outline" onClick={() => setStep(2)} className="flex-1 h-12 border-primary text-primary rounded-xl">Back</Button>
+                  <Button variant="outline" onClick={() => setStep(2)} className="flex-1 h-12 border-primary text-primary rounded-xl font-bold">Back</Button>
                   <Button onClick={handleComplete} className="flex-1 h-12 bg-primary hover:bg-primary/90 font-bold rounded-xl">Complete Order</Button>
                 </div>
               </CardContent>
@@ -135,7 +136,7 @@ export default function CheckoutPage() {
               <p className="text-xl text-muted-foreground max-w-md mx-auto">
                 Thank you for shopping with ShopSync. Your order #SS-9281 has been confirmed.
               </p>
-              <Button asChild size="lg" className="bg-primary hover:bg-primary/90 h-14 px-8 rounded-xl">
+              <Button asChild size="lg" className="bg-primary hover:bg-primary/90 h-14 px-8 rounded-xl font-bold shadow-lg">
                 <Link href="/">Return to Shop</Link>
               </Button>
             </div>
@@ -144,7 +145,7 @@ export default function CheckoutPage() {
 
         {step < 4 && (
           <div className="space-y-6">
-            <Card className="border-none shadow-lg rounded-xl">
+            <Card className="border-none shadow-lg rounded-xl bg-white">
               <CardHeader>
                 <CardTitle className="text-lg">Order Summary</CardTitle>
               </CardHeader>

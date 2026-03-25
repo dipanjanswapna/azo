@@ -97,7 +97,7 @@ function FlashSaleCard({ product }: { product: Product }) {
         </button>
       </div>
 
-      <CardContent className="p-3 flex-1 flex flex-col justify-between gap-1">
+      <CardContent className="p-3 flex-1 flex flex-col justify-between gap-1 bg-white">
         <div className="space-y-1">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1 text-yellow-500">
