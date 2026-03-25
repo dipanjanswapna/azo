@@ -1,4 +1,3 @@
-
 "use client";
 
 import { 
@@ -16,8 +15,7 @@ import {
   Heart, 
   Settings, 
   LogOut, 
-  ChevronDown,
-  ShieldCheck
+  ChevronDown
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
@@ -47,7 +45,7 @@ export function UserMenu() {
           <ChevronDown size={14} className="text-primary/40 group-hover:text-primary transition-colors" />
         </div>
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-56 p-2 mt-2 rounded-2xl shadow-2xl border-none bg-white" align="end">
+      <DropdownMenuContent className="w-56 p-2 mt-2 rounded-2xl shadow-2xl border-none bg-white z-[210]" align="end">
         <DropdownMenuLabel className="px-3 py-2">
           <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest">Account Hub</p>
         </DropdownMenuLabel>
