@@ -92,7 +92,7 @@ export default function CheckoutPage() {
     <div className="container mx-auto px-4 py-8 md:py-16 max-w-6xl">
       <AuthModal open={showAuthModal} onOpenChange={setShowAuthModal} />
 
-      {/* Step Indicator - Responsive Scaling */}
+      {/* Step Indicator */}
       <div className="flex justify-between mb-10 md:mb-16 relative px-2 md:px-4 max-w-2xl mx-auto">
         {[1, 2, 3].map(i => (
           <div key={i} className="flex flex-col items-center z-10">
@@ -100,7 +100,7 @@ export default function CheckoutPage() {
               "w-8 h-8 md:w-12 md:h-12 rounded-full flex items-center justify-center border-2 transition-all duration-500 font-black text-xs md:text-base",
               step >= i ? 'bg-primary border-primary text-white shadow-lg' : 'bg-white border-muted text-muted-foreground'
             )}>
-              {step > i ? <CheckCircle2 size={16} /> : i}
+              {step > i ? <CheckCircle2 className="w-4 h-4 md:w-6 md:h-6" /> : i}
             </div>
             <span className={cn(
               "text-[9px] md:text-[10px] mt-2 font-black uppercase tracking-widest text-center",
@@ -118,7 +118,6 @@ export default function CheckoutPage() {
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Main Form Area */}
         <div className="lg:col-span-2 space-y-6">
           {step === 1 && (
             <Card className="border-none shadow-xl rounded-xl overflow-hidden bg-white">
@@ -205,7 +204,7 @@ export default function CheckoutPage() {
                 </RadioGroup>
 
                 {deliveryMethod === 'home_delivery' ? (
-                  <div className="space-y-4 animate-in fade-in slide-in-from-top-2 duration-300">
+                  <div className="space-y-4">
                     <h3 className="text-[10px] font-black uppercase tracking-widest text-primary/60">Shipping Address</h3>
                     <div className="grid gap-4">
                       <div className="grid gap-2">
@@ -219,7 +218,7 @@ export default function CheckoutPage() {
                     </div>
                   </div>
                 ) : (
-                  <div className="space-y-4 animate-in fade-in slide-in-from-top-2 duration-300">
+                  <div className="space-y-4">
                     <h3 className="text-[10px] font-black uppercase tracking-widest text-primary/60">Select Pickup Branch</h3>
                     <div className="grid grid-cols-1 gap-3">
                       {BRANCHES.map(branch => (
@@ -324,7 +323,6 @@ export default function CheckoutPage() {
           )}
         </div>
 
-        {/* Sidebar Summary Area */}
         {step < 4 && (
           <div className="space-y-6">
             <Card className="border-none shadow-xl rounded-2xl bg-white overflow-hidden sticky top-24">

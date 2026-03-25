@@ -8,14 +8,13 @@ import {
   Search, 
   Menu, 
   X, 
-  Heart, 
-  ChevronRight, 
   LayoutGrid, 
   List, 
   Store, 
   ArrowRight,
   Home,
-  User
+  User,
+  ChevronRight
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -45,7 +44,7 @@ export function Header() {
   const router = useRouter();
   
   // Simulation: Logged in state
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isLoggedIn] = useState(false);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -91,7 +90,7 @@ export function Header() {
                   <Menu className="h-6 w-6 text-primary" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="w-[300px] flex flex-col p-0 bg-white">
+              <SheetContent side="left" className="w-[300px] flex flex-col p-0 bg-white border-none shadow-2xl">
                 <SheetHeader className="p-6 border-b bg-white">
                   <SheetTitle className="text-left font-headline font-black text-2xl text-primary uppercase">
                     Menu
@@ -99,7 +98,7 @@ export function Header() {
                 </SheetHeader>
                 
                 <Tabs defaultValue="menu" className="flex-1 flex flex-col overflow-hidden bg-white">
-                  <TabsList className="grid w-full grid-cols-2 rounded-none bg-muted/50 p-0 h-12 border-b">
+                  <TabsList className="grid w-full grid-cols-2 rounded-none bg-neutral-100 p-0 h-12 border-b">
                     <TabsTrigger 
                       value="menu" 
                       className="rounded-none data-[state=active]:bg-white data-[state=active]:text-primary border-r flex items-center gap-2 font-bold text-xs uppercase"
@@ -203,7 +202,6 @@ export function Header() {
             {isSearchOpen ? <X size={22} className="text-primary" /> : <Search size={22} className="text-primary" />}
           </Button>
 
-          {/* User Auth Section */}
           <div className="hidden md:block">
             {isLoggedIn ? (
               <UserMenu />
@@ -229,7 +227,7 @@ export function Header() {
                 )}
               </Button>
             </SheetTrigger>
-            <SheetContent className="w-full sm:max-w-md flex flex-col p-0 bg-white shadow-2xl">
+            <SheetContent className="w-full sm:max-w-md flex flex-col p-0 bg-white shadow-2xl border-none">
               <div className="p-6 border-b bg-white">
                 <SheetHeader>
                   <SheetTitle className="flex items-center gap-2 text-2xl text-primary uppercase font-black">
@@ -238,28 +236,28 @@ export function Header() {
                 </SheetHeader>
               </div>
               
-              <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-white">
+              <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-neutral-50/50">
                 {cart.length === 0 ? (
                   <div className="flex flex-col items-center justify-center h-full text-center space-y-4">
-                    <div className="bg-secondary p-6 rounded-full text-primary/40">
+                    <div className="bg-white p-6 rounded-full text-primary/40 shadow-sm">
                       <ShoppingCart size={48} />
                     </div>
                     <p className="text-muted-foreground font-black uppercase">Empty Cart</p>
-                    <Button asChild variant="outline" className="border-primary text-primary rounded-xl px-8 font-black uppercase text-xs"><Link href="/shop">Start Shopping</Link></Button>
+                    <Button asChild variant="outline" className="border-primary text-primary rounded-xl px-8 font-black uppercase text-xs hover:bg-primary/5"><Link href="/shop">Start Shopping</Link></Button>
                   </div>
                 ) : (
                   cart.map(item => (
-                    <div key={item.id} className="flex gap-4 p-3 bg-primary/5 rounded-xl border border-primary/10">
-                      <div className="h-16 w-16 shrink-0 rounded-xl bg-white overflow-hidden shadow-sm">
+                    <div key={item.id} className="flex gap-4 p-3 bg-white rounded-xl border border-primary/10 shadow-sm">
+                      <div className="h-16 w-16 shrink-0 rounded-xl bg-neutral-100 overflow-hidden">
                         <img src={item.image} alt={item.name} className="h-full w-full object-cover" />
                       </div>
                       <div className="flex-1 min-w-0">
                         <h4 className="font-black text-sm truncate uppercase tracking-tighter">{item.name}</h4>
                         <p className="text-primary font-black text-sm">${item.price}</p>
                         <div className="flex items-center gap-2 mt-2">
-                          <button onClick={() => updateQuantity(item.id, -1)} className="w-6 h-6 rounded-lg bg-white border border-primary/20 text-primary flex items-center justify-center font-black">-</button>
+                          <button onClick={() => updateQuantity(item.id, -1)} className="w-6 h-6 rounded-lg bg-neutral-100 border border-primary/5 text-primary flex items-center justify-center font-black transition-colors hover:bg-primary/10">-</button>
                           <span className="text-xs font-black w-4 text-center">{item.quantity}</span>
-                          <button onClick={() => updateQuantity(item.id, 1)} className="w-6 h-6 rounded-lg bg-white border border-primary/20 text-primary flex items-center justify-center font-black">+</button>
+                          <button onClick={() => updateQuantity(item.id, 1)} className="w-6 h-6 rounded-lg bg-neutral-100 border border-primary/5 text-primary flex items-center justify-center font-black transition-colors hover:bg-primary/10">+</button>
                         </div>
                       </div>
                       <Button variant="ghost" size="icon" className="text-destructive h-8 w-8 hover:bg-destructive/10" onClick={() => removeFromCart(item.id)}>
@@ -271,7 +269,7 @@ export function Header() {
               </div>
 
               {cart.length > 0 && (
-                <div className="p-6 bg-white border-t space-y-4 shadow-[0_-10px_40px_rgba(0,0,0,0.05)]">
+                <div className="p-6 bg-white border-t space-y-4 shadow-xl">
                   <div className="flex justify-between items-center px-2">
                     <span className="text-muted-foreground font-black uppercase tracking-widest text-[10px]">Total Payable</span>
                     <span className="font-black text-2xl text-primary">${totalPrice.toFixed(2)}</span>
@@ -298,7 +296,7 @@ export function Header() {
                 autoFocus
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-14 h-14 md:h-16 bg-primary/5 border-primary/10 rounded-2xl focus-visible:ring-primary font-black uppercase text-sm md:text-lg tracking-tight placeholder:opacity-50"
+                className="pl-14 h-14 md:h-16 bg-neutral-100 border-none rounded-2xl focus-visible:ring-primary font-black uppercase text-sm md:text-lg tracking-tight placeholder:opacity-50"
               />
               <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-primary" size={24} />
               {searchQuery && (
@@ -323,7 +321,7 @@ export function Header() {
                       onClick={() => setIsSearchOpen(false)}
                       className="group flex items-center gap-4 p-3 bg-white border border-primary/10 rounded-2xl hover:border-primary hover:shadow-md transition-all"
                     >
-                      <div className="w-14 h-14 rounded-xl overflow-hidden bg-primary/5 shrink-0">
+                      <div className="w-14 h-14 rounded-xl overflow-hidden bg-neutral-100 shrink-0">
                         <img src={p.image} alt={p.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform" />
                       </div>
                       <div className="min-w-0 flex-1">

@@ -1,15 +1,15 @@
+
 "use client";
 
 import { useState, useRef, useEffect } from 'react';
-import { MessageSquare, Send, X, Bot, Sparkles, ShoppingBag } from 'lucide-react';
+import { Send, X, Bot, ShoppingBag } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { shoppingAssistant, ShoppingAssistantOutput } from '@/ai/flows/shopping-assistant-flow';
+import { shoppingAssistant } from '@/ai/flows/shopping-assistant-flow';
 import { PRODUCTS, Product } from '@/app/lib/products';
 import Link from 'next/link';
-import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 
 type Message = {
@@ -70,7 +70,7 @@ export function ChatBot() {
       }]);
     } catch (error) {
       console.error("Chat error:", error);
-      setMessages(prev => [...prev, { role: 'assistant', content: "I'm sorry, I'm having trouble connecting right now. Please try again later." }]);
+      setMessages(prev => [...prev, { role: 'assistant', content: "I'm sorry, I'm currently undergoing maintenance to serve you better. Please try again in a moment!" }]);
     } finally {
       setIsLoading(false);
     }
@@ -78,7 +78,6 @@ export function ChatBot() {
 
   return (
     <>
-      {/* Small Floating Toggle Button - Middle Right */}
       <button
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
@@ -92,9 +91,8 @@ export function ChatBot() {
         </div>
       </button>
 
-      {/* Chat Window */}
       {isOpen && (
-        <Card className="fixed right-4 bottom-4 md:bottom-auto md:top-1/2 md:-translate-y-1/2 w-[90vw] md:w-[400px] h-[600px] max-h-[80vh] z-[210] shadow-2xl border-2 border-primary/20 flex flex-col animate-in slide-in-from-right-10 duration-300">
+        <Card className="fixed right-4 bottom-4 md:bottom-auto md:top-1/2 md:-translate-y-1/2 w-[90vw] md:w-[400px] h-[600px] max-h-[80vh] z-[210] shadow-2xl border-2 border-primary/20 flex flex-col animate-in slide-in-from-right-10 duration-300 bg-white">
           <CardHeader className="bg-primary text-white p-4 flex flex-row items-center justify-between rounded-t-xl">
             <div className="flex items-center gap-2">
               <div className="bg-white/20 p-2 rounded-lg">

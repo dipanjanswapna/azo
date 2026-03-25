@@ -13,7 +13,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { LogIn, UserPlus, Mail, Lock, User, Github, Chrome } from 'lucide-react';
+import { LogIn, UserPlus, Mail, Lock, User, Chrome } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
 
@@ -63,7 +63,7 @@ export function AuthModal({ trigger, defaultTab = 'login', open, onOpenChange }:
         </div>
 
         <Tabs defaultValue={activeTab} onValueChange={(v) => setActiveTab(v as any)} className="w-full">
-          <TabsList className="grid w-full grid-cols-2 rounded-none bg-neutral-50 h-14 p-0 border-b">
+          <TabsList className="grid w-full grid-cols-2 rounded-none bg-neutral-100 h-14 p-0 border-b">
             <TabsTrigger 
               value="login" 
               className="rounded-none data-[state=active]:bg-white data-[state=active]:text-primary font-black uppercase text-[10px] tracking-widest border-r"
@@ -78,14 +78,14 @@ export function AuthModal({ trigger, defaultTab = 'login', open, onOpenChange }:
             </TabsTrigger>
           </TabsList>
 
-          <div className="p-8 space-y-6">
+          <div className="p-8 space-y-6 bg-white">
             <TabsContent value="login" className="m-0 space-y-4 animate-in fade-in slide-in-from-bottom-2 duration-300">
               <form onSubmit={handleLogin} className="space-y-4">
                 <div className="space-y-2">
                   <Label className="text-[10px] font-black uppercase tracking-widest opacity-60">Email Address</Label>
                   <div className="relative">
                     <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={16} />
-                    <Input placeholder="name@example.com" className="pl-10 h-12 rounded-xl border-primary/10 focus:ring-primary" required />
+                    <Input placeholder="name@example.com" className="pl-10 h-12 rounded-xl border-primary/10 focus:ring-primary bg-neutral-50" required />
                   </div>
                 </div>
                 <div className="space-y-2">
@@ -95,7 +95,7 @@ export function AuthModal({ trigger, defaultTab = 'login', open, onOpenChange }:
                   </div>
                   <div className="relative">
                     <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={16} />
-                    <Input type="password" placeholder="••••••••" className="pl-10 h-12 rounded-xl border-primary/10 focus:ring-primary" required />
+                    <Input type="password" placeholder="••••••••" className="pl-10 h-12 rounded-xl border-primary/10 focus:ring-primary bg-neutral-50" required />
                   </div>
                 </div>
                 <Button type="submit" className="w-full h-14 bg-primary hover:bg-primary/90 rounded-xl font-black uppercase tracking-widest text-xs shadow-lg transition-all active:scale-95">
@@ -110,21 +110,21 @@ export function AuthModal({ trigger, defaultTab = 'login', open, onOpenChange }:
                   <Label className="text-[10px] font-black uppercase tracking-widest opacity-60">Full Name</Label>
                   <div className="relative">
                     <User className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={16} />
-                    <Input placeholder="John Doe" className="pl-10 h-12 rounded-xl border-primary/10 focus:ring-primary" required />
+                    <Input placeholder="John Doe" className="pl-10 h-12 rounded-xl border-primary/10 focus:ring-primary bg-neutral-50" required />
                   </div>
                 </div>
                 <div className="space-y-2">
                   <Label className="text-[10px] font-black uppercase tracking-widest opacity-60">Email Address</Label>
                   <div className="relative">
                     <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={16} />
-                    <Input type="email" placeholder="name@example.com" className="pl-10 h-12 rounded-xl border-primary/10 focus:ring-primary" required />
+                    <Input type="email" placeholder="name@example.com" className="pl-10 h-12 rounded-xl border-primary/10 focus:ring-primary bg-neutral-50" required />
                   </div>
                 </div>
                 <div className="space-y-2">
                   <Label className="text-[10px] font-black uppercase tracking-widest opacity-60">Password</Label>
                   <div className="relative">
                     <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={16} />
-                    <Input type="password" placeholder="Min 8 characters" className="pl-10 h-12 rounded-xl border-primary/10 focus:ring-primary" required />
+                    <Input type="password" placeholder="Min 8 characters" className="pl-10 h-12 rounded-xl border-primary/10 focus:ring-primary bg-neutral-50" required />
                   </div>
                 </div>
                 <Button type="submit" className="w-full h-14 bg-primary hover:bg-primary/90 rounded-xl font-black uppercase tracking-widest text-xs shadow-lg transition-all active:scale-95">
@@ -133,7 +133,7 @@ export function AuthModal({ trigger, defaultTab = 'login', open, onOpenChange }:
               </form>
             </TabsContent>
 
-            <div className="relative">
+            <div className="relative pt-2">
               <div className="absolute inset-0 flex items-center"><span className="w-full border-t border-muted"></span></div>
               <div className="relative flex justify-center text-[9px] font-black uppercase tracking-widest"><span className="bg-white px-2 text-muted-foreground">Or Continue With</span></div>
             </div>

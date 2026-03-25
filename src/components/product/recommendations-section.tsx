@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState, useRef } from 'react';
@@ -11,18 +12,21 @@ export function RecommendationsSection() {
   const { cart, browsingHistory } = useCart();
   const [recommendations, setRecommendations] = useState<Product[]>([]);
   const [loading, setLoading] = useState(false);
+  const [isError, setIsError] = useState(false);
   const lastInputs = useRef({ cartLength: 0, historyLength: 0 });
 
   useEffect(() => {
     async function getRecommendations() {
-      // Avoid infinite loops by checking if lengths actually changed
+      // Prevent redundant calls
       if (browsingHistory.length === lastInputs.current.historyLength && 
           cart.length === lastInputs.current.cartLength) return;
       
+      // Don't call if no context available
       if (browsingHistory.length === 0 && cart.length === 0) return;
       
       lastInputs.current = { cartLength: cart.length, historyLength: browsingHistory.length };
       setLoading(true);
+      setIsError(false);
 
       try {
         const result = await personalizedProductRecommendations({
@@ -43,7 +47,10 @@ export function RecommendationsSection() {
 
         setRecommendations(recommendedProducts);
       } catch (error) {
-        console.error("Failed to get recommendations", error);
+        // AI Key issues or network errors will be caught here
+        // We set error state to silently hide the section
+        console.warn("AI recommendation failed (likely API Key issue). Hiding section.");
+        setIsError(true);
       } finally {
         setLoading(false);
       }
@@ -52,6 +59,8 @@ export function RecommendationsSection() {
     getRecommendations();
   }, [cart, browsingHistory]);
 
+  // Silently hide the section if there's an error (like the leaked key) or no recommendations
+  if (isError) return null; 
   if (recommendations.length === 0 && !loading) return null;
 
   return (
@@ -61,8 +70,8 @@ export function RecommendationsSection() {
           <Sparkles size={20} className="md:w-6 md:h-6" />
         </div>
         <div>
-          <h2 className="text-xl md:text-3xl font-bold font-headline text-primary">Just For You</h2>
-          <p className="text-xs md:text-sm text-primary/60 font-medium">AI-powered recommendations</p>
+          <h2 className="text-xl md:text-3xl font-bold font-headline text-primary uppercase tracking-tighter">Just For You</h2>
+          <p className="text-[10px] md:text-sm text-primary/60 font-black uppercase tracking-widest">AI-powered recommendations</p>
         </div>
       </div>
       
