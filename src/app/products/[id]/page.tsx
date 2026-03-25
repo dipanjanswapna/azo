@@ -1,45 +1,40 @@
 
 "use client";
 
-import { useParams } from 'next/navigation';
+import { useParams, useRouter } from 'next/navigation';
 import { useEffect, useState, useMemo } from 'react';
 import { PRODUCTS, Product, ProductVariant } from '@/app/lib/products';
 import { useCart } from '@/app/lib/cart-context';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
 import { 
   ShoppingCart, 
   Check, 
   Star, 
   Shield, 
   Truck, 
-  Printer, 
   Info, 
   Package, 
   Settings, 
   Globe,
   QrCode,
-  Camera,
-  MessageCircle,
   ImageIcon,
-  ChevronRight
+  ChevronRight,
+  Zap
 } from 'lucide-react';
 import { RecommendationsSection } from '@/components/product/recommendations-section';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Progress } from '@/components/ui/progress';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { toast } from '@/hooks/use-toast';
 
 export default function ProductDetailPage() {
   const { id } = useParams();
+  const router = useRouter();
   const { addToCart, trackView } = useCart();
   
   const product = PRODUCTS.find(p => p.id === id);
   const [selectedVariant, setSelectedVariant] = useState<ProductVariant | null>(null);
-  const [newReview, setNewReview] = useState({ rating: 5, comment: '', images: [] as string[] });
 
   useEffect(() => {
     if (product) {
@@ -59,12 +54,29 @@ export default function ProductDetailPage() {
     return selectedVariant?.image || product?.image || '';
   }, [product, selectedVariant]);
 
-  const handlePostReview = () => {
-    toast({
-      title: "Review Submitted",
-      description: "Thank you for your feedback! Your review will be visible after moderation.",
+  const handleAddToCart = () => {
+    if (!product) return;
+    addToCart({ 
+      ...product, 
+      price: currentPrice, 
+      id: `${product.id}-${selectedVariant?.sku || 'base'}`, 
+      image: mainImage 
     });
-    setNewReview({ rating: 5, comment: '', images: [] });
+    toast({
+      title: "Added to Cart",
+      description: `${product.name} is now in your cart.`,
+    });
+  };
+
+  const handleBuyNow = () => {
+    if (!product) return;
+    addToCart({ 
+      ...product, 
+      price: currentPrice, 
+      id: `${product.id}-${selectedVariant?.sku || 'base'}`, 
+      image: mainImage 
+    });
+    router.push('/checkout');
   };
 
   if (!product) {
@@ -78,19 +90,15 @@ export default function ProductDetailPage() {
 
   return (
     <div className="container mx-auto px-4 py-6 md:py-12 max-w-7xl">
-      {/* Breadcrumb Navigation */}
       <nav className="flex items-center gap-1.5 md:gap-2 mb-6 md:mb-8 text-[11px] md:text-sm font-medium overflow-x-auto no-scrollbar whitespace-nowrap pb-2">
         <Link href="/" className="text-muted-foreground hover:text-primary transition-colors">Home</Link>
         <ChevronRight size={14} className="text-muted-foreground/40 shrink-0" />
-        <Link href={`/categories/${product.motherCategory.toLowerCase()}`} className="text-muted-foreground hover:text-primary transition-colors">{product.motherCategory}</Link>
+        <Link href="/shop" className="text-muted-foreground hover:text-primary transition-colors">Shop</Link>
         <ChevronRight size={14} className="text-muted-foreground/40 shrink-0" />
-        <Link href={`/categories/${product.category.toLowerCase()}`} className="text-muted-foreground hover:text-primary transition-colors">{product.category}</Link>
-        <ChevronRight size={14} className="text-muted-foreground/40 shrink-0" />
-        <span className="font-bold text-foreground">{product.subCategory}</span>
+        <span className="font-bold text-foreground">{product.name}</span>
       </nav>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 mb-12 md:mb-16">
-        {/* Visual Showcase */}
         <div className="space-y-4 md:space-y-6">
           <div className="aspect-square bg-white rounded-xl overflow-hidden shadow-xl border-4 border-white group relative">
             <img 
@@ -114,15 +122,8 @@ export default function ProductDetailPage() {
               <QrCode size={40} className="text-primary md:w-12 md:h-12" />
             </div>
           </div>
-
-          <Button asChild variant="outline" className="w-full border-primary/20 text-primary hover:bg-primary/5 h-11 md:h-12 rounded-xl text-xs md:text-sm">
-            <Link href={`/products/${product.id}/print-skus`} className="flex items-center gap-2 font-bold">
-              <Printer size={16} /> Print All Variant SKU Labels
-            </Link>
-          </Button>
         </div>
 
-        {/* Product Info */}
         <div className="space-y-6 md:space-y-8">
           <div className="space-y-3 md:space-y-4">
             <div className="flex items-center gap-2">
@@ -159,7 +160,6 @@ export default function ProductDetailPage() {
             </div>
           </div>
 
-          {/* Variants */}
           {product.variants && product.variants.length > 0 && (
             <div className="space-y-3 md:space-y-4 bg-primary/5 p-4 md:p-6 rounded-xl border border-primary/10">
               <h3 className="text-[10px] font-black uppercase tracking-widest text-primary/60">Select Variant</h3>
@@ -185,7 +185,6 @@ export default function ProductDetailPage() {
             </div>
           )}
 
-          {/* Highlights */}
           {product.highlights && (
             <div className="space-y-3 md:space-y-4">
               <h3 className="flex items-center gap-2 font-black text-[10px] md:text-sm uppercase tracking-widest text-primary">
@@ -204,7 +203,22 @@ export default function ProductDetailPage() {
             </div>
           )}
 
-          {/* Delivery Details */}
+          <div className="flex flex-col gap-4">
+            <Button 
+              onClick={handleBuyNow} 
+              className="w-full bg-primary hover:bg-primary/90 h-14 md:h-16 text-sm md:text-base font-black rounded-xl shadow-lg uppercase tracking-wider text-white flex items-center justify-center gap-2 transition-transform active:scale-95"
+            >
+              <Zap size={20} fill="currentColor" /> BUY IT NOW
+            </Button>
+            <Button 
+              onClick={handleAddToCart}
+              variant="outline"
+              className="w-full border-2 border-primary text-primary hover:bg-primary/5 h-14 md:h-16 text-sm md:text-base font-black rounded-xl uppercase tracking-wider flex items-center justify-center transition-transform active:scale-95"
+            >
+              <ShoppingCart size={20} /> ADD TO CART
+            </Button>
+          </div>
+
           <div className="p-3 md:p-4 bg-primary/5 border border-primary/10 rounded-xl flex items-center gap-4">
             <div className="p-2 md:p-3 bg-white rounded-xl shadow-sm text-primary shrink-0">
               <Truck size={20} className="md:w-6 md:h-6" />
@@ -214,26 +228,9 @@ export default function ProductDetailPage() {
               <p className="text-[10px] md:text-xs font-bold">{product.deliveryDetails || "Standard Shipping: 3-5 Days"}</p>
             </div>
           </div>
-
-          {/* Actions */}
-          <div className="flex flex-col gap-4">
-            <Button 
-              onClick={() => addToCart({ ...product, price: currentPrice, id: `${product.id}-${selectedVariant?.sku || 'base'}`, image: mainImage })} 
-              className="w-full bg-primary hover:bg-primary/90 h-14 md:h-16 text-sm md:text-base font-black rounded-full shadow-lg uppercase tracking-wider text-white flex items-center justify-center gap-2 transition-transform active:scale-95"
-            >
-              <ShoppingCart className="h-5 w-5" /> ADD TO SHOPPING CART
-            </Button>
-            <Button 
-              variant="outline"
-              className="w-full border-2 border-primary text-primary hover:bg-primary/5 h-14 md:h-16 text-sm md:text-base font-black rounded-full uppercase tracking-wider flex items-center justify-center transition-transform active:scale-95"
-            >
-              DIRECT BUY
-            </Button>
-          </div>
         </div>
       </div>
 
-      {/* Deep Details Tabs */}
       <div className="mb-12 md:mb-20">
         <Tabs defaultValue="description" className="w-full">
           <TabsList className="w-full justify-start h-auto p-1 bg-primary/5 rounded-xl border border-primary/10 overflow-x-auto no-scrollbar flex-nowrap">
@@ -247,19 +244,6 @@ export default function ProductDetailPage() {
             <div className="max-w-3xl space-y-4">
               <h3 className="text-xl md:text-2xl font-black font-headline uppercase tracking-tighter text-primary">Product Description</h3>
               <p className="text-muted-foreground leading-relaxed text-sm md:text-lg">{product.description}</p>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 pt-4 md:pt-6">
-                {product.features.map((f, i) => (
-                  <div key={i} className="flex gap-4">
-                    <div className="shrink-0 w-8 h-8 md:w-10 md:h-10 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
-                      <Package size={16} className="md:w-5 md:h-5" />
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-xs md:text-sm uppercase text-primary">{f}</h4>
-                      <p className="text-[10px] md:text-xs text-muted-foreground">Certified premium grade quality.</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
             </div>
           </TabsContent>
 
@@ -306,54 +290,6 @@ export default function ProductDetailPage() {
           </TabsContent>
         </Tabs>
       </div>
-
-      {/* Ratings & Reviews */}
-      <section className="mb-12 md:mb-20">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 md:gap-6 mb-6 md:mb-8">
-          <h2 className="text-2xl md:text-3xl font-black font-headline uppercase tracking-tighter text-primary">Ratings & Reviews</h2>
-          <Button className="bg-primary hover:bg-primary/90 text-white font-black rounded-xl uppercase tracking-widest text-[10px] px-6 py-2.5 h-auto">
-            Write a Review
-          </Button>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
-          <div className="space-y-6 md:space-y-8">
-            <div className="bg-white p-6 md:p-8 rounded-xl border border-primary/10 shadow-sm text-center">
-              <p className="text-5xl md:text-6xl font-black text-primary">{product.rating}</p>
-              <div className="flex justify-center text-yellow-500 mb-2">
-                {Array.from({ length: 5 }).map((_, i) => (
-                  <Star key={i} size={18} fill={i < 4 ? "currentColor" : "none"} strokeWidth={i < 4 ? 0 : 2} />
-                ))}
-              </div>
-              <p className="text-[9px] md:text-xs font-bold text-muted-foreground uppercase tracking-widest">Based on {product.reviewsCount} verified reviews</p>
-            </div>
-          </div>
-
-          <div className="lg:col-span-2 space-y-4 md:space-y-6">
-            {product.reviews?.map((review) => (
-              <div key={review.id} className="p-5 md:p-8 bg-white border border-primary/10 rounded-xl shadow-sm space-y-3 md:space-y-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 md:w-10 md:h-10 bg-primary text-white rounded-xl flex items-center justify-center font-black text-xs md:text-sm">
-                      {review.user.charAt(0)}
-                    </div>
-                    <div>
-                      <p className="font-black text-[10px] md:text-sm uppercase text-primary">{review.user}</p>
-                      <p className="text-[8px] md:text-[10px] text-muted-foreground font-bold">{review.date}</p>
-                    </div>
-                  </div>
-                  <div className="flex text-yellow-500">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} size={12} fill={i < review.rating ? "currentColor" : "none"} strokeWidth={i < review.rating ? 0 : 2} />
-                    ))}
-                  </div>
-                </div>
-                <p className="text-muted-foreground font-medium leading-relaxed text-xs md:text-base">{review.comment}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <RecommendationsSection />
     </div>

@@ -2,7 +2,8 @@
 "use client";
 
 import Link from 'next/link';
-import { Plus, Star, Heart } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { Plus, Star, Heart, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Product } from '@/app/lib/products';
@@ -12,6 +13,7 @@ import { useToast } from '@/hooks/use-toast';
 export function ProductCard({ product }: { product: Product }) {
   const { addToCart } = useCart();
   const { toast } = useToast();
+  const router = useRouter();
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -23,9 +25,15 @@ export function ProductCard({ product }: { product: Product }) {
     });
   };
 
+  const handleBuyNow = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    addToCart(product);
+    router.push('/checkout');
+  };
+
   return (
     <Card className="group border border-primary/5 hover:border-primary/20 hover:shadow-soft transition-all duration-300 bg-white rounded-xl overflow-hidden flex flex-col h-full">
-      {/* Square Image Section */}
       <div className="relative aspect-square overflow-hidden bg-primary/5">
         <Link href={`/products/${product.id}`} className="block h-full">
           <img 
@@ -34,17 +42,21 @@ export function ProductCard({ product }: { product: Product }) {
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         </Link>
-        {/* Wishlist Heart Icon */}
         <button 
           className="absolute top-2 right-2 h-7 w-7 rounded-full bg-white shadow-sm flex items-center justify-center text-muted-foreground hover:text-primary transition-colors border"
         >
           <Heart size={14} />
         </button>
+        <button 
+          onClick={handleBuyNow}
+          className="absolute bottom-2 left-2 right-2 bg-primary text-white text-[10px] font-black py-2 rounded-lg opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all flex items-center justify-center gap-1 uppercase tracking-widest shadow-lg"
+        >
+          <Zap size={10} fill="currentColor" /> Buy Now
+        </button>
       </div>
 
       <CardContent className="p-3 flex-1 flex flex-col justify-between gap-1">
         <div className="space-y-1">
-          {/* Rating and Stock Row */}
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1 text-yellow-500">
               <Star size={10} fill="currentColor" />
@@ -56,13 +68,11 @@ export function ProductCard({ product }: { product: Product }) {
               </span>
             )}
           </div>
-          {/* Product Name */}
           <h3 className="font-bold text-xs md:text-sm line-clamp-1 group-hover:text-primary transition-colors text-neutral-800">
             <Link href={`/products/${product.id}`}>{product.name}</Link>
           </h3>
         </div>
         
-        {/* Pricing & Add Button */}
         <div className="flex items-center justify-between gap-2 mt-2">
           <div className="flex flex-col leading-tight">
             <span className="text-sm md:text-base font-black text-primary">${product.price}</span>
