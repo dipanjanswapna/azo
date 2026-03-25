@@ -85,7 +85,7 @@ export const PRODUCTS: Product[] = [
   {
     id: '2',
     name: 'SyncWatch Pro 2',
-    description: 'The ultimate fitness companion.',
+    description: 'The ultimate fitness companion with advanced sensors and 7-day battery life.',
     motherCategory: 'Electronics',
     category: 'Wearables',
     subCategory: 'Smart Watches',
@@ -127,7 +127,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'book-1',
     name: 'SyncTesla Drone X',
-    description: 'Revolutionary autonomous drone. Pre-book your production slot today.',
+    description: 'Revolutionary autonomous drone with AI-powered flight paths. Pre-book your production slot today.',
     motherCategory: 'Gadget',
     category: 'Drones',
     subCategory: 'Autonomous',
