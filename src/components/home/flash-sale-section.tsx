@@ -10,6 +10,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { useCart } from '@/app/lib/cart-context';
 import { Plus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { useToast } from '@/hooks/use-toast';
 
 export function FlashSaleSection() {
   const flashSaleProducts = PRODUCTS.slice(0, 6);
@@ -24,7 +25,7 @@ export function FlashSaleSection() {
           </Badge>
         </div>
         <Link 
-          href="#" 
+          href="/shop" 
           className="text-primary font-bold text-sm flex items-center gap-1 hover:underline"
         >
           View All <ChevronRight size={16} />
@@ -55,6 +56,17 @@ export function FlashSaleSection() {
 
 function FlashSaleCard({ product }: { product: Product }) {
   const { addToCart } = useCart();
+  const { toast } = useToast();
+
+  const handleAddToCart = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    addToCart(product);
+    toast({
+      title: "Flash Item Added!",
+      description: `${product.name} is now in your cart.`,
+    });
+  };
 
   return (
     <Card className="group border border-transparent hover:border-primary/10 hover:shadow-soft transition-all duration-300 bg-white rounded-xl overflow-hidden flex flex-col h-full w-[160px] md:w-[200px] shrink-0">
@@ -106,7 +118,7 @@ function FlashSaleCard({ product }: { product: Product }) {
             )}
           </div>
           <Button 
-            onClick={() => addToCart(product)} 
+            onClick={handleAddToCart} 
             size="icon"
             className="h-8 w-8 rounded-lg bg-primary hover:bg-primary/90 text-white shadow-sm"
           >

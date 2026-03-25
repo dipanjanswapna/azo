@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from 'next/link';
@@ -6,9 +7,21 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Product } from '@/app/lib/products';
 import { useCart } from '@/app/lib/cart-context';
+import { useToast } from '@/hooks/use-toast';
 
 export function ProductCard({ product }: { product: Product }) {
   const { addToCart } = useCart();
+  const { toast } = useToast();
+
+  const handleAddToCart = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    addToCart(product);
+    toast({
+      title: "Added to Cart!",
+      description: `${product.name} has been added to your shopping cart.`,
+    });
+  };
 
   return (
     <Card className="group border border-primary/5 hover:border-primary/20 hover:shadow-soft transition-all duration-300 bg-white rounded-xl overflow-hidden flex flex-col h-full">
@@ -60,7 +73,7 @@ export function ProductCard({ product }: { product: Product }) {
             )}
           </div>
           <Button 
-            onClick={() => addToCart(product)} 
+            onClick={handleAddToCart} 
             size="icon"
             className="h-8 w-8 rounded-lg bg-primary hover:bg-primary/90 text-white shadow-sm shrink-0"
           >

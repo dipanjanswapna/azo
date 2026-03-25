@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { createContext, useContext, useState, useCallback, useMemo } from 'react';
+import React, { createContext, useContext, useState, useCallback, useMemo, useEffect } from 'react';
 import { Product } from './products';
 
 interface CartItem extends Product {
@@ -25,6 +25,42 @@ const CartContext = createContext<CartContextType | undefined>(undefined);
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [browsingHistory, setBrowsingHistory] = useState<string[]>([]);
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  // Load cart from local storage on mount
+  useEffect(() => {
+    const savedCart = localStorage.getItem('shopsync-cart');
+    const savedHistory = localStorage.getItem('shopsync-history');
+    if (savedCart) {
+      try {
+        setCart(JSON.parse(savedCart));
+      } catch (e) {
+        console.error("Failed to parse cart", e);
+      }
+    }
+    if (savedHistory) {
+      try {
+        setBrowsingHistory(JSON.parse(savedHistory));
+      } catch (e) {
+        console.error("Failed to parse history", e);
+      }
+    }
+    setIsLoaded(true);
+  }, []);
+
+  // Save cart to local storage when it changes
+  useEffect(() => {
+    if (isLoaded) {
+      localStorage.setItem('shopsync-cart', JSON.stringify(cart));
+    }
+  }, [cart, isLoaded]);
+
+  // Save history to local storage when it changes
+  useEffect(() => {
+    if (isLoaded) {
+      localStorage.setItem('shopsync-history', JSON.stringify(browsingHistory));
+    }
+  }, [browsingHistory, isLoaded]);
 
   const addToCart = useCallback((product: Product) => {
     setCart(prev => {
