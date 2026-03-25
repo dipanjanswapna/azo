@@ -18,11 +18,13 @@ import {
   Phone,
   ChevronRight,
   ArrowLeft,
-  ShoppingBag
+  ShoppingBag,
+  Lock
 } from 'lucide-react';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
 import { cn } from '@/lib/utils';
+import { AuthModal } from '@/components/auth/auth-modal';
 
 const BRANCHES = [
   { id: 'br-1', name: 'ShopSync Central - Dhaka', address: '123 Tech Avenue, Dhanmondi', city: 'Dhaka', phone: '+880 1234-567890' },
@@ -37,6 +39,10 @@ export default function CheckoutPage() {
   const [deliveryMethod, setDeliveryMethod] = useState<'home_delivery' | 'branch_pickup'>('home_delivery');
   const [selectedBranchId, setSelectedBranchId] = useState<string>('');
   
+  // Auth simulation
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [showAuthModal, setShowAuthModal] = useState(false);
+  
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -46,7 +52,14 @@ export default function CheckoutPage() {
     card: ''
   });
 
-  const nextStep = () => setStep(prev => prev + 1);
+  const nextStep = () => {
+    if (!isLoggedIn && step === 1) {
+      setShowAuthModal(true);
+      return;
+    }
+    setStep(prev => prev + 1);
+  };
+  
   const prevStep = () => setStep(prev => prev - 1);
   
   const handleComplete = () => {
@@ -77,6 +90,8 @@ export default function CheckoutPage() {
 
   return (
     <div className="container mx-auto px-4 py-8 md:py-16 max-w-6xl">
+      <AuthModal open={showAuthModal} onOpenChange={setShowAuthModal} />
+
       {/* Step Indicator - Responsive Scaling */}
       <div className="flex justify-between mb-10 md:mb-16 relative px-2 md:px-4 max-w-2xl mx-auto">
         {[1, 2, 3].map(i => (
@@ -113,6 +128,15 @@ export default function CheckoutPage() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-4 md:p-8 space-y-6">
+                {!isLoggedIn && (
+                  <div className="p-4 bg-primary/5 rounded-xl border border-primary/20 flex items-center justify-between gap-4 mb-2">
+                    <div className="flex items-center gap-3">
+                      <Lock className="text-primary shrink-0" size={20} />
+                      <p className="text-[10px] font-black uppercase leading-tight tracking-tight">Already have an account? Log in for faster checkout.</p>
+                    </div>
+                    <Button variant="outline" size="sm" onClick={() => setShowAuthModal(true)} className="rounded-xl border-primary text-primary font-black uppercase text-[9px] tracking-widest h-8 px-4">Login</Button>
+                  </div>
+                )}
                 <div className="grid gap-4">
                   <div className="grid gap-2">
                     <Label htmlFor="name" className="text-[10px] font-black uppercase tracking-widest opacity-60">Full Name</Label>

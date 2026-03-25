@@ -14,7 +14,8 @@ import {
   List, 
   Store, 
   ArrowRight,
-  Home
+  Home,
+  User
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -32,6 +33,8 @@ import { Badge } from '@/components/ui/badge';
 import { useState, useEffect, useRef } from 'react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { AuthModal } from '@/components/auth/auth-modal';
+import { UserMenu } from '@/components/auth/user-menu';
 
 export function Header() {
   const { totalItems, cart, updateQuantity, removeFromCart, totalPrice } = useCart();
@@ -40,6 +43,9 @@ export function Header() {
   const [suggestions, setSuggestions] = useState<Product[]>([]);
   const searchRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
+  
+  // Simulation: Logged in state
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -110,6 +116,15 @@ export function Header() {
 
                   <TabsContent value="menu" className="flex-1 overflow-y-auto p-6 m-0 no-scrollbar bg-white">
                     <nav className="flex flex-col gap-4">
+                      {!isLoggedIn && (
+                        <AuthModal 
+                          trigger={
+                            <Button className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-widest text-xs rounded-xl mb-4">
+                              <User size={16} className="mr-2" /> Login / Register
+                            </Button>
+                          } 
+                        />
+                      )}
                       <Link href="/" className="text-lg font-black uppercase hover:text-primary transition-colors flex items-center justify-between group">
                         Home
                         <ChevronRight size={18} className="text-primary" />
@@ -187,6 +202,21 @@ export function Header() {
           >
             {isSearchOpen ? <X size={22} className="text-primary" /> : <Search size={22} className="text-primary" />}
           </Button>
+
+          {/* User Auth Section */}
+          <div className="hidden md:block">
+            {isLoggedIn ? (
+              <UserMenu />
+            ) : (
+              <AuthModal 
+                trigger={
+                  <Button variant="ghost" size="icon" className="hover:bg-primary/5">
+                    <User size={22} className="text-primary" />
+                  </Button>
+                } 
+              />
+            )}
+          </div>
 
           <Sheet>
             <SheetTrigger asChild>
