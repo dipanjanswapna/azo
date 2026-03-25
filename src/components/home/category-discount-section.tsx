@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from 'next/link';
@@ -48,7 +49,7 @@ const DISCOUNTS = [
 
 export function CategoryDiscountSection() {
   return (
-    <section className="mb-8 overflow-hidden rounded-2xl border-y md:border-x shadow-sm bg-white">
+    <section className="mb-8 overflow-hidden rounded-xl border-y md:border-x shadow-sm bg-white">
       <ScrollArea className="w-full whitespace-nowrap">
         <div className="flex gap-0">
           {DISCOUNTS.map((item) => (

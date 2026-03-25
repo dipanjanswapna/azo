@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useParams } from 'next/navigation';
@@ -22,7 +23,7 @@ import {
   QrCode,
   Camera,
   MessageCircle,
-  Image as ImageIcon,
+  ImageIcon,
   ChevronRight
 } from 'lucide-react';
 import { RecommendationsSection } from '@/components/product/recommendations-section';
@@ -97,7 +98,7 @@ export default function ProductDetailPage() {
               alt={product.name} 
               className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
             />
-            <div className="absolute top-4 right-4 bg-white/90 backdrop-blur px-3 py-1.5 rounded-full shadow-sm flex items-center gap-2 text-[10px] font-black text-primary border border-primary/10">
+            <div className="absolute top-4 right-4 bg-white px-3 py-1.5 rounded-full shadow-md flex items-center gap-2 text-[10px] font-black text-primary border border-primary/10">
               <ImageIcon size={12} /> SKU SYNCED IMAGE
             </div>
           </div>

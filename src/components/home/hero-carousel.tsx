@@ -78,10 +78,10 @@ export function HeroCarousel() {
           ))}
         </CarouselContent>
         
-        {/* Navigation Arrows (Visible on hover on desktop) */}
+        {/* Navigation Arrows */}
         <div className="hidden md:block opacity-0 group-hover:opacity-100 transition-opacity">
-          <CarouselPrevious className="left-4 bg-white/80 hover:bg-white border-none shadow-md text-primary" />
-          <CarouselNext className="right-4 bg-white/80 hover:bg-white border-none shadow-md text-primary" />
+          <CarouselPrevious className="left-4 bg-white hover:bg-neutral-100 border-none shadow-md text-primary" />
+          <CarouselNext className="right-4 bg-white hover:bg-neutral-100 border-none shadow-md text-primary" />
         </div>
 
         {/* Dots Indicator */}
@@ -90,7 +90,7 @@ export function HeroCarousel() {
             <button
               key={index}
               className={`h-1.5 transition-all duration-300 rounded-full ${
-                index === current ? "w-6 bg-primary" : "w-1.5 bg-white/60"
+                index === current ? "w-6 bg-primary" : "w-1.5 bg-white shadow-sm"
               }`}
               onClick={() => api?.scrollTo(index)}
               aria-label={`Go to slide ${index + 1}`}
