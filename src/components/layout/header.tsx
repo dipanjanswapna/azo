@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from 'next/link';
@@ -39,7 +40,6 @@ export function Header() {
   const searchRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
 
-  // Close search on click outside
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       if (searchRef.current && !searchRef.current.contains(event.target as Node)) {
@@ -52,7 +52,6 @@ export function Header() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [isSearchOpen]);
 
-  // Handle live suggestions
   useEffect(() => {
     if (searchQuery.trim().length > 1) {
       const filtered = PRODUCTS.filter(p => 
@@ -70,7 +69,6 @@ export function Header() {
     e.preventDefault();
     if (searchQuery.trim()) {
       setIsSearchOpen(false);
-      // Link to shop with query - logic can be extended to filter products
       router.push(`/shop?search=${encodeURIComponent(searchQuery)}`);
     }
   };
@@ -78,7 +76,6 @@ export function Header() {
   return (
     <header className="sticky top-0 z-[120] w-full border-b bg-white shadow-sm">
       <div className="balanced-container h-16 flex items-center justify-between gap-4">
-        {/* Left Side: Mobile Menu & Desktop Nav */}
         <div className="flex-1 flex items-center gap-6">
           <div className="md:hidden">
             <Sheet>
@@ -88,7 +85,7 @@ export function Header() {
                 </Button>
               </SheetTrigger>
               <SheetContent side="left" className="w-[300px] flex flex-col p-0">
-                <SheetHeader className="p-6 border-b">
+                <SheetHeader className="p-6 border-b bg-white">
                   <SheetTitle className="text-left font-headline font-black text-2xl text-primary uppercase">
                     Menu
                   </SheetTitle>
@@ -110,7 +107,7 @@ export function Header() {
                     </TabsTrigger>
                   </TabsList>
 
-                  <TabsContent value="menu" className="flex-1 overflow-y-auto p-6 m-0 no-scrollbar">
+                  <TabsContent value="menu" className="flex-1 overflow-y-auto p-6 m-0 no-scrollbar bg-white">
                     <nav className="flex flex-col gap-4">
                       <Link href="/" className="text-lg font-black uppercase hover:text-primary transition-colors flex items-center justify-between group">
                         Home
@@ -123,7 +120,7 @@ export function Header() {
                     </nav>
                   </TabsContent>
 
-                  <TabsContent value="categories" className="flex-1 overflow-y-auto p-6 m-0 no-scrollbar">
+                  <TabsContent value="categories" className="flex-1 overflow-y-auto p-6 m-0 no-scrollbar bg-white">
                     <Accordion type="single" collapsible className="w-full">
                       {CATEGORIES.map((cat) => (
                         <AccordionItem value={cat.id} key={cat.id} className="border-b last:border-none">
@@ -156,7 +153,6 @@ export function Header() {
             </Sheet>
           </div>
 
-          {/* Desktop Navigation Links */}
           <nav className="hidden md:flex items-center gap-8">
             <Link 
               href="/" 
@@ -173,7 +169,6 @@ export function Header() {
           </nav>
         </div>
 
-        {/* Logo - Centered */}
         <div className="flex-none flex justify-center">
           <Link href="/" className="group">
             <span className="font-headline font-black text-xl md:text-2xl text-primary tracking-tighter uppercase transition-transform group-hover:scale-105 inline-block">
@@ -182,7 +177,6 @@ export function Header() {
           </Link>
         </div>
 
-        {/* Actions */}
         <div className="flex-1 flex items-center justify-end gap-1 md:gap-3">
           <Button 
             variant="ghost" 
@@ -204,8 +198,8 @@ export function Header() {
                 )}
               </Button>
             </SheetTrigger>
-            <SheetContent className="w-full sm:max-w-md flex flex-col p-0">
-              <div className="p-6 border-b">
+            <SheetContent className="w-full sm:max-w-md flex flex-col p-0 bg-white">
+              <div className="p-6 border-b bg-white">
                 <SheetHeader>
                   <SheetTitle className="flex items-center gap-2 text-2xl text-primary uppercase font-black">
                     <ShoppingCart /> Your Cart
@@ -213,7 +207,7 @@ export function Header() {
                 </SheetHeader>
               </div>
               
-              <div className="flex-1 overflow-y-auto p-6 space-y-6">
+              <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-white">
                 {cart.length === 0 ? (
                   <div className="flex flex-col items-center justify-center h-full text-center space-y-4">
                     <div className="bg-secondary p-6 rounded-full text-primary/40">
@@ -261,7 +255,6 @@ export function Header() {
         </div>
       </div>
 
-      {/* Dynamic Search Overlay */}
       {isSearchOpen && (
         <div 
           ref={searchRef}
@@ -288,7 +281,6 @@ export function Header() {
               )}
             </form>
 
-            {/* Suggestions View */}
             {suggestions.length > 0 && (
               <div className="space-y-4 animate-in fade-in slide-in-from-top-2">
                 <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest px-1">Top Suggestions</p>
@@ -317,7 +309,6 @@ export function Header() {
               </div>
             )}
 
-            {/* Quick Links */}
             {!searchQuery && (
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-4">
                 {['Laptops', 'Audio', 'Gaming', 'Accessories'].map(tag => (

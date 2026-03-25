@@ -36,7 +36,7 @@ export function ProductCard({ product }: { product: Product }) {
         </Link>
         {/* Wishlist Heart Icon */}
         <button 
-          className="absolute top-2 right-2 h-7 w-7 rounded-full bg-white/90 shadow-sm flex items-center justify-center text-muted-foreground hover:text-primary transition-colors"
+          className="absolute top-2 right-2 h-7 w-7 rounded-full bg-white shadow-sm flex items-center justify-center text-muted-foreground hover:text-primary transition-colors border"
         >
           <Heart size={14} />
         </button>
