@@ -51,15 +51,15 @@ export function CategoryNewArrivals({ categorySlug }: CategoryNewArrivalsProps) 
   if (baseProducts.length === 0) return null;
 
   return (
-    <section className="py-2 space-y-4 relative mt-2 mb-12 animate-in fade-in duration-500">
-      {/* Corner Sticker Badge */}
-      <div className="absolute -top-3 left-0 z-20">
-        <div className="bg-primary text-white px-6 py-2 rounded-r-full rounded-tl-lg font-black text-xs md:text-sm uppercase tracking-widest shadow-xl">
+    <section className="py-2 space-y-4 relative mt-4 mb-12 animate-in fade-in duration-500">
+      {/* Corner Sticker Badge - Lifted higher as requested */}
+      <div className="absolute -top-5 left-0 z-20">
+        <div className="bg-primary text-white px-6 py-2 rounded-r-full rounded-tl-lg font-black text-xs md:text-sm uppercase tracking-widest shadow-xl border-b-2 border-white/20">
           New Arrivals
         </div>
       </div>
 
-      {/* Main Container with Red Border and XL Corners */}
+      {/* Main Container with Red Border and Standard XL Corners */}
       <div className="border-2 border-primary rounded-xl p-4 md:p-8 pt-12 md:pt-14 bg-white shadow-sm space-y-6">
         {/* Filter Pills */}
         <div className="space-y-4">
@@ -84,8 +84,8 @@ export function CategoryNewArrivals({ categorySlug }: CategoryNewArrivalsProps) 
           </ScrollArea>
         </div>
 
-        {/* Product Carousel - 5 Items per Row on Desktop */}
-        <div className="relative group px-2 md:px-0">
+        {/* Product Carousel - Responsive Layout: 2 Mobile, 3 Tablet, 5 Desktop */}
+        <div className="relative group px-1 md:px-0">
           <Carousel
             opts={{
               align: "start",
@@ -93,10 +93,12 @@ export function CategoryNewArrivals({ categorySlug }: CategoryNewArrivalsProps) 
             }}
             className="w-full"
           >
-            <CarouselContent className="-ml-4">
+            <CarouselContent className="-ml-2 md:-ml-4">
               {filteredProducts.map((product) => (
-                <CarouselItem key={product.id} className="pl-4 basis-1/2 md:basis-1/3 lg:basis-1/5">
-                  <ProductCard product={product} />
+                <CarouselItem key={product.id} className="pl-2 md:pl-4 basis-1/2 md:basis-1/3 lg:basis-1/5">
+                  <div className="h-full py-1">
+                    <ProductCard product={product} />
+                  </div>
                 </CarouselItem>
               ))}
             </CarouselContent>
