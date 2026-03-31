@@ -25,7 +25,7 @@ export function CategoryNewArrivals({ categorySlug }: CategoryNewArrivalsProps) 
     return CATEGORIES.find(c => c.slug === categorySlug);
   }, [categorySlug]);
 
-  // Find all products that belong to this mother category or specific category
+  // Filter products for this mother category
   const baseProducts = useMemo(() => {
     if (!motherCategory) return [];
     return PRODUCTS.filter(p => 
@@ -34,44 +34,45 @@ export function CategoryNewArrivals({ categorySlug }: CategoryNewArrivalsProps) 
     );
   }, [categorySlug, motherCategory]);
 
-  // Extract unique categories from the products to use as filter pills
+  // Extract unique sub-categories for filter pills
   const filterOptions = useMemo(() => {
     const categories = new Set<string>();
-    categories.add('All');
-    baseProducts.forEach(p => categories.add(p.category));
+    categories.add('All Products');
+    baseProducts.forEach(p => {
+      if (p.category) categories.add(p.category);
+    });
     return Array.from(categories);
   }, [baseProducts]);
 
-  const [activeFilter, setActiveFilter] = useState('All');
+  const [activeFilter, setActiveFilter] = useState('All Products');
 
   const filteredProducts = useMemo(() => {
-    if (activeFilter === 'All') return baseProducts;
+    if (activeFilter === 'All Products') return baseProducts;
     return baseProducts.filter(p => p.category === activeFilter);
   }, [baseProducts, activeFilter]);
 
   if (baseProducts.length === 0) return null;
 
   return (
-    <section className="py-8 space-y-6 relative">
-      {/* Red Featured Badge - Signature UI Element */}
-      <div className="absolute -top-2 left-0 z-10">
-        <div className="bg-[#FF3B30] text-white px-6 py-2 rounded-full font-black text-sm uppercase tracking-tight shadow-lg flex items-center gap-2">
-          <Zap size={16} fill="white" /> New Arrivals
+    <section className="py-8 space-y-6 relative mt-12">
+      {/* Red Featured Badge - Signature UI Element from image */}
+      <div className="absolute -top-4 left-0 z-10">
+        <div className="bg-[#FF3B30] text-white px-8 py-2.5 rounded-full font-black text-sm md:text-base uppercase tracking-tight shadow-xl flex items-center gap-2">
+          Featured Products
         </div>
       </div>
 
-      <div className="border border-neutral-100 rounded-[2rem] p-6 pt-12 bg-white shadow-sm space-y-8">
+      <div className="border border-neutral-100 rounded-[2rem] p-4 md:p-8 pt-14 md:pt-16 bg-white shadow-sm space-y-8">
         {/* Filter Pills - Horizontal Scrollable */}
         <div className="space-y-4">
-          <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground ml-1">Arrivals Protocol</h3>
           <ScrollArea className="w-full whitespace-nowrap">
-            <div className="flex gap-2">
+            <div className="flex gap-3">
               {filterOptions.map((option) => (
                 <button
                   key={option}
                   onClick={() => setActiveFilter(option)}
                   className={cn(
-                    "px-6 py-2.5 rounded-full text-[10px] font-black uppercase tracking-widest border-2 transition-all active:scale-95",
+                    "px-6 py-2.5 rounded-full text-[10px] md:text-xs font-black uppercase tracking-widest border-2 transition-all active:scale-95",
                     activeFilter === option 
                       ? "bg-primary/5 border-primary text-primary shadow-sm" 
                       : "bg-white border-neutral-100 text-neutral-500 hover:border-primary/30"
@@ -86,7 +87,7 @@ export function CategoryNewArrivals({ categorySlug }: CategoryNewArrivalsProps) 
         </div>
 
         {/* Product Carousel - 5 Items per Row on Desktop */}
-        <div className="relative group px-2 md:px-4">
+        <div className="relative group px-2 md:px-6">
           <Carousel
             opts={{
               align: "start",
