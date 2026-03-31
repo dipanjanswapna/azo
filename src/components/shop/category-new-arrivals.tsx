@@ -50,16 +50,15 @@ export function CategoryNewArrivals({ categorySlug }: CategoryNewArrivalsProps) 
   if (baseProducts.length === 0) return null;
 
   return (
-    <section className="relative animate-in fade-in duration-500 pt-4">
-      {/* Corner Sticker Badge - Further elevated for professional look */}
-      <div className="absolute -top-4 left-0 z-20">
-        <div className="bg-primary text-white px-5 py-1.5 md:px-6 md:py-2 rounded-r-full rounded-tl-lg font-black text-[10px] md:text-sm uppercase tracking-widest shadow-xl border-b-2 border-white/20">
-          New Arrivals
-        </div>
+    <section className="space-y-6 animate-in fade-in duration-500">
+      {/* Standardized Heading - Matching "Categories To Bag" */}
+      <div className="flex items-center gap-3">
+        <div className="w-1.5 h-6 bg-primary rounded-full" />
+        <h2 className="text-xl font-black font-headline uppercase tracking-tighter">New Arrivals</h2>
       </div>
 
       {/* Main Container with Red Border and Standard xl Corners */}
-      <div className="border-2 border-primary rounded-xl p-4 md:p-8 pt-10 md:pt-14 bg-white shadow-sm space-y-6">
+      <div className="border-2 border-primary rounded-xl p-4 md:p-6 bg-white shadow-sm space-y-6">
         {/* Filter Pills */}
         <div className="space-y-4">
           <ScrollArea className="w-full whitespace-nowrap">
