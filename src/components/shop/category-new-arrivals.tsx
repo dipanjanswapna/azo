@@ -51,15 +51,15 @@ export function CategoryNewArrivals({ categorySlug }: CategoryNewArrivalsProps) 
   if (baseProducts.length === 0) return null;
 
   return (
-    <section className="py-8 space-y-6 relative mt-12 mb-12">
-      {/* Red Brand Badge from image reference */}
-      <div className="absolute -top-4 left-0 z-10">
-        <div className="bg-[#FF3B30] text-white px-8 py-2.5 rounded-full font-black text-sm md:text-base uppercase tracking-tight shadow-xl">
+    <section className="py-2 space-y-6 relative mt-4 mb-12">
+      {/* Red Sticker Badge */}
+      <div className="absolute -top-3 left-0 z-20">
+        <div className="bg-[#FF3B30] text-white px-6 py-2 rounded-r-full rounded-tl-lg font-black text-xs md:text-sm uppercase tracking-widest shadow-xl border-l-4 border-black/10">
           New Arrivals
         </div>
       </div>
 
-      <div className="border border-neutral-100 rounded-[2rem] p-4 md:p-8 pt-14 md:pt-16 bg-white shadow-sm space-y-8">
+      <div className="border border-neutral-100 rounded-[2rem] p-4 md:p-8 pt-12 md:pt-14 bg-white shadow-sm space-y-8">
         {/* Filter Pills */}
         <div className="space-y-4">
           <ScrollArea className="w-full whitespace-nowrap">
@@ -71,8 +71,8 @@ export function CategoryNewArrivals({ categorySlug }: CategoryNewArrivalsProps) 
                   className={cn(
                     "px-6 py-2.5 rounded-full text-[10px] md:text-xs font-black uppercase tracking-widest border transition-all active:scale-95",
                     activeFilter === option 
-                      ? "bg-white border-primary text-primary shadow-sm" 
-                      : "bg-white border-neutral-200 text-neutral-500 hover:border-primary/30"
+                      ? "bg-white border-[#FF3B30] text-[#FF3B30] shadow-sm" 
+                      : "bg-white border-neutral-200 text-neutral-500 hover:border-[#FF3B30]/30"
                   )}
                 >
                   {option}
@@ -100,8 +100,8 @@ export function CategoryNewArrivals({ categorySlug }: CategoryNewArrivalsProps) 
               ))}
             </CarouselContent>
             
-            <CarouselPrevious className="hidden md:flex -left-6 bg-white border border-neutral-100 shadow-lg text-neutral-400 hover:text-primary transition-all h-10 w-10 z-20" />
-            <CarouselNext className="hidden md:flex -right-6 bg-white border border-neutral-100 shadow-lg text-neutral-400 hover:text-primary transition-all h-10 w-10 z-20" />
+            <CarouselPrevious className="hidden md:flex -left-6 bg-white border border-neutral-100 shadow-lg text-neutral-400 hover:text-[#FF3B30] transition-all h-10 w-10 z-20" />
+            <CarouselNext className="hidden md:flex -right-6 bg-white border border-neutral-100 shadow-lg text-neutral-400 hover:text-[#FF3B30] transition-all h-10 w-10 z-20" />
           </Carousel>
         </div>
       </div>
@@ -115,8 +115,8 @@ function ArrivalCard({ product }: { product: Product }) {
     : 0;
 
   return (
-    <Link href={`/products/${product.id}`} className="group block">
-      <div className="bg-white border border-neutral-100 rounded-2xl p-3 flex flex-col h-full transition-all duration-300 group-hover:shadow-md group-hover:border-primary/10">
+    <Link href={`/products/${product.id}`} className="group block h-full">
+      <div className="bg-white border-2 border-[#FF3B30]/10 group-hover:border-[#FF3B30] rounded-2xl p-3 flex flex-col h-full transition-all duration-300 shadow-sm hover:shadow-md">
         <div className="relative aspect-square mb-4 bg-neutral-50 rounded-xl overflow-hidden flex items-center justify-center">
           {/* Discount Badge */}
           {discount > 0 && (
@@ -140,7 +140,7 @@ function ArrivalCard({ product }: { product: Product }) {
         </div>
 
         <div className="flex-1 space-y-2 text-center">
-          <h3 className="text-[11px] md:text-xs font-black text-neutral-800 line-clamp-2 uppercase tracking-tight h-8 leading-tight group-hover:text-primary transition-colors">
+          <h3 className="text-[11px] md:text-xs font-black text-neutral-800 line-clamp-2 uppercase tracking-tight h-8 leading-tight group-hover:text-[#FF3B30] transition-colors">
             {product.name}
           </h3>
           
