@@ -25,39 +25,35 @@ export function CategoryNewArrivals({ categorySlug }: CategoryNewArrivalsProps) 
     return CATEGORIES.find(c => c.slug === categorySlug);
   }, [categorySlug]);
 
-  // Extract filter items from sub-categories
+  // Find all products that belong to this mother category or specific category
+  const baseProducts = useMemo(() => {
+    if (!motherCategory) return [];
+    return PRODUCTS.filter(p => 
+      p.motherCategory.toLowerCase() === motherCategory.name.toLowerCase() || 
+      p.category.toLowerCase() === categorySlug.toLowerCase()
+    );
+  }, [categorySlug, motherCategory]);
+
+  // Extract unique categories from the products to use as filter pills
   const filterOptions = useMemo(() => {
-    if (!motherCategory?.subCategories) return ['All'];
-    const items = motherCategory.subCategories.flatMap(sub => sub.items);
-    return ['All', ...items];
-  }, [motherCategory]);
+    const categories = new Set<string>();
+    categories.add('All');
+    baseProducts.forEach(p => categories.add(p.category));
+    return Array.from(categories);
+  }, [baseProducts]);
 
   const [activeFilter, setActiveFilter] = useState('All');
 
   const filteredProducts = useMemo(() => {
-    // Filter by mother category match
-    let list = PRODUCTS.filter(p => 
-      p.motherCategory.toLowerCase() === motherCategory?.name.toLowerCase() || 
-      p.category.toLowerCase() === categorySlug
-    );
-    
-    // Apply sub-category filter if not 'All'
-    if (activeFilter !== 'All') {
-      list = list.filter(p => 
-        p.category === activeFilter || 
-        p.subCategory === activeFilter ||
-        p.name.toLowerCase().includes(activeFilter.toLowerCase())
-      );
-    }
+    if (activeFilter === 'All') return baseProducts;
+    return baseProducts.filter(p => p.category === activeFilter);
+  }, [baseProducts, activeFilter]);
 
-    return list;
-  }, [categorySlug, motherCategory, activeFilter]);
-
-  if (filteredProducts.length === 0) return null;
+  if (baseProducts.length === 0) return null;
 
   return (
     <section className="py-8 space-y-6 relative">
-      {/* Red Featured Badge */}
+      {/* Red Featured Badge - Signature UI Element */}
       <div className="absolute -top-2 left-0 z-10">
         <div className="bg-[#FF3B30] text-white px-6 py-2 rounded-full font-black text-sm uppercase tracking-tight shadow-lg flex items-center gap-2">
           <Zap size={16} fill="white" /> New Arrivals
@@ -65,9 +61,9 @@ export function CategoryNewArrivals({ categorySlug }: CategoryNewArrivalsProps) 
       </div>
 
       <div className="border border-neutral-100 rounded-[2rem] p-6 pt-12 bg-white shadow-sm space-y-8">
-        {/* Filter Pills */}
+        {/* Filter Pills - Horizontal Scrollable */}
         <div className="space-y-4">
-          <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground ml-1">Filter Arrivals</h3>
+          <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground ml-1">Arrivals Protocol</h3>
           <ScrollArea className="w-full whitespace-nowrap">
             <div className="flex gap-2">
               {filterOptions.map((option) => (
@@ -89,8 +85,8 @@ export function CategoryNewArrivals({ categorySlug }: CategoryNewArrivalsProps) 
           </ScrollArea>
         </div>
 
-        {/* Product Carousel */}
-        <div className="relative group px-4">
+        {/* Product Carousel - 5 Items per Row on Desktop */}
+        <div className="relative group px-2 md:px-4">
           <Carousel
             opts={{
               align: "start",
@@ -105,9 +101,10 @@ export function CategoryNewArrivals({ categorySlug }: CategoryNewArrivalsProps) 
                 </CarouselItem>
               ))}
             </CarouselContent>
-            {/* Custom Styled Nav Arrows */}
-            <CarouselPrevious className="hidden md:flex -left-4 bg-white border-2 border-neutral-100 text-primary hover:bg-primary hover:text-white transition-all shadow-lg h-10 w-10" />
-            <CarouselNext className="hidden md:flex -right-4 bg-white border-2 border-neutral-100 text-primary hover:bg-primary hover:text-white transition-all shadow-lg h-10 w-10" />
+            
+            {/* Custom Styled Navigation Arrows */}
+            <CarouselPrevious className="hidden md:flex -left-4 bg-white border-2 border-neutral-100 text-primary hover:bg-primary hover:text-white transition-all shadow-lg h-10 w-10 z-20" />
+            <CarouselNext className="hidden md:flex -right-4 bg-white border-2 border-neutral-100 text-primary hover:bg-primary hover:text-white transition-all shadow-lg h-10 w-10 z-20" />
           </Carousel>
         </div>
       </div>
