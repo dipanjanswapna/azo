@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from 'react';
@@ -9,6 +8,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 interface FilterSidebarProps {
   onClose?: () => void;
@@ -39,12 +39,10 @@ export function FilterSidebar({ onClose, className, onFilterChange }: FilterSide
 
       // Hierarchical clearing logic
       if (section === 'Mother Category' && updated.length === 0) {
-        // If no Mother Category is selected, clear its children
         delete nextFilters['Categories'];
         delete nextFilters['Sub Category'];
       }
       if (section === 'Categories' && updated.length === 0) {
-        // If no Category is selected, clear its children
         delete nextFilters['Sub Category'];
       }
 
@@ -81,90 +79,105 @@ export function FilterSidebar({ onClose, className, onFilterChange }: FilterSide
   ];
 
   return (
-    <div className={cn("flex flex-col h-full bg-white md:bg-transparent", className)}>
-      <div className="flex items-center justify-between p-4 md:hidden border-b">
-        <h2 className="text-lg font-black uppercase tracking-tighter flex items-center gap-2 text-primary">
-          <Filter size={18} /> Filters
+    <div className={cn("flex flex-col h-full bg-white rounded-2xl border shadow-sm overflow-hidden", className)}>
+      {/* Header */}
+      <div className="flex items-center justify-between p-4 border-b bg-neutral-50/50">
+        <h2 className="text-sm font-black uppercase tracking-widest flex items-center gap-2 text-primary">
+          <Filter size={16} /> Filter Central
         </h2>
-        <Button variant="ghost" size="icon" onClick={onClose} className="rounded-full">
-          <X size={20} />
-        </Button>
-      </div>
-
-      <div className="flex-1 overflow-y-auto p-4 md:p-0 space-y-4 no-scrollbar">
-        <div className="hidden md:flex justify-end mb-2">
+        <div className="flex items-center gap-1">
           <Button 
             variant="ghost" 
-            size="sm" 
+            size="icon" 
             onClick={handleReset}
-            className="text-[10px] font-black uppercase text-muted-foreground hover:text-primary gap-1"
+            className="h-8 w-8 text-muted-foreground hover:text-primary transition-colors"
+            title="Reset Filters"
           >
-            <RotateCcw size={12} /> Reset
+            <RotateCcw size={14} />
           </Button>
+          {onClose && (
+            <Button variant="ghost" size="icon" onClick={onClose} className="h-8 w-8 md:hidden">
+              <X size={18} />
+            </Button>
+          )}
         </div>
+      </div>
 
-        <Accordion type="multiple" defaultValue={['Mother Category', 'Price Range']} className="w-full">
-          {sections.map((section) => {
-            // Check if the current section is locked based on dependencies
-            const isLocked = section.dependsOn ? !(selectedFilters[section.dependsOn]?.length > 0) : false;
-            const hasSelection = selectedFilters[section.title]?.length > 0;
+      {/* Content Area with Internal Scroll */}
+      <ScrollArea className="flex-1">
+        <div className="p-4 space-y-6">
+          <Accordion type="multiple" defaultValue={['Mother Category', 'Price Range']} className="w-full">
+            {sections.map((section) => {
+              const isLocked = section.dependsOn ? !(selectedFilters[section.dependsOn]?.length > 0) : false;
+              const hasSelection = selectedFilters[section.title]?.length > 0;
 
-            return (
-              <AccordionItem key={section.title} value={section.title} className="border-b last:border-none py-0.5">
-                <AccordionTrigger className={cn(
-                  "hover:no-underline py-2.5 transition-all",
-                  isLocked ? "opacity-30 cursor-not-allowed pointer-events-none" : "hover:text-primary"
-                )}>
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-black uppercase tracking-widest">{section.title}</span>
-                    {isLocked && <Lock size={10} className="text-muted-foreground" />}
-                    {hasSelection && (
-                      <Badge className="h-4 px-1.5 text-[8px] bg-primary text-white rounded-full border-none font-black">
-                        {selectedFilters[section.title].length}
-                      </Badge>
-                    )}
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="space-y-2.5 pt-1 px-1">
-                  {isLocked ? (
-                    <div className="bg-muted/30 p-3 rounded-xl border border-dashed text-center">
-                      <p className="text-[9px] font-black uppercase tracking-tight text-muted-foreground leading-tight">
-                        Select {section.dependsOn} <br /> to Unlock
-                      </p>
+              return (
+                <AccordionItem key={section.title} value={section.title} className="border-b last:border-none py-1">
+                  <AccordionTrigger className={cn(
+                    "hover:no-underline py-2 transition-all",
+                    isLocked ? "opacity-30 cursor-not-allowed pointer-events-none" : "hover:text-primary"
+                  )}>
+                    <div className="flex items-center gap-2">
+                      <span className="text-[10px] font-black uppercase tracking-[0.2em]">{section.title}</span>
+                      {isLocked && <Lock size={10} className="text-muted-foreground" />}
+                      {hasSelection && (
+                        <Badge className="h-4 px-1.5 text-[8px] bg-primary text-white rounded-full border-none font-black">
+                          {selectedFilters[section.title].length}
+                        </Badge>
+                      )}
                     </div>
-                  ) : (
-                    section.items.map((item) => (
-                      <div key={item} className="flex items-center space-x-2.5 group">
-                        <Checkbox 
-                          id={`${section.title}-${item}`} 
-                          className="h-4 w-4 border-primary/20 data-[state=checked]:bg-primary rounded-[4px]"
-                          checked={(selectedFilters[section.title] || []).includes(item)}
-                          onCheckedChange={() => handleCheckboxChange(section.title, item)}
-                        />
-                        <label htmlFor={`${section.title}-${item}`} className="text-[10px] font-bold leading-none cursor-pointer group-hover:text-primary transition-colors text-muted-foreground uppercase tracking-tight">
-                          {item}
-                        </label>
+                  </AccordionTrigger>
+                  <AccordionContent className="space-y-3 pt-2">
+                    {isLocked ? (
+                      <div className="bg-neutral-50 p-3 rounded-xl border border-dashed text-center">
+                        <p className="text-[9px] font-black uppercase tracking-tight text-muted-foreground leading-tight">
+                          Select {section.dependsOn} <br /> to Unlock
+                        </p>
                       </div>
-                    ))
-                  )}
-                </AccordionContent>
-              </AccordionItem>
-            );
-          })}
+                    ) : (
+                      <div className="grid gap-2">
+                        {section.items.map((item) => (
+                          <div key={item} className="flex items-center space-x-2.5 group cursor-pointer" onClick={() => handleCheckboxChange(section.title, item)}>
+                            <Checkbox 
+                              id={`${section.title}-${item}`} 
+                              className="h-4 w-4 border-primary/20 data-[state=checked]:bg-primary rounded-md"
+                              checked={(selectedFilters[section.title] || []).includes(item)}
+                              onCheckedChange={() => {}} // Controlled by the parent div click
+                            />
+                            <label className="text-[10px] font-bold leading-none cursor-pointer group-hover:text-primary transition-colors text-muted-foreground uppercase tracking-tight">
+                              {item}
+                            </label>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </AccordionContent>
+                </AccordionItem>
+              );
+            })}
 
-          <AccordionItem value="Price Range" className="border-none py-0.5">
-            <AccordionTrigger className="hover:no-underline hover:text-primary py-2.5">
-              <span className="text-[10px] font-black uppercase tracking-widest">Price Range</span>
-            </AccordionTrigger>
-            <AccordionContent className="space-y-4 pt-4 px-1">
-              <Slider value={priceRange} max={5000} step={50} onValueChange={setPriceRange} />
-              <div className="flex items-center justify-between text-[9px] font-black">
-                <div className="bg-primary/5 border border-primary/10 px-3 py-1.5 rounded-xl text-primary">${priceRange[0]}</div>
-                <div className="bg-primary/5 border border-primary/10 px-3 py-1.5 rounded-xl text-primary">${priceRange[1]}</div>
-              </div>
-            </AccordionContent>
-          </AccordionItem>
-        </Accordion>
+            {/* Price Range */}
+            <AccordionItem value="Price Range" className="border-none py-1">
+              <AccordionTrigger className="hover:no-underline hover:text-primary py-2">
+                <span className="text-[10px] font-black uppercase tracking-[0.2em]">Price Range</span>
+              </AccordionTrigger>
+              <AccordionContent className="space-y-5 pt-4 px-1">
+                <Slider value={priceRange} max={5000} step={50} onValueChange={setPriceRange} className="py-2" />
+                <div className="flex items-center justify-between">
+                  <div className="bg-neutral-50 border px-3 py-2 rounded-xl text-[10px] font-black text-primary">$ {priceRange[0]}</div>
+                  <div className="bg-neutral-50 border px-3 py-2 rounded-xl text-[10px] font-black text-primary">$ {priceRange[1]}</div>
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+        </div>
+      </ScrollArea>
+
+      {/* Footer Info */}
+      <div className="p-3 bg-neutral-50 border-t text-center">
+        <p className="text-[8px] font-black uppercase tracking-[0.2em] text-muted-foreground opacity-60">
+          Syncing filters in real-time
+        </p>
       </div>
     </div>
   );
