@@ -49,7 +49,7 @@ export function CreatePostModal({ trigger, open, onOpenChange }: CreatePostModal
   const videoInputRef = useRef<HTMLInputElement>(null);
 
   const productSuggestions = searchQuery.trim().length > 0
-    ? PRODUCTS.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase()) || p.id.toLowerCase().includes(searchQuery.toLowerCase())).slice(0, 4)
+    ? PRODUCTS.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase()) || p.id.toLowerCase().includes(searchQuery.toLowerCase())).slice(0, 10)
     : [];
 
   useEffect(() => {
@@ -105,6 +105,7 @@ export function CreatePostModal({ trigger, open, onOpenChange }: CreatePostModal
           <DialogTitle className="text-center font-black uppercase tracking-tighter text-primary">Create Community Post</DialogTitle>
         </DialogHeader>
 
+        {/* Primary Content Scroll Area */}
         <ScrollArea className="flex-1">
           <div className="p-6 space-y-6">
             <div className="flex items-center gap-4">
@@ -129,7 +130,7 @@ export function CreatePostModal({ trigger, open, onOpenChange }: CreatePostModal
               placeholder="What's happening in your setup today? Mention hardware, SKUs, or performance notes..." 
               value={content}
               onChange={(e) => setContent(e.target.value)}
-              className="min-h-[100px] bg-neutral-50 border-none rounded-xl p-4 text-base focus-visible:ring-primary shadow-inner resize-none font-medium"
+              className="min-h-[120px] bg-neutral-50 border-none rounded-xl p-4 text-base focus-visible:ring-primary shadow-inner resize-none font-medium"
             />
 
             <div className="space-y-3">
@@ -174,7 +175,7 @@ export function CreatePostModal({ trigger, open, onOpenChange }: CreatePostModal
               )}
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-3 relative">
               <Label className="text-[10px] font-black uppercase tracking-widest text-primary/60">Mention Hardware / SKU</Label>
               {selectedProduct ? (
                 <div className="flex items-center justify-between p-3 bg-primary/5 border border-primary/20 rounded-xl animate-in zoom-in-95 duration-200">
@@ -200,20 +201,29 @@ export function CreatePostModal({ trigger, open, onOpenChange }: CreatePostModal
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="pl-10 h-12 rounded-xl bg-neutral-50 border-none font-medium text-sm"
                   />
+                  
+                  {/* Search Suggestions with dedicated Scroll System */}
                   {productSuggestions.length > 0 && (
-                    <div className="absolute bottom-full mb-2 left-0 right-0 bg-white border shadow-2xl rounded-xl z-50 overflow-hidden">
-                      {productSuggestions.map(p => (
-                        <div 
-                          key={p.id} 
-                          onClick={() => { setSelectedProduct(p); setSearchQuery(''); }}
-                          className="flex items-center gap-3 p-3 hover:bg-primary/5 cursor-pointer border-b last:border-none transition-colors"
-                        >
-                          <div className="w-8 h-8 rounded bg-muted overflow-hidden shrink-0">
-                            <img src={p.image} alt={p.name} className="w-full h-full object-cover" />
-                          </div>
-                          <span className="text-[10px] font-black uppercase truncate">{p.name}</span>
+                    <div className="absolute bottom-full mb-2 left-0 right-0 bg-white border shadow-2xl rounded-xl z-[300] overflow-hidden">
+                      <ScrollArea className="max-h-[200px]">
+                        <div className="p-1">
+                          {productSuggestions.map(p => (
+                            <div 
+                              key={p.id} 
+                              onClick={() => { setSelectedProduct(p); setSearchQuery(''); }}
+                              className="flex items-center gap-3 p-3 hover:bg-primary/5 cursor-pointer rounded-lg transition-colors border-b border-neutral-50 last:border-none"
+                            >
+                              <div className="w-10 h-10 rounded bg-muted overflow-hidden shrink-0 border">
+                                <img src={p.image} alt={p.name} className="w-full h-full object-cover" />
+                              </div>
+                              <div className="min-w-0 flex-1">
+                                <span className="text-[10px] font-black uppercase truncate block">{p.name}</span>
+                                <span className="text-[9px] font-bold text-muted-foreground">{p.brand}</span>
+                              </div>
+                            </div>
+                          ))}
                         </div>
-                      ))}
+                      </ScrollArea>
                     </div>
                   )}
                 </div>
@@ -222,7 +232,7 @@ export function CreatePostModal({ trigger, open, onOpenChange }: CreatePostModal
           </div>
         </ScrollArea>
 
-        <div className="p-6 border-t shrink-0">
+        <div className="p-6 border-t bg-white shrink-0 shadow-[0_-4px_20px_-5px_rgba(0,0,0,0.05)]">
           <Button 
             onClick={handlePost} 
             disabled={!content.trim() && !previewUrl}
