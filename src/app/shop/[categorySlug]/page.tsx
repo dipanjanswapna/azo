@@ -14,8 +14,9 @@ function CategoryLandingContent() {
   const { categorySlug } = useParams();
 
   const categoryData = useMemo(() => {
-    const cat = CATEGORIES.find(c => c.slug === categorySlug);
-    return cat || { name: String(categorySlug).toUpperCase() };
+    const slug = Array.isArray(categorySlug) ? categorySlug[0] : categorySlug;
+    const cat = CATEGORIES.find(c => c.slug === slug);
+    return cat || { name: String(slug).toUpperCase(), slug: String(slug) };
   }, [categorySlug]);
 
   return (
@@ -30,13 +31,13 @@ function CategoryLandingContent() {
       </nav>
 
       {/* Category Specific Hero Carousel */}
-      <ShopHeroCarousel category={String(categorySlug)} />
+      <ShopHeroCarousel category={categoryData.slug} />
 
       {/* Horizontal Scroll Discovery Grid - "Categories To Bag" */}
-      <CategoriesToBag categorySlug={String(categorySlug)} />
+      <CategoriesToBag categorySlug={categoryData.slug} />
 
-      {/* New Arrivals / Featured Products Section */}
-      <CategoryNewArrivals categorySlug={String(categorySlug)} />
+      {/* Featured Products Section - New Arrivals Showcase */}
+      <CategoryNewArrivals categorySlug={categoryData.slug} />
       
       {/* Bottom spacing for aesthetics */}
       <div className="h-12 md:h-20" />
