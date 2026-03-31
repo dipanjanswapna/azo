@@ -90,10 +90,10 @@ export function Header() {
                   <Menu className="h-6 w-6 text-primary" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="w-[300px] flex flex-col p-0 bg-white border-none shadow-2xl">
-                <SheetHeader className="p-6 border-b bg-white">
-                  <SheetTitle className="text-left font-headline font-black text-2xl text-primary uppercase">
-                    Menu
+              <SheetContent side="left" className="w-[300px] flex flex-col p-0 bg-white border-none shadow-2xl z-[200]">
+                <SheetHeader className="p-6 border-b bg-primary">
+                  <SheetTitle className="text-left font-headline font-black text-2xl text-white uppercase tracking-tighter">
+                    ShopSync Hub
                   </SheetTitle>
                 </SheetHeader>
                 
@@ -101,15 +101,15 @@ export function Header() {
                   <TabsList className="grid w-full grid-cols-2 rounded-none bg-neutral-100 p-0 h-12 border-b">
                     <TabsTrigger 
                       value="menu" 
-                      className="rounded-none data-[state=active]:bg-white data-[state=active]:text-primary border-r flex items-center gap-2 font-bold text-xs uppercase"
+                      className="rounded-none data-[state=active]:bg-white data-[state=active]:text-primary border-r flex items-center gap-2 font-black text-[10px] uppercase tracking-widest"
                     >
-                      <List size={16} /> Main
+                      <List size={14} /> Protocol
                     </TabsTrigger>
                     <TabsTrigger 
                       value="categories" 
-                      className="rounded-none data-[state=active]:bg-white data-[state=active]:text-primary flex items-center gap-2 font-bold text-xs uppercase"
+                      className="rounded-none data-[state=active]:bg-white data-[state=active]:text-primary flex items-center gap-2 font-black text-[10px] uppercase tracking-widest"
                     >
-                      <LayoutGrid size={16} /> Cats
+                      <LayoutGrid size={14} /> Catalog
                     </TabsTrigger>
                   </TabsList>
 
@@ -118,18 +118,18 @@ export function Header() {
                       {!isLoggedIn && (
                         <AuthModal 
                           trigger={
-                            <Button className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-widest text-xs rounded-xl mb-4">
-                              <User size={16} className="mr-2" /> Login / Register
+                            <Button className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-widest text-[10px] rounded-xl mb-4 shadow-lg">
+                              <User size={16} className="mr-2" /> Login Access
                             </Button>
                           } 
                         />
                       )}
-                      <Link href="/" className="text-lg font-black uppercase hover:text-primary transition-colors flex items-center justify-between group">
-                        Home
+                      <Link href="/" className="text-lg font-black uppercase hover:text-primary transition-colors flex items-center justify-between group py-2 border-b border-muted/30">
+                        Home Base
                         <ChevronRight size={18} className="text-primary" />
                       </Link>
-                      <Link href="/shop" className="text-lg font-black uppercase text-primary hover:text-primary/80 transition-colors flex items-center justify-between group">
-                        Shop
+                      <Link href="/shop" className="text-lg font-black uppercase text-primary hover:text-primary/80 transition-colors flex items-center justify-between group py-2 border-b border-muted/30">
+                        Universal Shop
                         <ChevronRight size={18} className="text-primary" />
                       </Link>
                     </nav>
@@ -139,19 +139,19 @@ export function Header() {
                     <Accordion type="single" collapsible className="w-full">
                       {CATEGORIES.map((cat) => (
                         <AccordionItem value={cat.id} key={cat.id} className="border-b last:border-none">
-                          <AccordionTrigger className="py-4 text-sm font-black hover:no-underline hover:text-primary uppercase tracking-tight">
+                          <AccordionTrigger className="py-4 text-xs font-black hover:no-underline hover:text-primary uppercase tracking-widest">
                             {cat.name}
                           </AccordionTrigger>
                           <AccordionContent className="pb-4 pl-4 border-l-2 border-primary/10 ml-1">
-                            <Link href={`/shop/${cat.slug}`} className="text-xs font-black uppercase text-primary py-2 block">View All</Link>
+                            <Link href={`/shop/${cat.slug}`} className="text-[10px] font-black uppercase text-primary py-3 block border-b border-muted/20">View Dynamic Page</Link>
                             {cat.subCategories && (
-                              <div className="space-y-4 pt-2">
+                              <div className="space-y-6 pt-4">
                                 {cat.subCategories.map((sub, idx) => (
-                                  <div key={idx} className="space-y-2">
-                                    <p className="text-[10px] font-black uppercase opacity-60 text-primary">{sub.title}</p>
+                                  <div key={idx} className="space-y-3">
+                                    <p className="text-[9px] font-black uppercase tracking-widest opacity-40 text-primary">{sub.title}</p>
                                     <div className="flex flex-col gap-1">
                                       {sub.items.map((item, itemIdx) => (
-                                        <Link key={itemIdx} href={`/shop/${cat.slug}`} className="text-xs font-bold py-2 block border-b border-muted/30 last:border-none">{item}</Link>
+                                        <Link key={itemIdx} href={`/shop/${cat.slug}?category=${encodeURIComponent(item)}`} className="text-[11px] font-bold py-2.5 block border-b border-muted/10 last:border-none text-neutral-700">{item}</Link>
                                       ))}
                                     </div>
                                   </div>
@@ -179,7 +179,7 @@ export function Header() {
               href="/shop" 
               className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-primary hover:opacity-70 transition-all active:scale-95"
             >
-              <Store size={14} /> Shop
+              <Store size={14} /> Universal Shop
             </Link>
           </nav>
         </div>
@@ -227,11 +227,11 @@ export function Header() {
                 )}
               </Button>
             </SheetTrigger>
-            <SheetContent className="w-full sm:max-w-md flex flex-col p-0 bg-white shadow-2xl border-none">
+            <SheetContent className="w-full sm:max-w-md flex flex-col p-0 bg-white shadow-2xl border-none z-[200]">
               <div className="p-6 border-b bg-white">
                 <SheetHeader>
-                  <SheetTitle className="flex items-center gap-2 text-2xl text-primary uppercase font-black">
-                    <ShoppingCart /> Your Cart
+                  <SheetTitle className="flex items-center gap-2 text-2xl text-primary uppercase font-black tracking-tighter">
+                    <ShoppingCart /> Inventory Cart
                   </SheetTitle>
                 </SheetHeader>
               </div>
@@ -242,22 +242,22 @@ export function Header() {
                     <div className="bg-white p-6 rounded-full text-primary/40 shadow-sm">
                       <ShoppingCart size={48} />
                     </div>
-                    <p className="text-muted-foreground font-black uppercase">Empty Cart</p>
-                    <Button asChild variant="outline" className="border-primary text-primary rounded-xl px-8 font-black uppercase text-xs hover:bg-primary/5"><Link href="/shop">Start Shopping</Link></Button>
+                    <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Empty Inventory</p>
+                    <Button asChild variant="outline" className="border-primary text-primary rounded-xl px-8 font-black uppercase text-[10px] tracking-widest hover:bg-primary/5"><Link href="/shop">Start Browsing</Link></Button>
                   </div>
                 ) : (
                   cart.map(item => (
                     <div key={item.id} className="flex gap-4 p-3 bg-white rounded-xl border border-primary/10 shadow-sm">
-                      <div className="h-16 w-16 shrink-0 rounded-xl bg-neutral-100 overflow-hidden">
+                      <div className="h-16 w-16 shrink-0 rounded-xl bg-neutral-100 overflow-hidden border">
                         <img src={item.image} alt={item.name} className="h-full w-full object-cover" />
                       </div>
                       <div className="flex-1 min-w-0">
-                        <h4 className="font-black text-sm truncate uppercase tracking-tighter">{item.name}</h4>
-                        <p className="text-primary font-black text-sm">${item.price}</p>
+                        <h4 className="font-black text-xs truncate uppercase tracking-tighter leading-tight">{item.name}</h4>
+                        <p className="text-primary font-black text-sm mt-1">${item.price}</p>
                         <div className="flex items-center gap-2 mt-2">
-                          <button onClick={() => updateQuantity(item.id, -1)} className="w-6 h-6 rounded-lg bg-neutral-100 border border-primary/5 text-primary flex items-center justify-center font-black transition-colors hover:bg-primary/10">-</button>
+                          <button onClick={() => updateQuantity(item.id, -1)} className="w-7 h-7 rounded-lg bg-neutral-100 border border-primary/5 text-primary flex items-center justify-center font-black transition-colors hover:bg-primary/10">-</button>
                           <span className="text-xs font-black w-4 text-center">{item.quantity}</span>
-                          <button onClick={() => updateQuantity(item.id, 1)} className="w-6 h-6 rounded-lg bg-neutral-100 border border-primary/5 text-primary flex items-center justify-center font-black transition-colors hover:bg-primary/10">+</button>
+                          <button onClick={() => updateQuantity(item.id, 1)} className="w-7 h-7 rounded-lg bg-neutral-100 border border-primary/5 text-primary flex items-center justify-center font-black transition-colors hover:bg-primary/10">+</button>
                         </div>
                       </div>
                       <Button variant="ghost" size="icon" className="text-destructive h-8 w-8 hover:bg-destructive/10" onClick={() => removeFromCart(item.id)}>
@@ -269,12 +269,12 @@ export function Header() {
               </div>
 
               {cart.length > 0 && (
-                <div className="p-6 bg-white border-t space-y-4 shadow-xl">
+                <div className="p-6 bg-white border-t space-y-4 shadow-2xl">
                   <div className="flex justify-between items-center px-2">
-                    <span className="text-muted-foreground font-black uppercase tracking-widest text-[10px]">Total Payable</span>
-                    <span className="font-black text-2xl text-primary">${totalPrice.toFixed(2)}</span>
+                    <span className="text-muted-foreground font-black uppercase tracking-widest text-[9px]">Total Payable Sum</span>
+                    <span className="font-black text-2xl text-primary tracking-tighter">${totalPrice.toFixed(2)}</span>
                   </div>
-                  <Button asChild className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-black rounded-xl uppercase tracking-widest text-sm shadow-lg shadow-primary/20">
+                  <Button asChild className="w-full h-14 bg-primary hover:bg-primary/90 text-white font-black rounded-xl uppercase tracking-widest text-[10px] shadow-lg shadow-primary/20 transition-transform active:scale-95">
                     <Link href="/checkout">Checkout Now</Link>
                   </Button>
                 </div>
@@ -296,7 +296,7 @@ export function Header() {
                 autoFocus
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="pl-14 h-14 md:h-16 bg-neutral-100 border-none rounded-2xl focus-visible:ring-primary font-black uppercase text-sm md:text-lg tracking-tight placeholder:opacity-50"
+                className="pl-14 h-14 md:h-16 bg-neutral-50 border-none rounded-2xl focus-visible:ring-primary font-black uppercase text-sm md:text-lg tracking-tight placeholder:opacity-50"
               />
               <Search className="absolute left-5 top-1/2 -translate-y-1/2 text-primary" size={24} />
               {searchQuery && (
@@ -312,7 +312,7 @@ export function Header() {
 
             {suggestions.length > 0 && (
               <div className="space-y-4 animate-in fade-in slide-in-from-top-2">
-                <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest px-1">Top Suggestions</p>
+                <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest px-1">Top Protocol Matches</p>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
                   {suggestions.map((p) => (
                     <Link 
@@ -321,17 +321,17 @@ export function Header() {
                       onClick={() => setIsSearchOpen(false)}
                       className="group flex items-center gap-4 p-3 bg-white border border-primary/10 rounded-2xl hover:border-primary hover:shadow-md transition-all"
                     >
-                      <div className="w-14 h-14 rounded-xl overflow-hidden bg-neutral-100 shrink-0">
+                      <div className="w-14 h-14 rounded-xl overflow-hidden bg-neutral-100 shrink-0 border">
                         <img src={p.image} alt={p.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform" />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <h4 className="text-xs font-black uppercase truncate group-hover:text-primary transition-colors">{p.name}</h4>
-                        <div className="flex items-center gap-2">
-                          <span className="text-[10px] font-bold text-muted-foreground">{p.brand}</span>
-                          <span className="text-[10px] font-black text-primary">${p.price}</span>
+                        <h4 className="text-[10px] font-black uppercase truncate group-hover:text-primary transition-colors tracking-tight">{p.name}</h4>
+                        <div className="flex items-center gap-2 mt-0.5">
+                          <span className="text-[9px] font-bold text-muted-foreground uppercase">{p.brand}</span>
+                          <span className="text-[9px] font-black text-primary">${p.price}</span>
                         </div>
                       </div>
-                      <ArrowRight size={14} className="text-primary opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all" />
+                      <ChevronRight size={14} className="text-primary opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all" />
                     </Link>
                   ))}
                 </div>

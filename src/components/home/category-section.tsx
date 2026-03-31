@@ -20,13 +20,13 @@ export function CategorySection() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-1.5 h-8 bg-primary rounded-full" />
-          <h2 className="text-2xl font-black font-headline uppercase">Categories</h2>
+          <h2 className="text-2xl font-black font-headline uppercase tracking-tighter">Categories</h2>
         </div>
         <Link 
           href="/shop" 
-          className="text-primary font-bold text-sm flex items-center gap-1 hover:underline"
+          className="text-primary font-black text-[10px] uppercase tracking-widest flex items-center gap-1 hover:underline"
         >
-          View All <ChevronRight size={16} />
+          View All <ChevronRight size={14} strokeWidth={3} />
         </Link>
       </div>
 
@@ -37,24 +37,24 @@ export function CategorySection() {
             <Link 
               key={cat.id} 
               href={`/shop/${cat.slug}`}
-              className="relative group w-[160px] md:w-[220px] aspect-[4/5] overflow-hidden rounded-xl shadow-soft block shrink-0"
+              className="relative group w-[160px] md:w-[220px] aspect-[4/5] overflow-hidden rounded-2xl shadow-lg block shrink-0"
             >
               {/* Background Image */}
               <img 
                 src={cat.image} 
                 alt={cat.name}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
-              {/* Gradient Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+              {/* Solid Gradient Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
               
               {/* Content */}
               <div className="absolute bottom-4 left-4 right-4 text-white space-y-1">
-                <h3 className="font-black text-lg md:text-xl font-headline tracking-tight leading-tight uppercase">
+                <h3 className="font-black text-lg md:text-xl font-headline tracking-tighter leading-tight uppercase">
                   {cat.name}
                 </h3>
-                <div className="flex items-center gap-1 text-[10px] md:text-xs font-bold opacity-80 group-hover:opacity-100 transition-opacity uppercase tracking-wider">
-                  Explore <ChevronRight size={12} strokeWidth={3} />
+                <div className="flex items-center gap-1 text-[9px] md:text-[10px] font-black opacity-80 group-hover:opacity-100 transition-opacity uppercase tracking-widest">
+                  Explore Hub <ChevronRight size={12} strokeWidth={4} />
                 </div>
               </div>
             </Link>
