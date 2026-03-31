@@ -16,19 +16,20 @@ export function CategoriesToBag({ categorySlug }: CategoriesToBagProps) {
     return CATEGORIES.find(c => c.slug === categorySlug);
   }, [categorySlug]);
 
-  // Extract all sub-category items or use defaults if none exist
+  // Extract sub-category items or provide defaults
   const items = useMemo(() => {
     if (!categoryData?.subCategories) {
       return ['New Arrivals', 'Best Sellers', 'Exclusive', 'Discounted', 'Trending'].map(name => ({
         name,
-        image: `https://picsum.photos/seed/${categorySlug}-${name}/200/200`
+        image: `https://picsum.photos/seed/${categorySlug}-${name}/400/400`
       }));
     }
 
+    // Flatten all items from subcategories for the visual discovery grid
     return categoryData.subCategories.flatMap(sub => 
       sub.items.map(item => ({
         name: item,
-        image: `https://picsum.photos/seed/${categorySlug}-${item}/200/200`
+        image: `https://picsum.photos/seed/${categorySlug}-${item}/400/400`
       }))
     );
   }, [categoryData, categorySlug]);
@@ -67,4 +68,5 @@ export function CategoriesToBag({ categorySlug }: CategoriesToBagProps) {
         <ScrollBar orientation="horizontal" className="invisible" />
       </ScrollArea>
     </section>
-  
+  );
+}
