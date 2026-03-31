@@ -30,7 +30,7 @@ export function FilterSidebar({ onClose, className, onFilterChange }: FilterSide
     if (onFilterChange) {
       onFilterChange({ priceRange, categories: selectedFilters });
     }
-  }, [priceRange, selectedFilters]); // Removing onFilterChange from deps to prevent loops if parent is unstable
+  }, [priceRange, selectedFilters, onFilterChange]);
 
   const handleCheckboxChange = (section: string, item: string) => {
     setSelectedFilters(prev => {
@@ -42,7 +42,7 @@ export function FilterSidebar({ onClose, className, onFilterChange }: FilterSide
       
       const nextFilters = { ...prev, [section]: updated };
 
-      // Hierarchical clearing logic
+      // Hierarchical clearing logic: Reset children if parent is cleared
       if (section === 'Mother Category' && updated.length === 0) {
         delete nextFilters['Categories'];
         delete nextFilters['Sub Category'];
@@ -107,7 +107,7 @@ export function FilterSidebar({ onClose, className, onFilterChange }: FilterSide
         </div>
       </div>
 
-      {/* Content Area with Internal Scroll */}
+      {/* Content Area with Internal Scroll Area */}
       <ScrollArea className="flex-1">
         <div className="p-4 space-y-6">
           <Accordion type="multiple" defaultValue={['Mother Category', 'Price Range', 'Brand']} className="w-full">
@@ -146,7 +146,7 @@ export function FilterSidebar({ onClose, className, onFilterChange }: FilterSide
                               id={`${section.title}-${item}`} 
                               className="h-4 w-4 border-primary/20 data-[state=checked]:bg-primary rounded-md"
                               checked={(selectedFilters[section.title] || []).includes(item)}
-                              onCheckedChange={() => {}} // Managed by parent click
+                              onCheckedChange={() => {}} // Click is handled by the parent div
                             />
                             <label className="text-[10px] font-bold leading-none cursor-pointer group-hover:text-primary transition-colors text-muted-foreground uppercase tracking-tight">
                               {item}
@@ -160,7 +160,7 @@ export function FilterSidebar({ onClose, className, onFilterChange }: FilterSide
               );
             })}
 
-            {/* Price Range */}
+            {/* Price Range Slider */}
             <AccordionItem value="Price Range" className="border-none py-1">
               <AccordionTrigger className="hover:no-underline hover:text-primary py-2">
                 <span className="text-[10px] font-black uppercase tracking-[0.2em]">Price Range</span>
@@ -177,7 +177,7 @@ export function FilterSidebar({ onClose, className, onFilterChange }: FilterSide
         </div>
       </ScrollArea>
 
-      {/* Footer Info */}
+      {/* Card Footer */}
       <div className="p-3 bg-neutral-50 border-t text-center">
         <p className="text-[8px] font-black uppercase tracking-[0.3em] text-muted-foreground opacity-60">
           Syncing filters in real-time

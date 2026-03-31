@@ -16,16 +16,16 @@ export default function ShopPage() {
   const [filters, setFilters] = useState<FilterState | null>(null);
   const ITEMS_PER_PAGE = 32;
 
-  // Memoized filter logic
+  // Real-time product filtering logic
   const filteredProducts = useMemo(() => {
     if (!filters) return PRODUCTS;
 
     return PRODUCTS.filter(product => {
-      // Price Filter
+      // 1. Price Range Filtering
       const inPriceRange = product.price >= filters.priceRange[0] && product.price <= filters.priceRange[1];
       if (!inPriceRange) return false;
 
-      // Category / Brand Filters
+      // 2. Multi-section Categorical Filtering
       for (const [section, values] of Object.entries(filters.categories)) {
         if (values.length === 0) continue;
 
@@ -40,19 +40,24 @@ export default function ShopPage() {
     });
   }, [filters]);
 
-  // Handle pagination for filtered results
+  // Pagination calculations
   const totalPages = Math.ceil(filteredProducts.length / ITEMS_PER_PAGE) || 1;
-  
   const displayProducts = useMemo(() => {
     const start = (currentPage - 1) * ITEMS_PER_PAGE;
-    const end = start + ITEMS_PER_PAGE;
-    return filteredProducts.slice(start, end);
+    return filteredProducts.slice(start, start + ITEMS_PER_PAGE);
   }, [filteredProducts, currentPage]);
 
   const handleFilterChange = useCallback((newFilters: FilterState) => {
     setFilters(newFilters);
-    setCurrentPage(1); // Reset to page 1 on filter change
+    setCurrentPage(1); // Reset to first page when filtering changes
   }, []);
+
+  const handlePageChange = (page: number | string) => {
+    if (typeof page === 'number') {
+      setCurrentPage(page);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   const getPageNumbers = () => {
     const pages = [];
@@ -70,13 +75,6 @@ export default function ShopPage() {
     return pages;
   };
 
-  const handlePageChange = (page: number | string) => {
-    if (typeof page === 'number') {
-      setCurrentPage(page);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-  };
-
   return (
     <div className="balanced-container py-8 md:py-12">
       <nav className="flex items-center gap-2 mb-8 text-[10px] md:text-xs font-black uppercase tracking-widest overflow-x-auto no-scrollbar whitespace-nowrap">
@@ -88,12 +86,12 @@ export default function ShopPage() {
       <ShopHeroCarousel />
 
       <div className="flex flex-col md:flex-row gap-8 lg:gap-12 items-start">
-        {/* Desktop Sidebar - Sticky Card with ScrollArea */}
+        {/* Desktop Sticky Sidebar Card */}
         <aside className="hidden md:block w-64 lg:w-72 sticky top-28 h-[calc(100vh-140px)] shrink-0">
           <FilterSidebar onFilterChange={handleFilterChange} />
         </aside>
 
-        {/* Main Product Area */}
+        {/* Explore All - Product Catalog Area */}
         <div className="flex-1 min-w-0">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div className="space-y-1">
@@ -108,6 +106,7 @@ export default function ShopPage() {
               </p>
             </div>
             
+            {/* Mobile Filter Drawer (Sheet) - Uses high z-index portal */}
             <Sheet>
               <SheetTrigger asChild>
                 <Button variant="outline" className="md:hidden border-primary/20 text-primary font-black rounded-xl h-12 px-6 gap-2 text-[10px] uppercase tracking-widest shadow-lg bg-white">
@@ -120,7 +119,7 @@ export default function ShopPage() {
             </Sheet>
           </div>
 
-          {/* Product Grid */}
+          {/* Product Grid Layout */}
           {displayProducts.length > 0 ? (
             <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
               {displayProducts.map((product) => (
@@ -132,15 +131,12 @@ export default function ShopPage() {
               <div className="bg-white w-20 h-20 rounded-full flex items-center justify-center mx-auto shadow-sm">
                 <Filter className="text-primary/20" size={40} />
               </div>
-              <div className="space-y-1">
-                <h3 className="text-lg font-black uppercase text-primary tracking-tighter">No items found</h3>
-                <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Try adjusting your filters to find what you need.</p>
-              </div>
-              <Button onClick={() => window.location.reload()} variant="outline" className="rounded-xl border-primary text-primary font-black uppercase text-[10px] tracking-widest">Clear All Filters</Button>
+              <h3 className="text-lg font-black uppercase text-primary tracking-tighter">No items match filters</h3>
+              <Button onClick={handleResetFilters} variant="outline" className="rounded-xl border-primary text-primary font-black uppercase text-[10px] tracking-widest">Clear All Filters</Button>
             </div>
           )}
 
-          {/* Pagination Section */}
+          {/* Catalog Pagination System */}
           {totalPages > 1 && (
             <div className="pt-20 pb-12 border-t mt-12 flex flex-col items-center gap-8 bg-neutral-50/30 rounded-3xl p-8">
               <div className="flex flex-wrap items-center justify-center gap-2 md:gap-4">
@@ -196,4 +192,8 @@ export default function ShopPage() {
       </div>
     </div>
   );
+
+  function handleResetFilters() {
+    window.location.reload();
+  }
 }
