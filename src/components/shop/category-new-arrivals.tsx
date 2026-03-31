@@ -35,18 +35,22 @@ export function CategoryNewArrivals({ categorySlug }: CategoryNewArrivalsProps) 
   const [activeFilter, setActiveFilter] = useState('All');
 
   const filteredProducts = useMemo(() => {
-    let list = PRODUCTS.filter(p => p.motherCategory.toLowerCase() === motherCategory?.name.toLowerCase() || p.category.toLowerCase() === categorySlug);
+    // Filter by mother category match
+    let list = PRODUCTS.filter(p => 
+      p.motherCategory.toLowerCase() === motherCategory?.name.toLowerCase() || 
+      p.category.toLowerCase() === categorySlug
+    );
     
+    // Apply sub-category filter if not 'All'
     if (activeFilter !== 'All') {
       list = list.filter(p => 
         p.category === activeFilter || 
         p.subCategory === activeFilter ||
-        p.name.includes(activeFilter)
+        p.name.toLowerCase().includes(activeFilter.toLowerCase())
       );
     }
 
-    // Ensure we have enough products to display by duplicating if needed for the carousel feel
-    return list.length > 0 ? list : [];
+    return list;
   }, [categorySlug, motherCategory, activeFilter]);
 
   if (filteredProducts.length === 0) return null;
@@ -62,25 +66,28 @@ export function CategoryNewArrivals({ categorySlug }: CategoryNewArrivalsProps) 
 
       <div className="border border-neutral-100 rounded-[2rem] p-6 pt-12 bg-white shadow-sm space-y-8">
         {/* Filter Pills */}
-        <ScrollArea className="w-full whitespace-nowrap">
-          <div className="flex gap-2">
-            {filterOptions.map((option) => (
-              <button
-                key={option}
-                onClick={() => setActiveFilter(option)}
-                className={cn(
-                  "px-6 py-2.5 rounded-full text-[10px] font-black uppercase tracking-widest border-2 transition-all active:scale-95",
-                  activeFilter === option 
-                    ? "bg-primary/5 border-primary text-primary shadow-sm" 
-                    : "bg-white border-neutral-100 text-neutral-500 hover:border-primary/30"
-                )}
-              >
-                {option}
-              </button>
-            ))}
-          </div>
-          <ScrollBar orientation="horizontal" className="invisible" />
-        </ScrollArea>
+        <div className="space-y-4">
+          <h3 className="text-[10px] font-black uppercase tracking-[0.3em] text-muted-foreground ml-1">Filter Arrivals</h3>
+          <ScrollArea className="w-full whitespace-nowrap">
+            <div className="flex gap-2">
+              {filterOptions.map((option) => (
+                <button
+                  key={option}
+                  onClick={() => setActiveFilter(option)}
+                  className={cn(
+                    "px-6 py-2.5 rounded-full text-[10px] font-black uppercase tracking-widest border-2 transition-all active:scale-95",
+                    activeFilter === option 
+                      ? "bg-primary/5 border-primary text-primary shadow-sm" 
+                      : "bg-white border-neutral-100 text-neutral-500 hover:border-primary/30"
+                  )}
+                >
+                  {option}
+                </button>
+              ))}
+            </div>
+            <ScrollBar orientation="horizontal" className="invisible" />
+          </ScrollArea>
+        </div>
 
         {/* Product Carousel */}
         <div className="relative group px-4">
@@ -98,8 +105,9 @@ export function CategoryNewArrivals({ categorySlug }: CategoryNewArrivalsProps) 
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious className="hidden md:flex -left-4 bg-white border-2 border-neutral-100 text-primary hover:bg-primary hover:text-white transition-all shadow-lg" />
-            <CarouselNext className="hidden md:flex -right-4 bg-white border-2 border-neutral-100 text-primary hover:bg-primary hover:text-white transition-all shadow-lg" />
+            {/* Custom Styled Nav Arrows */}
+            <CarouselPrevious className="hidden md:flex -left-4 bg-white border-2 border-neutral-100 text-primary hover:bg-primary hover:text-white transition-all shadow-lg h-10 w-10" />
+            <CarouselNext className="hidden md:flex -right-4 bg-white border-2 border-neutral-100 text-primary hover:bg-primary hover:text-white transition-all shadow-lg h-10 w-10" />
           </Carousel>
         </div>
       </div>

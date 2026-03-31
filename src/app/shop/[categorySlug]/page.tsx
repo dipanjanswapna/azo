@@ -32,10 +32,10 @@ function CategoryLandingContent() {
       {/* Category Specific Hero Carousel */}
       <ShopHeroCarousel category={String(categorySlug)} />
 
-      {/* Horizontal Scroll Categories Section */}
+      {/* Horizontal Scroll Discovery Grid */}
       <CategoriesToBag categorySlug={String(categorySlug)} />
 
-      {/* New Arrivals Section with Sub-Category Filters */}
+      {/* High-Impact New Arrivals Carousel with Sub-Category Filters */}
       <CategoryNewArrivals categorySlug={String(categorySlug)} />
       
       {/* Bottom spacing for aesthetics */}
