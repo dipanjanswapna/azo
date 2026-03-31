@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useMemo, Suspense } from 'react';
@@ -30,8 +31,8 @@ function CategoryLandingContent() {
         <span className="text-primary">{categoryData.name} Landing Hub</span>
       </nav>
 
-      {/* Standardized tight spacing between main sections */}
-      <div className="space-y-10 md:space-y-14">
+      {/* Main Sections with Tight Spacing */}
+      <div className="space-y-12 md:space-y-16">
         {/* Category Specific Hero Carousel */}
         <ShopHeroCarousel category={categoryData.slug} />
 
@@ -41,12 +42,12 @@ function CategoryLandingContent() {
         {/* Category Specific Flash Sale - Positioned before New Arrivals */}
         <CategoryFlashSale categorySlug={categoryData.slug} />
 
-        {/* Featured Products Section - New Arrivals Showcase */}
+        {/* New Arrivals Section with Dynamic Filters & 5-per-row Carousel */}
         <CategoryNewArrivals categorySlug={categoryData.slug} />
       </div>
       
       {/* Bottom spacing for aesthetics */}
-      <div className="h-8 md:h-12" />
+      <div className="h-12 md:h-20" />
     </div>
   );
 }
