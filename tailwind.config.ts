@@ -10,6 +10,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
+        sans: ['"Segoe UI Historic"', 'Segoe UI', 'system-ui', 'sans-serif'],
         body: ['"Segoe UI Historic"', 'Segoe UI', 'system-ui', 'sans-serif'],
         headline: ['"Segoe UI Historic"', 'Segoe UI', 'system-ui', 'sans-serif'],
         code: ['monospace'],
