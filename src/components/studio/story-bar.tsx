@@ -29,7 +29,6 @@ export function StoryBar() {
       
       <ScrollArea className="w-full">
         <div className="flex gap-5 pb-2 px-1">
-          {/* Create Story Entry */}
           <div 
             onClick={() => setIsAddOpen(true)}
             className="flex flex-col items-center gap-2 shrink-0 cursor-pointer group"
@@ -45,7 +44,6 @@ export function StoryBar() {
             <span className="text-[10px] font-black uppercase tracking-tighter text-primary">Add Story</span>
           </div>
 
-          {/* User Stories List */}
           {STORIES.map((story, index) => (
             <div 
               key={story.id} 

@@ -85,7 +85,7 @@ export const REELS: StudioReel[] = [
   {
     id: 'r1',
     user: STUDIO_USERS.alex,
-    videoUrl: 'https://picsum.photos/seed/reel1/400/700', // Using images as placeholders for video UI demo
+    videoUrl: 'https://picsum.photos/seed/reel1/400/700',
     description: "Testing the water resistance of the SyncWatch Pro 2! 💦⌚ #TechReview #Smartwatch",
     mentionedProductId: '2',
     stats: { likes: 5400, comments: 210, shares: 45 }

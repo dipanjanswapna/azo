@@ -75,7 +75,6 @@ export function PostCard({ post }: { post: StudioPost }) {
             className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
           />
           
-          {/* Linked Product Card Overlay */}
           {mentionedProduct && (
             <Link 
               href={`/products/${mentionedProduct.id}`}
@@ -123,37 +122,35 @@ export function PostCard({ post }: { post: StudioPost }) {
         </div>
 
         <div className="flex items-center justify-between w-full">
-          <div className="relative">
-            <Popover open={showPicker} onOpenChange={setShowPicker}>
-              <PopoverTrigger asChild>
-                <Button 
-                  variant="ghost" 
-                  className={cn(
-                    "flex items-center gap-2 rounded-xl h-11 px-4 transition-all duration-300",
-                    userReaction ? "text-primary bg-primary/5" : "text-neutral-500 hover:bg-neutral-100"
-                  )}
-                  onMouseEnter={() => setShowPicker(true)}
-                >
-                  {userReaction ? (
-                    <span className="text-2xl animate-in zoom-in-150 duration-500 drop-shadow-sm">{userReaction}</span>
-                  ) : (
-                    <ThumbsUp size={20} className="group-hover:scale-110 transition-transform" />
-                  )}
-                  <span className="text-[11px] font-black uppercase tracking-widest">
-                    {userReaction ? "Active" : "React"}
-                  </span>
-                </Button>
-              </PopoverTrigger>
-              <PopoverContent 
-                className="w-auto p-0 border-none bg-transparent shadow-none mb-3" 
-                side="top" 
-                align="start"
-                onMouseLeave={() => setShowPicker(false)}
+          <Popover open={showPicker} onOpenChange={setShowPicker}>
+            <PopoverTrigger asChild>
+              <Button 
+                variant="ghost" 
+                className={cn(
+                  "flex items-center gap-2 rounded-xl h-11 px-4 transition-all duration-300",
+                  userReaction ? "text-primary bg-primary/5" : "text-neutral-500 hover:bg-neutral-100"
+                )}
+                onMouseEnter={() => setShowPicker(true)}
               >
-                <ReactionPicker onReact={handleReact} />
-              </PopoverContent>
-            </Popover>
-          </div>
+                {userReaction ? (
+                  <span className="text-2xl animate-in zoom-in-150 duration-500 drop-shadow-sm">{userReaction}</span>
+                ) : (
+                  <ThumbsUp size={20} className="group-hover:scale-110 transition-transform" />
+                )}
+                <span className="text-[11px] font-black uppercase tracking-widest">
+                  {userReaction ? "Active" : "React"}
+                </span>
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent 
+              className="w-auto p-0 border-none bg-transparent shadow-none mb-3" 
+              side="top" 
+              align="start"
+              onMouseLeave={() => setShowPicker(false)}
+            >
+              <ReactionPicker onReact={handleReact} />
+            </PopoverContent>
+          </Popover>
 
           <Button variant="ghost" className="flex items-center gap-2 rounded-xl h-11 px-4 text-neutral-500 hover:bg-neutral-100 group transition-all">
             <MessageCircle size={20} className="group-hover:scale-110 transition-transform" />

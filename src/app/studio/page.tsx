@@ -12,7 +12,6 @@ import {
   TrendingUp, 
   Clapperboard,
   Search,
-  Bell,
   Plus,
   RefreshCw,
   Zap,
@@ -35,21 +34,17 @@ export default function StudioPage() {
   
   const loaderRef = useRef<HTMLDivElement>(null);
 
-  // Manual Refresh System
   const handleRefresh = useCallback(async () => {
     setIsRefreshing(true);
-    // Simulate API delay
     await new Promise(resolve => setTimeout(resolve, 1500));
     setVisiblePosts([...POSTS].sort(() => Math.random() - 0.5));
     setIsRefreshing(false);
   }, []);
 
-  // Infinite Scroll Logic
   const loadMorePosts = useCallback(async () => {
     if (isLoadingMore || !hasMore) return;
     setIsLoadingMore(true);
     
-    // Simulate API delay for "infinite" content
     await new Promise(resolve => setTimeout(resolve, 2000));
     
     const morePosts = POSTS.map(p => ({
@@ -60,11 +55,9 @@ export default function StudioPage() {
     setVisiblePosts(prev => [...prev, ...morePosts]);
     setIsLoadingMore(false);
     
-    // For demo purposes, stop after 50 posts
     if (visiblePosts.length > 50) setHasMore(false);
   }, [isLoadingMore, hasMore, visiblePosts.length]);
 
-  // Observer for Infinite Scroll
   useEffect(() => {
     const observer = new IntersectionObserver(
       entries => {
@@ -82,14 +75,6 @@ export default function StudioPage() {
     return () => observer.disconnect();
   }, [loadMorePosts]);
 
-  // Auto-Refresh Simulation (Background Sync)
-  useEffect(() => {
-    const interval = setInterval(() => {
-      // Logic for background sync notifications could go here
-    }, 30000);
-    return () => clearInterval(interval);
-  }, []);
-
   return (
     <div className="bg-neutral-50 min-h-screen">
       <CreatePostModal open={isCreateModalOpen} onOpenChange={setIsCreateModalOpen} />
@@ -97,7 +82,6 @@ export default function StudioPage() {
       <div className="balanced-container py-6 md:py-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           
-          {/* Left Sidebar - Navigation & Protocol */}
           <aside className="hidden lg:col-span-3 lg:flex flex-col gap-6 sticky top-28 h-fit">
             <div className="bg-white rounded-xl p-4 border shadow-sm space-y-2">
               <Button 
@@ -156,11 +140,9 @@ export default function StudioPage() {
             </Card>
           </aside>
 
-          {/* Main Feed Content */}
           <main className="col-span-1 lg:col-span-6 space-y-6">
             <StoryBar />
 
-            {/* Create Post Widget */}
             <Card className="rounded-xl border shadow-sm overflow-hidden bg-white mb-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
               <CardContent className="p-4 md:p-6 space-y-4">
                 <div className="flex gap-4">
@@ -188,14 +170,12 @@ export default function StudioPage() {
               </CardContent>
             </Card>
 
-            {/* Posts Feed */}
             <div className="space-y-6">
               {visiblePosts.map((post) => (
                 <PostCard key={post.id} post={post} />
               ))}
             </div>
 
-            {/* Infinite Scroll Loader */}
             <div ref={loaderRef} className="py-12 text-center">
                {isLoadingMore ? (
                  <div className="space-y-4">
@@ -210,7 +190,6 @@ export default function StudioPage() {
             </div>
           </main>
 
-          {/* Right Sidebar - Trending & Discovery */}
           <aside className="hidden lg:col-span-3 lg:flex flex-col gap-6 sticky top-28 h-fit">
             <Card className="rounded-xl border shadow-sm overflow-hidden bg-white">
               <div className="bg-primary/5 p-4 border-b">

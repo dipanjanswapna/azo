@@ -21,17 +21,14 @@ export function ReelItem({ reel }: { reel: StudioReel }) {
 
   return (
     <div className="relative h-full w-full bg-black rounded-xl overflow-hidden group shadow-2xl">
-      {/* Video Placeholder */}
       <img 
         src={reel.videoUrl} 
         alt="Reel content" 
         className="h-full w-full object-cover opacity-80"
       />
 
-      {/* Overlays */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/80" />
 
-      {/* Top Header */}
       <div className="absolute top-6 left-6 right-6 flex items-center justify-between text-white z-10">
         <h3 className="font-black uppercase tracking-tighter text-xl">Studio Reel</h3>
         <Button variant="ghost" size="icon" className="text-white hover:bg-white/10 rounded-full">
@@ -39,7 +36,6 @@ export function ReelItem({ reel }: { reel: StudioReel }) {
         </Button>
       </div>
 
-      {/* Right Actions */}
       <div className="absolute right-4 bottom-24 flex flex-col items-center gap-6 z-10">
         <div className="flex flex-col items-center gap-1">
           <Button size="icon" className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md hover:bg-primary transition-all group/btn border border-white/10">
@@ -62,12 +58,11 @@ export function ReelItem({ reel }: { reel: StudioReel }) {
           <span className="text-[10px] font-black text-white uppercase tracking-tighter">{reel.stats.shares}</span>
         </div>
         
-        <div className="w-12 h-12 rounded-xl bg-primary border-2 border-white overflow-hidden shadow-2xl animate-spin-slow flex items-center justify-center">
+        <div className="w-12 h-12 rounded-xl bg-primary border-2 border-white overflow-hidden shadow-2xl flex items-center justify-center animate-pulse">
            <Music2 size={20} className="text-white" />
         </div>
       </div>
 
-      {/* Bottom Content */}
       <div className="absolute bottom-6 left-6 right-20 space-y-4 z-10">
         <div className="flex items-center gap-3">
           <div className="relative">

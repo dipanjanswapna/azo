@@ -106,14 +106,6 @@ export function AddStoryModal({ open, onOpenChange }: AddStoryModalProps) {
                 <Upload size={24} /> Upload Media
               </Button>
 
-              <Button 
-                variant="outline"
-                onClick={() => toast({ title: "Live Streaming", description: "This feature is currently in beta." })}
-                className="h-16 rounded-2xl border-2 border-primary/20 hover:bg-primary/5 text-primary gap-4 font-black uppercase tracking-widest text-xs justify-start px-8 transition-transform active:scale-95"
-              >
-                <Video size={24} /> Start Live Stream
-              </Button>
-
               <div className="pt-4 flex items-center justify-center gap-2 text-muted-foreground opacity-60">
                 <Globe size={14} />
                 <span className="text-[9px] font-black uppercase tracking-widest">Public Community Stream</span>
@@ -122,7 +114,6 @@ export function AddStoryModal({ open, onOpenChange }: AddStoryModalProps) {
           </>
         ) : (
           <div className="flex flex-col h-[80vh] bg-black relative">
-            {/* Story Review Header */}
             <div className="absolute top-0 left-0 right-0 p-4 z-20 flex items-center justify-between bg-gradient-to-b from-black/60 to-transparent">
               <Button variant="ghost" size="icon" onClick={() => setStep('selection')} className="text-white hover:bg-white/10 rounded-full">
                 <ArrowLeft size={24} />
@@ -133,7 +124,6 @@ export function AddStoryModal({ open, onOpenChange }: AddStoryModalProps) {
               <div className="w-10" />
             </div>
 
-            {/* Media Canvas */}
             <div className="flex-1 flex items-center justify-center overflow-hidden">
               {mediaType === 'image' ? (
                 <img src={previewUrl!} alt="Preview" className="max-h-full w-full object-contain" />
@@ -142,7 +132,6 @@ export function AddStoryModal({ open, onOpenChange }: AddStoryModalProps) {
               )}
             </div>
 
-            {/* Floating Actions */}
             <div className="p-6 bg-gradient-to-t from-black/80 to-transparent absolute bottom-0 left-0 right-0 flex gap-4">
               <Button 
                 variant="outline" 

@@ -53,7 +53,6 @@ export function CreatePostModal({ trigger, open, onOpenChange }: CreatePostModal
     : [];
 
   useEffect(() => {
-    // Cleanup preview URL on unmount or change
     return () => {
       if (previewUrl) URL.revokeObjectURL(previewUrl);
     };
@@ -133,7 +132,6 @@ export function CreatePostModal({ trigger, open, onOpenChange }: CreatePostModal
               className="min-h-[100px] bg-neutral-50 border-none rounded-xl p-4 text-base focus-visible:ring-primary shadow-inner resize-none font-medium"
             />
 
-            {/* Media Preview / Selection */}
             <div className="space-y-3">
               <Label className="text-[10px] font-black uppercase tracking-widest text-primary/60">Visual Protocol</Label>
               
@@ -176,7 +174,6 @@ export function CreatePostModal({ trigger, open, onOpenChange }: CreatePostModal
               )}
             </div>
 
-            {/* Product Tagging Logic */}
             <div className="space-y-3">
               <Label className="text-[10px] font-black uppercase tracking-widest text-primary/60">Mention Hardware / SKU</Label>
               {selectedProduct ? (

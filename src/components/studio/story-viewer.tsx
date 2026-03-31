@@ -7,7 +7,6 @@ import { X, ChevronLeft, ChevronRight, MoreHorizontal, Send } from 'lucide-react
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Input } from '@/components/ui/input';
-import { Progress } from '@/components/ui/progress';
 import { cn } from '@/lib/utils';
 
 interface StoryViewerProps {
@@ -43,7 +42,7 @@ export function StoryViewer({ stories, initialIndex, isOpen, onClose }: StoryVie
     }, 50); // 5 seconds total duration
 
     return () => clearInterval(timer);
-  }, [isOpen, currentIndex]);
+  }, [isOpen, currentIndex, stories.length]);
 
   const handleNext = () => {
     if (currentIndex < stories.length - 1) {
@@ -65,7 +64,6 @@ export function StoryViewer({ stories, initialIndex, isOpen, onClose }: StoryVie
 
   return (
     <div className="fixed inset-0 z-[300] bg-black flex items-center justify-center">
-      {/* Desktop Navigation */}
       <Button 
         variant="ghost" 
         size="icon" 
@@ -77,7 +75,6 @@ export function StoryViewer({ stories, initialIndex, isOpen, onClose }: StoryVie
       </Button>
 
       <div className="relative h-full w-full max-w-[450px] bg-neutral-900 md:h-[90vh] md:rounded-xl overflow-hidden shadow-2xl flex flex-col">
-        {/* Progress Bars */}
         <div className="absolute top-4 left-4 right-4 z-50 flex gap-1.5">
           {stories.map((_, i) => (
             <div key={i} className="flex-1 h-1 bg-white/20 rounded-full overflow-hidden">
@@ -92,7 +89,6 @@ export function StoryViewer({ stories, initialIndex, isOpen, onClose }: StoryVie
           ))}
         </div>
 
-        {/* Header */}
         <div className="absolute top-8 left-4 right-4 z-50 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <Avatar className="w-10 h-10 border-2 border-primary">
@@ -101,38 +97,32 @@ export function StoryViewer({ stories, initialIndex, isOpen, onClose }: StoryVie
             </Avatar>
             <div className="flex flex-col leading-tight">
               <span className="text-white text-sm font-black uppercase tracking-tight">{currentStory.user.name}</span>
-              <span className="text-white/60 text-[10px] font-bold uppercase tracking-widest">Sponsored by ShopSync</span>
+              <span className="text-white/60 text-[10px] font-bold uppercase tracking-widest">ShopSync Studio</span>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <Button variant="ghost" size="icon" className="text-white hover:bg-white/10 rounded-full">
-              <MoreHorizontal size={20} />
-            </Button>
             <Button variant="ghost" size="icon" onClick={onClose} className="text-white hover:bg-white/10 rounded-full">
               <X size={20} />
             </Button>
           </div>
         </div>
 
-        {/* Media Content */}
         <div className="flex-1 relative">
           <img 
             src={currentStory.image} 
             alt="Story content" 
             className="w-full h-full object-cover"
           />
-          {/* Mobile Tap Areas */}
           <div className="absolute inset-0 flex">
             <div className="w-1/3 h-full cursor-pointer" onClick={handlePrev} />
             <div className="w-2/3 h-full cursor-pointer" onClick={handleNext} />
           </div>
         </div>
 
-        {/* Footer Interaction */}
         <div className="p-4 bg-gradient-to-t from-black/80 to-transparent flex gap-3 items-center">
           <div className="flex-1 relative">
             <Input 
-              placeholder="Send a direct message..." 
+              placeholder="Send a message..." 
               className="bg-white/10 border-white/20 text-white rounded-full h-11 px-6 text-xs placeholder:text-white/40 focus-visible:ring-primary"
             />
           </div>
