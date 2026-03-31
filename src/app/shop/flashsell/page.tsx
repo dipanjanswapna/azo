@@ -31,12 +31,6 @@ function FlashSaleHero() {
 
   return (
     <div className="relative group w-full overflow-hidden rounded-2xl border-2 border-primary/20 shadow-xl bg-white mb-10">
-      <div className="absolute top-4 left-4 z-20">
-        <Badge className="bg-primary text-white text-xs md:text-sm px-6 py-2 rounded-full font-black uppercase tracking-widest flex items-center gap-2 shadow-lg animate-pulse">
-          <Zap size={16} fill="currentColor" /> Global Flash Protocol
-        </Badge>
-      </div>
-      
       <Carousel
         plugins={plugin}
         className="w-full"
