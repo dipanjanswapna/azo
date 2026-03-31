@@ -56,7 +56,7 @@ export function ShopHeroCarousel({ category }: ShopHeroCarouselProps) {
   }, [api]);
 
   return (
-    <div className="relative group w-full overflow-hidden rounded-2xl border border-neutral-100 shadow-xl mb-8 bg-white">
+    <div className="relative group w-full overflow-hidden rounded-2xl border border-neutral-100 shadow-xl bg-white">
       <Carousel
         setApi={setApi}
         plugins={[plugin.current]}

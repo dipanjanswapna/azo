@@ -26,7 +26,6 @@ export function CategoryNewArrivals({ categorySlug }: CategoryNewArrivalsProps) 
 
   const baseProducts = useMemo(() => {
     if (!motherCategory) return [];
-    // Filter products by their mother category name
     return PRODUCTS.filter(p => 
       p.motherCategory.toLowerCase() === motherCategory.name.toLowerCase()
     );
@@ -51,17 +50,17 @@ export function CategoryNewArrivals({ categorySlug }: CategoryNewArrivalsProps) 
   if (baseProducts.length === 0) return null;
 
   return (
-    <section className="py-2 space-y-4 relative mt-12 mb-12 animate-in fade-in duration-500">
-      {/* Corner Sticker Badge - Lifted higher */}
-      <div className="absolute -top-5 left-0 z-20">
+    <section className="relative animate-in fade-in duration-500">
+      {/* Corner Sticker Badge - Lifted higher for prominent retail look */}
+      <div className="absolute -top-6 left-0 z-20">
         <div className="bg-primary text-white px-6 py-2 rounded-r-full rounded-tl-lg font-black text-xs md:text-sm uppercase tracking-widest shadow-xl border-b-2 border-white/20">
           New Arrivals
         </div>
       </div>
 
-      {/* Main Container with Red Border and Standard XL Corners */}
+      {/* Main Container with Red Border and Standard Corners */}
       <div className="border-2 border-primary rounded-xl p-4 md:p-8 pt-12 md:pt-14 bg-white shadow-sm space-y-6">
-        {/* Filter Pills */}
+        {/* Filter Pills - Consistent internal spacing */}
         <div className="space-y-4">
           <ScrollArea className="w-full whitespace-nowrap">
             <div className="flex gap-2 px-1">
@@ -84,7 +83,7 @@ export function CategoryNewArrivals({ categorySlug }: CategoryNewArrivalsProps) 
           </ScrollArea>
         </div>
 
-        {/* Product Carousel - Responsive Layout: 2 Mobile, 3 Tablet, 5 Desktop */}
+        {/* Product Carousel - High Density Desktop View (5 per row) */}
         <div className="relative group px-1 md:px-0">
           <Carousel
             opts={{

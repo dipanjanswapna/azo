@@ -22,7 +22,7 @@ function CategoryLandingContent() {
   return (
     <div className="balanced-container py-6 md:py-10">
       {/* Breadcrumbs */}
-      <nav className="flex items-center gap-2 mb-6 text-[10px] md:text-xs font-black uppercase tracking-widest overflow-x-auto no-scrollbar whitespace-nowrap">
+      <nav className="flex items-center gap-2 mb-8 md:mb-12 text-[10px] md:text-xs font-black uppercase tracking-widest overflow-x-auto no-scrollbar whitespace-nowrap">
         <Link href="/" className="text-muted-foreground hover:text-primary transition-colors">Home</Link>
         <ChevronRight size={12} className="text-muted-foreground/40 shrink-0" />
         <Link href="/shop" className="text-muted-foreground hover:text-primary transition-colors">Shop</Link>
@@ -30,14 +30,16 @@ function CategoryLandingContent() {
         <span className="text-primary">{categoryData.name} Landing Hub</span>
       </nav>
 
-      {/* Category Specific Hero Carousel */}
-      <ShopHeroCarousel category={categoryData.slug} />
+      <div className="space-y-12 md:space-y-20">
+        {/* Category Specific Hero Carousel */}
+        <ShopHeroCarousel category={categoryData.slug} />
 
-      {/* Horizontal Scroll Discovery Grid - "Categories To Bag" */}
-      <CategoriesToBag categorySlug={categoryData.slug} />
+        {/* Horizontal Scroll Discovery Grid - "Categories To Bag" */}
+        <CategoriesToBag categorySlug={categoryData.slug} />
 
-      {/* Featured Products Section - New Arrivals Showcase */}
-      <CategoryNewArrivals categorySlug={categoryData.slug} />
+        {/* Featured Products Section - New Arrivals Showcase */}
+        <CategoryNewArrivals categorySlug={categoryData.slug} />
+      </div>
       
       {/* Bottom spacing for aesthetics */}
       <div className="h-12 md:h-20" />

@@ -5,7 +5,6 @@ import { useMemo } from 'react';
 import Link from 'next/link';
 import { CATEGORIES } from '@/app/lib/categories';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
-import { cn } from '@/lib/utils';
 
 interface CategoriesToBagProps {
   categorySlug: string;
@@ -16,7 +15,6 @@ export function CategoriesToBag({ categorySlug }: CategoriesToBagProps) {
     return CATEGORIES.find(c => c.slug === categorySlug);
   }, [categorySlug]);
 
-  // Extract sub-category items or provide defaults
   const items = useMemo(() => {
     if (!categoryData?.subCategories) {
       return ['New Arrivals', 'Best Sellers', 'Exclusive', 'Discounted', 'Trending'].map(name => ({
@@ -25,7 +23,6 @@ export function CategoriesToBag({ categorySlug }: CategoriesToBagProps) {
       }));
     }
 
-    // Flatten all items from subcategories for the visual discovery grid
     return categoryData.subCategories.flatMap(sub => 
       sub.items.map(item => ({
         name: item,
@@ -37,14 +34,14 @@ export function CategoriesToBag({ categorySlug }: CategoriesToBagProps) {
   if (items.length === 0) return null;
 
   return (
-    <section className="py-8 space-y-4">
+    <section className="space-y-6">
       <div className="flex items-center gap-3">
         <div className="w-1.5 h-6 bg-primary rounded-full" />
         <h2 className="text-xl font-black font-headline uppercase tracking-tighter">Categories To Bag</h2>
       </div>
 
       <ScrollArea className="w-full whitespace-nowrap">
-        <div className="flex gap-4 pb-4">
+        <div className="flex gap-4 pb-4 px-1">
           {items.map((item, idx) => (
             <Link 
               key={idx} 
