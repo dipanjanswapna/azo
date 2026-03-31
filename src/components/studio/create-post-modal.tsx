@@ -101,124 +101,140 @@ export function CreatePostModal({ trigger, open, onOpenChange }: CreatePostModal
     }}>
       {trigger && <DialogTrigger asChild>{trigger}</DialogTrigger>}
       <DialogContent className="sm:max-w-[550px] w-[95vw] p-0 overflow-hidden border-none rounded-2xl shadow-2xl bg-white z-[250] flex flex-col max-h-[90vh]">
-        <DialogHeader className="p-6 border-b bg-primary/5 shrink-0">
-          <DialogTitle className="text-center font-black uppercase tracking-tighter text-primary">Create Community Post</DialogTitle>
+        {/* Fixed Header */}
+        <DialogHeader className="p-6 border-b bg-white shrink-0">
+          <DialogTitle className="text-center font-black uppercase tracking-tighter text-primary text-xl md:text-2xl">
+            Create Community Post
+          </DialogTitle>
         </DialogHeader>
 
-        {/* Primary Content Scroll Area */}
-        <ScrollArea className="flex-1">
-          <div className="p-6 space-y-6">
+        {/* Scrollable Content Area */}
+        <ScrollArea className="flex-1 overflow-y-auto">
+          <div className="p-6 space-y-8">
+            {/* User Profile Info */}
             <div className="flex items-center gap-4">
-              <Avatar className="w-10 h-10 border shadow-sm">
+              <Avatar className="w-12 h-12 border shadow-sm">
                 <AvatarImage src="https://picsum.photos/seed/me/100/100" />
                 <AvatarFallback>ME</AvatarFallback>
               </Avatar>
-              <div>
+              <div className="space-y-1">
                 <p className="text-sm font-black uppercase tracking-tight">John Doe</p>
-                <div className="flex items-center gap-1.5 mt-1">
-                  <div className="flex items-center gap-1 bg-neutral-100 px-2 py-0.5 rounded-lg text-[9px] font-black uppercase tracking-widest text-muted-foreground">
-                    <Users size={10} /> Public
+                <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1 bg-neutral-100 px-2 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest text-muted-foreground border">
+                    <Users size={12} /> Public
                   </div>
-                  <div className="flex items-center gap-1 bg-neutral-100 px-2 py-0.5 rounded-lg text-[9px] font-black uppercase tracking-widest text-muted-foreground">
-                    <MapPin size={10} /> Tech Hub
+                  <div className="flex items-center gap-1 bg-neutral-100 px-2 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest text-muted-foreground border">
+                    <MapPin size={12} /> Tech Hub
                   </div>
                 </div>
               </div>
             </div>
 
-            <Textarea 
-              placeholder="What's happening in your setup today? Mention hardware, SKUs, or performance notes..." 
-              value={content}
-              onChange={(e) => setContent(e.target.value)}
-              className="min-h-[120px] bg-neutral-50 border-none rounded-xl p-4 text-base focus-visible:ring-primary shadow-inner resize-none font-medium"
-            />
+            {/* Content Input Area */}
+            <div className="relative group">
+              <div className="absolute -inset-1 bg-gradient-to-r from-primary/10 to-primary/5 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-500"></div>
+              <Textarea 
+                placeholder="What's happening in your setup today? Mention hardware, SKUs, or performance notes..." 
+                value={content}
+                onChange={(e) => setContent(e.target.value)}
+                className="relative min-h-[160px] bg-white border-2 border-primary/20 rounded-2xl p-6 text-base focus-visible:ring-primary shadow-sm resize-none font-medium placeholder:text-muted-foreground/50 transition-all focus:border-primary"
+              />
+            </div>
 
-            <div className="space-y-3">
-              <Label className="text-[10px] font-black uppercase tracking-widest text-primary/60">Visual Protocol</Label>
+            {/* Visual Protocol Section */}
+            <div className="space-y-4">
+              <Label className="text-[11px] font-black uppercase tracking-[0.2em] text-primary/60 ml-1">Visual Protocol</Label>
               
               {previewUrl ? (
-                <div className="relative group rounded-xl overflow-hidden border-4 border-neutral-100 aspect-video bg-black shadow-lg">
+                <div className="relative group rounded-2xl overflow-hidden border-4 border-neutral-100 aspect-video bg-black shadow-lg">
                   {mediaType === 'image' ? (
                     <img src={previewUrl} className="w-full h-full object-cover" alt="Preview" />
                   ) : (
                     <video src={previewUrl} className="w-full h-full object-contain" autoPlay muted loop />
                   )}
                   <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                    <Button variant="destructive" size="sm" onClick={removeMedia} className="rounded-xl font-black uppercase tracking-widest text-[10px]">
-                      <Trash2 size={14} className="mr-2" /> Remove Media
+                    <Button variant="destructive" size="sm" onClick={removeMedia} className="rounded-xl font-black uppercase tracking-widest text-[10px] h-10 px-6">
+                      <Trash2 size={16} className="mr-2" /> Remove Media
                     </Button>
                   </div>
-                  <div className="absolute top-3 left-3 bg-primary text-white text-[8px] font-black px-2 py-1 rounded-full uppercase tracking-widest flex items-center gap-1">
-                    <CheckCircle2 size={10} /> {mediaType === 'image' ? 'Photo' : 'Reel'} Loaded
+                  <div className="absolute top-4 left-4 bg-primary text-white text-[10px] font-black px-3 py-1.5 rounded-full uppercase tracking-widest flex items-center gap-1.5 shadow-lg">
+                    <CheckCircle2 size={12} /> {mediaType === 'image' ? 'Photo' : 'Reel'} Staged
                   </div>
                 </div>
               ) : (
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <input type="file" ref={imageInputRef} className="hidden" accept="image/*" onChange={(e) => handleFileChange(e, 'image')} />
                   <input type="file" ref={videoInputRef} className="hidden" accept="video/*" onChange={(e) => handleFileChange(e, 'video')} />
                   
                   <Button 
                     variant="outline" 
                     onClick={() => imageInputRef.current?.click()}
-                    className="rounded-xl h-24 flex-col gap-2 border-2 border-dashed border-primary/20 hover:border-primary/40 hover:bg-primary/5 text-primary transition-all font-black uppercase text-[10px] tracking-widest"
+                    className="rounded-2xl h-32 flex-col gap-3 border-2 border-dashed border-primary/20 hover:border-primary hover:bg-primary/5 text-primary transition-all font-black uppercase text-[11px] tracking-[0.2em] bg-neutral-50/50"
                   >
-                    <ImageIcon size={24} /> Add Photo
+                    <div className="bg-white p-3 rounded-xl shadow-sm border border-primary/10">
+                      <ImageIcon size={28} />
+                    </div>
+                    Add Photo
                   </Button>
                   <Button 
                     variant="outline" 
                     onClick={() => videoInputRef.current?.click()}
-                    className="rounded-xl h-24 flex-col gap-2 border-2 border-dashed border-primary/20 hover:border-primary/40 hover:bg-primary/5 text-primary transition-all font-black uppercase text-[10px] tracking-widest"
+                    className="rounded-2xl h-32 flex-col gap-3 border-2 border-dashed border-primary/20 hover:border-primary hover:bg-primary/5 text-primary transition-all font-black uppercase text-[11px] tracking-[0.2em] bg-neutral-50/50"
                   >
-                    <Video size={24} /> Add Reel
+                    <div className="bg-white p-3 rounded-xl shadow-sm border border-primary/10">
+                      <Video size={28} />
+                    </div>
+                    Add Reel
                   </Button>
                 </div>
               )}
             </div>
 
-            <div className="space-y-3 relative">
-              <Label className="text-[10px] font-black uppercase tracking-widest text-primary/60">Mention Hardware / SKU</Label>
+            {/* Hardware / SKU Tagging Area */}
+            <div className="space-y-4 pb-4">
+              <Label className="text-[11px] font-black uppercase tracking-[0.2em] text-primary/60 ml-1">Mention Hardware / SKU</Label>
               {selectedProduct ? (
-                <div className="flex items-center justify-between p-3 bg-primary/5 border border-primary/20 rounded-xl animate-in zoom-in-95 duration-200">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg overflow-hidden border bg-white">
+                <div className="flex items-center justify-between p-4 bg-primary/5 border-2 border-primary/20 rounded-2xl animate-in zoom-in-95 duration-200">
+                  <div className="flex items-center gap-4">
+                    <div className="w-14 h-14 rounded-xl overflow-hidden border-2 border-white bg-white shadow-sm">
                       <img src={selectedProduct.image} alt={selectedProduct.name} className="w-full h-full object-cover" />
                     </div>
-                    <div>
-                      <p className="text-[11px] font-black uppercase truncate max-w-[200px]">{selectedProduct.name}</p>
-                      <p className="text-[10px] font-bold text-primary">${selectedProduct.price}</p>
+                    <div className="space-y-0.5">
+                      <p className="text-[11px] font-black uppercase tracking-tight truncate max-w-[240px] leading-none">{selectedProduct.name}</p>
+                      <p className="text-[10px] font-bold text-muted-foreground uppercase">{selectedProduct.brand}</p>
+                      <p className="text-xs font-black text-primary mt-1">${selectedProduct.price}</p>
                     </div>
                   </div>
-                  <Button variant="ghost" size="icon" onClick={() => setSelectedProduct(null)} className="h-8 w-8 rounded-full">
-                    <X size={16} />
+                  <Button variant="ghost" size="icon" onClick={() => setSelectedProduct(null)} className="h-10 w-10 rounded-full hover:bg-primary/10 text-primary">
+                    <X size={20} />
                   </Button>
                 </div>
               ) : (
                 <div className="relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={16} />
+                  <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-primary/60" size={20} />
                   <Input 
-                    placeholder="Search SKU or Name to link..." 
+                    placeholder="Search SKU or Name to link hardware..." 
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-10 h-12 rounded-xl bg-neutral-50 border-none font-medium text-sm"
+                    className="pl-12 h-14 rounded-2xl bg-neutral-50 border-2 border-transparent focus-visible:ring-primary focus-visible:border-primary font-black uppercase text-[11px] tracking-widest placeholder:opacity-40 transition-all"
                   />
                   
-                  {/* Search Suggestions with dedicated Scroll System */}
                   {productSuggestions.length > 0 && (
-                    <div className="absolute bottom-full mb-2 left-0 right-0 bg-white border shadow-2xl rounded-xl z-[300] overflow-hidden">
-                      <ScrollArea className="max-h-[200px]">
-                        <div className="p-1">
+                    <div className="absolute bottom-full mb-3 left-0 right-0 bg-white border-2 border-primary/10 shadow-2xl rounded-2xl z-[300] overflow-hidden animate-in slide-in-from-bottom-2 duration-300">
+                      <ScrollArea className="max-h-[250px]">
+                        <div className="p-2 space-y-1">
                           {productSuggestions.map(p => (
                             <div 
                               key={p.id} 
                               onClick={() => { setSelectedProduct(p); setSearchQuery(''); }}
-                              className="flex items-center gap-3 p-3 hover:bg-primary/5 cursor-pointer rounded-lg transition-colors border-b border-neutral-50 last:border-none"
+                              className="flex items-center gap-4 p-3 hover:bg-primary/5 cursor-pointer rounded-xl transition-all group"
                             >
-                              <div className="w-10 h-10 rounded bg-muted overflow-hidden shrink-0 border">
+                              <div className="w-12 h-12 rounded-lg bg-neutral-100 overflow-hidden shrink-0 border group-hover:border-primary transition-colors">
                                 <img src={p.image} alt={p.name} className="w-full h-full object-cover" />
                               </div>
                               <div className="min-w-0 flex-1">
-                                <span className="text-[10px] font-black uppercase truncate block">{p.name}</span>
-                                <span className="text-[9px] font-bold text-muted-foreground">{p.brand}</span>
+                                <span className="text-[10px] font-black uppercase truncate block leading-none mb-1 group-hover:text-primary transition-colors">{p.name}</span>
+                                <span className="text-[9px] font-bold text-muted-foreground uppercase tracking-widest">{p.brand} • ${p.price}</span>
                               </div>
                             </div>
                           ))}
@@ -232,14 +248,18 @@ export function CreatePostModal({ trigger, open, onOpenChange }: CreatePostModal
           </div>
         </ScrollArea>
 
-        <div className="p-6 border-t bg-white shrink-0 shadow-[0_-4px_20px_-5px_rgba(0,0,0,0.05)]">
+        {/* Fixed Footer */}
+        <div className="p-6 border-t bg-white shrink-0 shadow-[0_-8px_30px_rgb(0,0,0,0.04)]">
           <Button 
             onClick={handlePost} 
             disabled={!content.trim() && !previewUrl}
-            className="w-full h-14 bg-primary hover:bg-primary/90 text-white rounded-xl font-black uppercase tracking-widest text-xs shadow-lg transition-all active:scale-95 disabled:opacity-50"
+            className="w-full h-16 bg-primary hover:bg-primary/90 text-white rounded-2xl font-black uppercase tracking-[0.2em] text-[11px] shadow-lg shadow-primary/20 transition-all active:scale-95 disabled:opacity-30"
           >
             Post Content Protocol
           </Button>
+          <p className="text-center text-[9px] font-black uppercase tracking-[0.3em] text-muted-foreground/40 mt-4">
+            ShopSync Community Standard v2.0
+          </p>
         </div>
       </DialogContent>
     </Dialog>
