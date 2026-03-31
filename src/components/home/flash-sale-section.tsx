@@ -24,7 +24,7 @@ export function FlashSaleSection() {
           </Badge>
         </div>
         <Link 
-          href="/flash-sale" 
+          href="/shop/flashsell" 
           className="text-primary font-bold text-sm flex items-center gap-1 hover:underline"
         >
           View All <ChevronRight size={16} />

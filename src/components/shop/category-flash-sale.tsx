@@ -35,24 +35,19 @@ export function CategoryFlashSale({ categorySlug }: CategoryFlashSaleProps) {
 
   return (
     <section className="space-y-6">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-1.5 h-6 bg-primary rounded-full" />
-          <h2 className="text-xl font-black font-headline uppercase tracking-tighter">Flash Sale</h2>
-        </div>
-        <Link 
-          href="/flash-sale" 
-          className="text-primary font-bold text-xs md:text-sm flex items-center gap-1 hover:underline uppercase tracking-widest"
-        >
-          View All <ChevronRight size={14} />
-        </Link>
-      </div>
-
       <div className="bg-white rounded-2xl border-2 border-primary p-4 md:p-6 shadow-sm space-y-6">
-        <div className="flex items-center">
-          <Badge className="bg-primary text-white text-xs md:text-sm px-4 py-1 rounded-full font-black uppercase tracking-wider flex items-center gap-2">
-            <Zap size={14} fill="currentColor" /> Limited Offers
-          </Badge>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center">
+            <Badge className="bg-primary text-white text-xs md:text-sm px-4 py-1 rounded-full font-black uppercase tracking-wider flex items-center gap-2">
+              <Zap size={14} fill="currentColor" /> Flash Sale
+            </Badge>
+          </div>
+          <Link 
+            href="/shop/flashsell" 
+            className="text-primary font-bold text-xs md:text-sm flex items-center gap-1 hover:underline uppercase tracking-widest"
+          >
+            View All <ChevronRight size={14} />
+          </Link>
         </div>
 
         <div className="w-full aspect-[12/3] md:aspect-[12/2.5] rounded-xl overflow-hidden shadow-soft">
