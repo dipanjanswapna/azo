@@ -6,6 +6,7 @@ import { useParams } from 'next/navigation';
 import { CATEGORIES } from '@/app/lib/categories';
 import { ShopHeroCarousel } from '@/components/shop/shop-hero-carousel';
 import { CategoriesToBag } from '@/components/shop/categories-to-bag';
+import { CategoryNewArrivals } from '@/components/shop/category-new-arrivals';
 import { ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 
@@ -33,6 +34,9 @@ function CategoryLandingContent() {
 
       {/* Horizontal Scroll Categories Section */}
       <CategoriesToBag categorySlug={String(categorySlug)} />
+
+      {/* New Arrivals Section with Sub-Category Filters */}
+      <CategoryNewArrivals categorySlug={String(categorySlug)} />
       
       {/* Bottom spacing for aesthetics */}
       <div className="h-12 md:h-20" />
