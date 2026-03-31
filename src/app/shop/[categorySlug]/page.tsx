@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useMemo, Suspense } from 'react';
@@ -7,6 +6,7 @@ import { CATEGORIES } from '@/app/lib/categories';
 import { ShopHeroCarousel } from '@/components/shop/shop-hero-carousel';
 import { CategoriesToBag } from '@/components/shop/categories-to-bag';
 import { CategoryNewArrivals } from '@/components/shop/category-new-arrivals';
+import { CategoryFlashSale } from '@/components/shop/category-flash-sale';
 import { ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 
@@ -30,13 +30,16 @@ function CategoryLandingContent() {
         <span className="text-primary">{categoryData.name} Landing Hub</span>
       </nav>
 
-      {/* Standardized spacing between main sections */}
-      <div className="space-y-8 md:space-y-12">
+      {/* Standardized tight spacing between main sections */}
+      <div className="space-y-10 md:space-y-14">
         {/* Category Specific Hero Carousel */}
         <ShopHeroCarousel category={categoryData.slug} />
 
         {/* Horizontal Scroll Discovery Grid - "Categories To Bag" */}
         <CategoriesToBag categorySlug={categoryData.slug} />
+
+        {/* Category Specific Flash Sale - Positioned before New Arrivals */}
+        <CategoryFlashSale categorySlug={categoryData.slug} />
 
         {/* Featured Products Section - New Arrivals Showcase */}
         <CategoryNewArrivals categorySlug={categoryData.slug} />
