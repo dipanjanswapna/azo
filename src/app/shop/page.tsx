@@ -1,25 +1,58 @@
+
 "use client";
 
-import { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback, useEffect, Suspense } from 'react';
+import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import { FilterSidebar, type FilterState } from '@/components/shop/filter-sidebar';
 import { ProductCard } from '@/components/home/product-card';
 import { PRODUCTS, Product } from '@/app/lib/products';
 import { ShopHeroCarousel } from '@/components/shop/shop-hero-carousel';
 import { Button } from '@/components/ui/button';
-import { Filter, ChevronRight, ChevronLeft, LayoutGrid } from 'lucide-react';
+import { Filter, ChevronRight, ChevronLeft, LayoutGrid, RotateCcw } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 
-export default function ShopPage() {
-  const [currentPage, setCurrentPage] = useState(1);
-  const [filters, setFilters] = useState<FilterState | null>(null);
+function ShopContent() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const pathname = usePathname();
   const ITEMS_PER_PAGE = 32;
+
+  // Initialize filters from URL
+  const initialFilters = useMemo(() => {
+    const minPrice = Number(searchParams.get('minPrice')) || 0;
+    const maxPrice = Number(searchParams.get('maxPrice')) || 5000;
+    
+    const categories: Record<string, string[]> = {};
+    const motherCats = searchParams.get('mother')?.split(',').filter(Boolean) || [];
+    const mainCats = searchParams.get('category')?.split(',').filter(Boolean) || [];
+    const subCats = searchParams.get('sub')?.split(',').filter(Boolean) || [];
+    const brands = searchParams.get('brand')?.split(',').filter(Boolean) || [];
+    const colors = searchParams.get('color')?.split(',').filter(Boolean) || [];
+
+    if (motherCats.length) categories['Mother Category'] = motherCats;
+    if (mainCats.length) categories['Categories'] = mainCats;
+    if (subCats.length) categories['Sub Category'] = subCats;
+    if (brands.length) categories['Brand'] = brands;
+    if (colors.length) categories['Color'] = colors;
+
+    return {
+      priceRange: [minPrice, maxPrice],
+      categories
+    };
+  }, [searchParams]);
+
+  const [filters, setFilters] = useState<FilterState>(initialFilters);
+  const [currentPage, setCurrentPage] = useState(1);
+
+  // Sync state with URL changes (for back/forward buttons)
+  useEffect(() => {
+    setFilters(initialFilters);
+  }, [initialFilters]);
 
   // Real-time product filtering logic
   const filteredProducts = useMemo(() => {
-    if (!filters) return PRODUCTS;
-
     return PRODUCTS.filter(product => {
       // 1. Price Range Filtering
       const inPriceRange = product.price >= filters.priceRange[0] && product.price <= filters.priceRange[1];
@@ -47,16 +80,40 @@ export default function ShopPage() {
     return filteredProducts.slice(start, start + ITEMS_PER_PAGE);
   }, [filteredProducts, currentPage]);
 
+  const updateUrl = useCallback((newFilters: FilterState) => {
+    const params = new URLSearchParams();
+    
+    if (newFilters.priceRange[0] > 0) params.set('minPrice', newFilters.priceRange[0].toString());
+    if (newFilters.priceRange[1] < 5000) params.set('maxPrice', newFilters.priceRange[1].toString());
+
+    if (newFilters.categories['Mother Category']?.length) params.set('mother', newFilters.categories['Mother Category'].join(','));
+    if (newFilters.categories['Categories']?.length) params.set('category', newFilters.categories['Categories'].join(','));
+    if (newFilters.categories['Sub Category']?.length) params.set('sub', newFilters.categories['Sub Category'].join(','));
+    if (newFilters.categories['Brand']?.length) params.set('brand', newFilters.categories['Brand'].join(','));
+    if (newFilters.categories['Color']?.length) params.set('color', newFilters.categories['Color'].join(','));
+
+    const query = params.toString();
+    router.push(`${pathname}${query ? `?${query}` : ''}`, { scroll: false });
+  }, [pathname, router]);
+
   const handleFilterChange = useCallback((newFilters: FilterState) => {
     setFilters(newFilters);
-    setCurrentPage(1); // Reset to first page when filtering changes
-  }, []);
+    updateUrl(newFilters);
+    setCurrentPage(1);
+  }, [updateUrl]);
 
   const handlePageChange = (page: number | string) => {
     if (typeof page === 'number') {
       setCurrentPage(page);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+  };
+
+  const handleResetFilters = () => {
+    const resetFilters = { priceRange: [0, 5000], categories: {} };
+    setFilters(resetFilters);
+    updateUrl(resetFilters);
+    setCurrentPage(1);
   };
 
   const getPageNumbers = () => {
@@ -88,7 +145,7 @@ export default function ShopPage() {
       <div className="flex flex-col md:flex-row gap-8 lg:gap-12 items-start">
         {/* Desktop Sticky Sidebar Card */}
         <aside className="hidden md:block w-64 lg:w-72 sticky top-28 h-[calc(100vh-140px)] shrink-0">
-          <FilterSidebar onFilterChange={handleFilterChange} />
+          <FilterSidebar onFilterChange={handleFilterChange} initialFilters={filters} />
         </aside>
 
         {/* Explore All - Product Catalog Area */}
@@ -106,7 +163,6 @@ export default function ShopPage() {
               </p>
             </div>
             
-            {/* Mobile Filter Drawer (Sheet) - Uses high z-index portal */}
             <Sheet>
               <SheetTrigger asChild>
                 <Button variant="outline" className="md:hidden border-primary/20 text-primary font-black rounded-xl h-12 px-6 gap-2 text-[10px] uppercase tracking-widest shadow-lg bg-white">
@@ -114,12 +170,11 @@ export default function ShopPage() {
                 </Button>
               </SheetTrigger>
               <SheetContent side="left" className="p-0 w-[300px] border-none">
-                <FilterSidebar onFilterChange={handleFilterChange} className="rounded-none border-none shadow-none" />
+                <FilterSidebar onFilterChange={handleFilterChange} initialFilters={filters} className="rounded-none border-none shadow-none" />
               </SheetContent>
             </Sheet>
           </div>
 
-          {/* Product Grid Layout */}
           {displayProducts.length > 0 ? (
             <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
               {displayProducts.map((product) => (
@@ -132,11 +187,12 @@ export default function ShopPage() {
                 <Filter className="text-primary/20" size={40} />
               </div>
               <h3 className="text-lg font-black uppercase text-primary tracking-tighter">No items match filters</h3>
-              <Button onClick={handleResetFilters} variant="outline" className="rounded-xl border-primary text-primary font-black uppercase text-[10px] tracking-widest">Clear All Filters</Button>
+              <Button onClick={handleResetFilters} variant="outline" className="rounded-xl border-primary text-primary font-black uppercase text-[10px] tracking-widest">
+                <RotateCcw size={14} className="mr-2" /> Reset All Filters
+              </Button>
             </div>
           )}
 
-          {/* Catalog Pagination System */}
           {totalPages > 1 && (
             <div className="pt-20 pb-12 border-t mt-12 flex flex-col items-center gap-8 bg-neutral-50/30 rounded-3xl p-8">
               <div className="flex flex-wrap items-center justify-center gap-2 md:gap-4">
@@ -192,8 +248,17 @@ export default function ShopPage() {
       </div>
     </div>
   );
+}
 
-  function handleResetFilters() {
-    window.location.reload();
-  }
+export default function ShopPage() {
+  return (
+    <Suspense fallback={
+      <div className="balanced-container py-20 text-center">
+        <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto" />
+        <p className="mt-4 font-black uppercase tracking-widest text-xs text-primary">Initializing Shop...</p>
+      </div>
+    }>
+      <ShopContent />
+    </Suspense>
+  );
 }

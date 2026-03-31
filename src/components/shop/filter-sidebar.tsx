@@ -1,7 +1,8 @@
+
 "use client";
 
 import { useState, useEffect } from 'react';
-import { Filter, X, RotateCcw, Lock, Trash2 } from 'lucide-react';
+import { Filter, X, RotateCcw, Lock } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Slider } from '@/components/ui/slider';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -19,13 +20,22 @@ interface FilterSidebarProps {
   onClose?: () => void;
   className?: string;
   onFilterChange?: (filters: FilterState) => void;
+  initialFilters?: FilterState;
 }
 
-export function FilterSidebar({ onClose, className, onFilterChange }: FilterSidebarProps) {
-  const [priceRange, setPriceRange] = useState([0, 5000]);
-  const [selectedFilters, setSelectedFilters] = useState<Record<string, string[]>>({});
+export function FilterSidebar({ onClose, className, onFilterChange, initialFilters }: FilterSidebarProps) {
+  const [priceRange, setPriceRange] = useState(initialFilters?.priceRange || [0, 5000]);
+  const [selectedFilters, setSelectedFilters] = useState<Record<string, string[]>>(initialFilters?.categories || {});
 
-  // Auto-apply filters when state changes
+  // Sync internal state with external props (for URL sync)
+  useEffect(() => {
+    if (initialFilters) {
+      setPriceRange(initialFilters.priceRange);
+      setSelectedFilters(initialFilters.categories);
+    }
+  }, [initialFilters]);
+
+  // Auto-apply filters when local state changes
   useEffect(() => {
     if (onFilterChange) {
       onFilterChange({ priceRange, categories: selectedFilters });
@@ -106,7 +116,7 @@ export function FilterSidebar({ onClose, className, onFilterChange }: FilterSide
           <Accordion type="multiple" defaultValue={['Mother Category', 'Price Range', 'Brand']} className="w-full">
             {sections.map((section) => {
               const isLocked = section.dependsOn ? !(selectedFilters[section.dependsOn]?.length > 0) : false;
-              const hasSelection = selectedFilters[section.title]?.length > 0;
+              const hasSelection = (selectedFilters[section.title]?.length || 0) > 0;
 
               return (
                 <AccordionItem key={section.title} value={section.title} className="border-b last:border-none py-1">
@@ -159,7 +169,13 @@ export function FilterSidebar({ onClose, className, onFilterChange }: FilterSide
                 <span className="text-[10px] font-black uppercase tracking-[0.2em]">Price Range</span>
               </AccordionTrigger>
               <AccordionContent className="space-y-5 pt-4 px-1">
-                <Slider value={priceRange} max={5000} step={50} onValueChange={setPriceRange} className="py-2" />
+                <Slider 
+                  value={priceRange} 
+                  max={5000} 
+                  step={50} 
+                  onValueChange={setPriceRange} 
+                  className="py-2" 
+                />
                 <div className="flex items-center justify-between">
                   <div className="bg-neutral-50 border px-3 py-2 rounded-xl text-[10px] font-black text-primary">$ {priceRange[0]}</div>
                   <div className="bg-neutral-50 border px-3 py-2 rounded-xl text-[10px] font-black text-primary">$ {priceRange[1]}</div>
@@ -168,7 +184,6 @@ export function FilterSidebar({ onClose, className, onFilterChange }: FilterSide
             </AccordionItem>
           </Accordion>
 
-          {/* New Reset Button at the bottom of the list */}
           <div className="pt-4 border-t">
             <Button 
               variant="outline" 
