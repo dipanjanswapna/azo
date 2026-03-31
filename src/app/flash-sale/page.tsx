@@ -97,7 +97,7 @@ function FlashSaleContent() {
 
   const filteredProducts = useMemo(() => {
     return PRODUCTS.filter(product => {
-      // MANDATORY: Must have a discount for this page
+      // Flash sale page must exclusively show discounted items
       if (!product.discount || product.discount <= 0) return false;
 
       const inPriceRange = product.price >= filters.priceRange[0] && product.price <= filters.priceRange[1];
@@ -134,6 +134,8 @@ function FlashSaleContent() {
     <div className="balanced-container py-8 md:py-12">
       <nav className="flex items-center gap-2 mb-8 text-[10px] md:text-xs font-black uppercase tracking-widest overflow-x-auto no-scrollbar whitespace-nowrap">
         <Link href="/" className="text-muted-foreground hover:text-primary transition-colors">Home</Link>
+        <ChevronRight size={12} className="text-muted-foreground/40 shrink-0" />
+        <Link href="/shop" className="text-muted-foreground hover:text-primary transition-colors">Shop</Link>
         <ChevronRight size={12} className="text-muted-foreground/40 shrink-0" />
         <span className="text-primary">Flash Sale Hub</span>
       </nav>
