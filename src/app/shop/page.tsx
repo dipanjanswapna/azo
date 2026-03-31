@@ -7,7 +7,7 @@ import { FilterSidebar, type FilterState } from '@/components/shop/filter-sideba
 import { ProductCard } from '@/components/home/product-card';
 import { PRODUCTS, Product } from '@/app/lib/products';
 import { Button } from '@/components/ui/button';
-import { Filter, ChevronRight, ChevronLeft, LayoutGrid, RotateCcw } from 'lucide-react';
+import { Filter, ChevronRight, ChevronLeft, RotateCcw } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
@@ -133,13 +133,10 @@ function ShopContent() {
         <div className="flex-1 min-w-0">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div className="space-y-1">
-              <div className="flex items-center gap-3">
-                <div className="bg-primary p-2 rounded-xl text-white shadow-lg">
-                  <LayoutGrid size={20} />
-                </div>
-                <h1 className="text-2xl md:text-4xl font-black font-headline uppercase tracking-tighter text-primary">Explore All</h1>
-              </div>
-              <p className="text-[10px] md:text-xs font-black text-muted-foreground uppercase tracking-[0.2em] pl-14">
+              <h1 className="text-2xl md:text-4xl font-black font-headline uppercase tracking-tighter text-primary">
+                Explore All
+              </h1>
+              <p className="text-[10px] md:text-xs font-black text-muted-foreground uppercase tracking-[0.2em]">
                 Showing {filteredProducts.length} Results
               </p>
             </div>
