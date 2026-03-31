@@ -33,7 +33,7 @@ export default function StudioPage() {
       <div className="balanced-container py-6 md:py-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           
-          {/* Left Sidebar - Navigation (Visible on Large Screens) */}
+          {/* Left Sidebar - Navigation */}
           <aside className="hidden lg:col-span-3 lg:flex flex-col gap-6 sticky top-28 h-fit">
             <div className="bg-white rounded-xl p-4 border shadow-sm space-y-2">
               <Button 
@@ -123,14 +123,14 @@ export default function StudioPage() {
               ))}
             </div>
 
-            {/* Infinite Scroll Loader Placeholder */}
+            {/* Loader */}
             <div className="py-10 text-center">
                <div className="w-8 h-8 border-4 border-primary/20 border-t-primary rounded-full animate-spin mx-auto mb-2" />
                <p className="text-[10px] font-black uppercase text-muted-foreground tracking-[0.3em]">Syncing Feed...</p>
             </div>
           </main>
 
-          {/* Right Sidebar - Trends & Suggestions (Visible on Large Screens) */}
+          {/* Right Sidebar */}
           <aside className="hidden lg:col-span-3 lg:flex flex-col gap-6 sticky top-28 h-fit">
             <Card className="rounded-xl border shadow-sm overflow-hidden bg-white">
               <div className="bg-primary/5 p-4 border-b">

@@ -17,14 +17,14 @@ export function StoryBar() {
       <AddStoryModal open={isAddOpen} onOpenChange={setIsAddOpen} />
       
       <ScrollArea className="w-full">
-        <div className="flex gap-4">
+        <div className="flex gap-4 pb-2">
           {/* Create Story */}
           <div 
             onClick={() => setIsAddOpen(true)}
             className="flex flex-col items-center gap-2 shrink-0 cursor-pointer group"
           >
             <div className="relative w-16 h-16 rounded-full border-2 border-dashed border-primary/30 flex items-center justify-center bg-primary/5 transition-colors group-hover:bg-primary/10">
-              <div className="w-14 h-14 rounded-full bg-primary flex items-center justify-center text-white">
+              <div className="w-14 h-14 rounded-full bg-primary flex items-center justify-center text-white shadow-lg">
                 <Plus size={24} />
               </div>
             </div>
@@ -40,7 +40,7 @@ export function StoryBar() {
               )}>
                 <Avatar className="w-full h-full border-2 border-white">
                   <AvatarImage src={story.user.avatar} />
-                  <AvatarFallback className="text-[10px] font-black">{story.user.name.slice(0, 2).toUpperCase()}</AvatarFallback>
+                  <AvatarFallback className="text-[10px] font-black uppercase">{story.user.name.slice(0, 2)}</AvatarFallback>
                 </Avatar>
               </div>
               <span className="text-[10px] font-black uppercase tracking-tighter truncate w-16 text-center">

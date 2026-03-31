@@ -7,16 +7,13 @@ import { PRODUCTS } from '@/app/lib/products';
 import { Card, CardContent, CardHeader, CardFooter } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import { 
   MessageCircle, 
   Share2, 
   MoreHorizontal, 
   CheckCircle2, 
   ThumbsUp,
-  ExternalLink,
-  ChevronRight,
-  ShoppingCart
+  ChevronRight
 } from 'lucide-react';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { ReactionPicker } from './reaction-picker';

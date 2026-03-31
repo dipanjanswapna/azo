@@ -18,16 +18,13 @@ import {
   Video, 
   ImageIcon, 
   Search, 
-  Plus, 
   X, 
   MapPin, 
-  Users,
-  CheckCircle2
+  Users
 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useToast } from '@/hooks/use-toast';
-import { cn } from '@/lib/utils';
 
 interface CreatePostModalProps {
   trigger?: React.ReactNode;
@@ -42,7 +39,7 @@ export function CreatePostModal({ trigger, open, onOpenChange }: CreatePostModal
   const [content, setContent] = useState('');
 
   const productSuggestions = searchQuery.trim().length > 0
-    ? PRODUCTS.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase())).slice(0, 4)
+    ? PRODUCTS.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase()) || p.id.toLowerCase().includes(searchQuery.toLowerCase())).slice(0, 4)
     : [];
 
   const handlePost = () => {
@@ -84,20 +81,20 @@ export function CreatePostModal({ trigger, open, onOpenChange }: CreatePostModal
             </div>
 
             <Textarea 
-              placeholder="What's happening in your setup today?" 
+              placeholder="What's happening in your setup today? Mention hardware, SKUs, or performance notes..." 
               value={content}
               onChange={(e) => setContent(e.target.value)}
-              className="min-h-[120px] bg-neutral-50 border-none rounded-xl p-4 text-base focus-visible:ring-primary shadow-inner"
+              className="min-h-[120px] bg-neutral-50 border-none rounded-xl p-4 text-base focus-visible:ring-primary shadow-inner resize-none"
             />
 
             {/* Product Tagging Logic */}
             <div className="space-y-3">
               <Label className="text-[10px] font-black uppercase tracking-widest text-primary/60">Mention Hardware / SKU</Label>
               {selectedProduct ? (
-                <div className="flex items-center justify-between p-3 bg-primary/5 border border-primary/20 rounded-xl">
+                <div className="flex items-center justify-between p-3 bg-primary/5 border border-primary/20 rounded-xl animate-in zoom-in-95 duration-200">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-lg overflow-hidden border">
-                      <img src={selectedProduct.image} className="w-full h-full object-cover" />
+                      <img src={selectedProduct.image} alt={selectedProduct.name} className="w-full h-full object-cover" />
                     </div>
                     <div>
                       <p className="text-[11px] font-black uppercase truncate">{selectedProduct.name}</p>
@@ -112,7 +109,7 @@ export function CreatePostModal({ trigger, open, onOpenChange }: CreatePostModal
                 <div className="relative">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={16} />
                   <Input 
-                    placeholder="Search product to link..." 
+                    placeholder="Search SKU or Name to link..." 
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     className="pl-10 h-12 rounded-xl bg-neutral-50 border-none"
@@ -126,7 +123,7 @@ export function CreatePostModal({ trigger, open, onOpenChange }: CreatePostModal
                           className="flex items-center gap-3 p-3 hover:bg-primary/5 cursor-pointer border-b last:border-none transition-colors"
                         >
                           <div className="w-8 h-8 rounded bg-muted overflow-hidden">
-                            <img src={p.image} className="w-full h-full object-cover" />
+                            <img src={p.image} alt={p.name} className="w-full h-full object-cover" />
                           </div>
                           <span className="text-xs font-bold uppercase truncate">{p.name}</span>
                         </div>
