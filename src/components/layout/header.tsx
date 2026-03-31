@@ -14,7 +14,8 @@ import {
   ArrowRight,
   Home,
   User,
-  ChevronRight
+  ChevronRight,
+  Zap
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -132,6 +133,10 @@ export function Header() {
                         Universal Shop
                         <ChevronRight size={18} className="text-primary" />
                       </Link>
+                      <Link href="/flash-sale" className="text-lg font-black uppercase text-primary hover:text-primary/80 transition-colors flex items-center justify-between group py-2 border-b border-muted/30">
+                        Flash Deals
+                        <Zap size={18} className="text-primary" fill="currentColor" />
+                      </Link>
                     </nav>
                   </TabsContent>
 
@@ -180,6 +185,12 @@ export function Header() {
               className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-primary hover:opacity-70 transition-all active:scale-95"
             >
               <Store size={14} /> Universal Shop
+            </Link>
+            <Link 
+              href="/flash-sale" 
+              className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-primary hover:opacity-70 transition-all active:scale-95 animate-pulse"
+            >
+              <Zap size={14} fill="currentColor" /> Flash Deals
             </Link>
           </nav>
         </div>
