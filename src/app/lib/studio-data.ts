@@ -4,6 +4,9 @@ export interface StudioUser {
   name: string;
   avatar: string;
   isVerified?: boolean;
+  isFollowing?: boolean;
+  isFriend?: boolean;
+  bio?: string;
 }
 
 export interface StudioStory {
@@ -43,10 +46,38 @@ export interface StudioReel {
 }
 
 export const STUDIO_USERS: Record<string, StudioUser> = {
-  alex: { id: 'u1', name: 'Alex Thompson', avatar: 'https://picsum.photos/seed/alex/100/100', isVerified: true },
-  sara: { id: 'u2', name: 'Sara Gadgets', avatar: 'https://picsum.photos/seed/sara/100/100' },
-  tech_guru: { id: 'u3', name: 'The Tech Guru', avatar: 'https://picsum.photos/seed/guru/100/100', isVerified: true },
-  jamie: { id: 'u4', name: 'Jamie Vlogs', avatar: 'https://picsum.photos/seed/jamie/100/100' },
+  alex: { 
+    id: 'u1', 
+    name: 'Alex Thompson', 
+    avatar: 'https://picsum.photos/seed/alex/100/100', 
+    isVerified: true,
+    isFollowing: true,
+    bio: 'Tech enthusiast & reviewer'
+  },
+  sara: { 
+    id: 'u2', 
+    name: 'Sara Gadgets', 
+    avatar: 'https://picsum.photos/seed/sara/100/100',
+    isFollowing: false,
+    isFriend: false,
+    bio: 'Finding the best daily tech'
+  },
+  tech_guru: { 
+    id: 'u3', 
+    name: 'The Tech Guru', 
+    avatar: 'https://picsum.photos/seed/guru/100/100', 
+    isVerified: true,
+    isFollowing: false,
+    isFriend: true,
+    bio: 'Master of Hardware'
+  },
+  jamie: { 
+    id: 'u4', 
+    name: 'Jamie Vlogs', 
+    avatar: 'https://picsum.photos/seed/jamie/100/100',
+    isFollowing: false,
+    bio: 'Setup inspiration'
+  },
 };
 
 export const STORIES: StudioStory[] = [

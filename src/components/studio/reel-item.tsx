@@ -1,6 +1,7 @@
 
 "use client";
 
+import { useState } from 'react';
 import { StudioReel } from '@/app/lib/studio-data';
 import { PRODUCTS } from '@/app/lib/products';
 import { 
@@ -10,14 +11,31 @@ import {
   MoreVertical, 
   Music2, 
   ShoppingBag,
-  Plus
+  Plus,
+  UserPlus,
+  UserCheck
 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import { cn } from '@/lib/utils';
+import { useToast } from '@/hooks/use-toast';
 
 export function ReelItem({ reel }: { reel: StudioReel }) {
+  const { toast } = useToast();
+  const [isFollowing, setIsFollowing] = useState(reel.user.isFollowing || reel.user.isFriend);
   const mentionedProduct = PRODUCTS.find(p => p.id === reel.mentionedProductId);
+
+  const handleFollow = () => {
+    const nextState = !isFollowing;
+    setIsFollowing(nextState);
+    toast({
+      title: nextState ? "Following Creator" : "Unfollowed",
+      description: nextState 
+        ? `Added ${reel.user.name} to your sync feed.` 
+        : `Removed ${reel.user.name} from sync.`,
+    });
+  };
 
   return (
     <div className="relative h-full w-full bg-black rounded-xl overflow-hidden group shadow-2xl">
@@ -65,18 +83,31 @@ export function ReelItem({ reel }: { reel: StudioReel }) {
 
       <div className="absolute bottom-6 left-6 right-20 space-y-4 z-10">
         <div className="flex items-center gap-3">
-          <div className="relative">
+          <div className="relative cursor-pointer" onClick={handleFollow}>
             <Avatar className="w-10 h-10 border-2 border-primary">
               <AvatarImage src={reel.user.avatar} />
               <AvatarFallback>{reel.user.name.slice(0, 2).toUpperCase()}</AvatarFallback>
             </Avatar>
-            <div className="absolute -bottom-1 -right-1 bg-primary text-white rounded-full p-0.5 border-2 border-black">
-              <Plus size={10} strokeWidth={4} />
+            <div className={cn(
+              "absolute -bottom-1 -right-1 rounded-full p-0.5 border-2 border-black transition-all",
+              isFollowing ? "bg-white text-primary" : "bg-primary text-white"
+            )}>
+              {isFollowing ? <UserCheck size={10} strokeWidth={4} /> : <Plus size={10} strokeWidth={4} />}
             </div>
           </div>
           <span className="text-white font-black uppercase tracking-tight truncate max-w-[120px]">{reel.user.name}</span>
-          <Button size="sm" variant="outline" className="h-7 px-3 border-white text-white rounded-full text-[10px] font-black uppercase tracking-widest hover:bg-white hover:text-black transition-colors">
-            Follow
+          <Button 
+            size="sm" 
+            variant="outline" 
+            onClick={handleFollow}
+            className={cn(
+              "h-7 px-3 rounded-full text-[10px] font-black uppercase tracking-widest transition-all",
+              isFollowing 
+                ? "bg-white/20 border-white/40 text-white" 
+                : "bg-white border-white text-black hover:bg-white/90"
+            )}
+          >
+            {isFollowing ? 'Following' : 'Follow'}
           </Button>
         </div>
 

@@ -14,7 +14,10 @@ import {
   CheckCircle2, 
   ThumbsUp,
   ChevronRight,
-  ShoppingBag
+  ShoppingBag,
+  UserPlus,
+  UserCheck,
+  Users
 } from 'lucide-react';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { ReactionPicker } from './reaction-picker';
@@ -25,6 +28,7 @@ import { useToast } from '@/hooks/use-toast';
 export function PostCard({ post }: { post: StudioPost }) {
   const [userReaction, setUserReaction] = useState<string | null>(null);
   const [showPicker, setShowPicker] = useState(false);
+  const [isFollowing, setIsFollowing] = useState(post.user.isFollowing || post.user.isFriend);
   const { toast } = useToast();
 
   const mentionedProduct = post.mentionedProductId 
@@ -40,6 +44,17 @@ export function PostCard({ post }: { post: StudioPost }) {
     });
   };
 
+  const handleFollow = () => {
+    const nextState = !isFollowing;
+    setIsFollowing(nextState);
+    toast({
+      title: nextState ? "Following User" : "Unfollowed",
+      description: nextState 
+        ? `You are now following ${post.user.name}.` 
+        : `Unfollowed ${post.user.name}.`,
+    });
+  };
+
   return (
     <Card className="border-none shadow-xl rounded-xl overflow-hidden bg-white mb-6 animate-in fade-in duration-700">
       <CardHeader className="p-4 flex flex-row items-center justify-between">
@@ -52,6 +67,24 @@ export function PostCard({ post }: { post: StudioPost }) {
             <div className="flex items-center gap-1.5">
               <span className="text-sm font-black uppercase tracking-tight hover:text-primary transition-colors cursor-pointer">{post.user.name}</span>
               {post.user.isVerified && <CheckCircle2 size={14} className="text-blue-500 fill-blue-500 text-white" />}
+              
+              <button 
+                onClick={handleFollow}
+                className={cn(
+                  "ml-2 text-[10px] font-black uppercase flex items-center gap-1 transition-all px-2 py-0.5 rounded-full",
+                  isFollowing 
+                    ? "text-primary bg-primary/5" 
+                    : "text-blue-600 hover:bg-blue-50"
+                )}
+              >
+                {post.user.isFriend ? (
+                  <><Users size={10} strokeWidth={3} /> Friends</>
+                ) : isFollowing ? (
+                  <><UserCheck size={10} strokeWidth={3} /> Following</>
+                ) : (
+                  <><UserPlus size={10} strokeWidth={3} /> Follow</>
+                )}
+              </button>
             </div>
             <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">{post.timestamp}</span>
           </div>

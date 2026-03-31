@@ -4,7 +4,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { StoryBar } from '@/components/studio/story-bar';
 import { PostCard } from '@/components/studio/post-card';
-import { POSTS, STUDIO_USERS, StudioPost } from '@/app/lib/studio-data';
+import { POSTS, STUDIO_USERS, StudioPost, StudioUser } from '@/app/lib/studio-data';
 import { Button } from '@/components/ui/button';
 import { 
   Video, 
@@ -15,7 +15,10 @@ import {
   Plus,
   RefreshCw,
   Zap,
-  CheckCircle2
+  CheckCircle2,
+  UserCheck,
+  UserPlus,
+  Users
 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card, CardContent } from '@/components/ui/card';
@@ -23,8 +26,10 @@ import { Input } from '@/components/ui/input';
 import { CreatePostModal } from '@/components/studio/create-post-modal';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
+import { useToast } from '@/hooks/use-toast';
 
 export default function StudioPage() {
+  const { toast } = useToast();
   const [activeTab, setActiveTab] = useState<'feed' | 'reels'>('feed');
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
   const [visiblePosts, setVisiblePosts] = useState<StudioPost[]>(POSTS);
@@ -32,6 +37,11 @@ export default function StudioPage() {
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [hasMore, setHasMore] = useState(true);
   
+  // Relationship State Simulation
+  const [relationships, setRelationships] = useState<Record<string, Partial<StudioUser>>>(
+    Object.fromEntries(Object.values(STUDIO_USERS).map(u => [u.id, { isFollowing: u.isFollowing, isFriend: u.isFriend }]))
+  );
+
   const loaderRef = useRef<HTMLDivElement>(null);
 
   const handleRefresh = useCallback(async () => {
@@ -57,6 +67,23 @@ export default function StudioPage() {
     
     if (visiblePosts.length > 50) setHasMore(false);
   }, [isLoadingMore, hasMore, visiblePosts.length]);
+
+  const toggleFollow = (userId: string, userName: string) => {
+    const current = relationships[userId];
+    const nextFollowing = !current.isFollowing;
+    
+    setRelationships(prev => ({
+      ...prev,
+      [userId]: { ...prev[userId], isFollowing: nextFollowing }
+    }));
+
+    toast({
+      title: nextFollowing ? "Following Creator" : "Unfollowed",
+      description: nextFollowing 
+        ? `You are now synchronized with ${userName}.` 
+        : `Connection removed from ${userName}.`,
+    });
+  };
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -116,26 +143,39 @@ export default function StudioPage() {
                 <Zap size={14} className="text-primary" fill="currentColor" />
               </div>
               <CardContent className="p-4 space-y-4">
-                {Object.values(STUDIO_USERS).slice(0, 3).map((user) => (
-                  <div key={user.id} className="flex items-center justify-between group cursor-pointer">
-                    <div className="flex items-center gap-3">
-                      <Avatar className="w-9 h-9 border border-primary/10 transition-transform group-hover:scale-105">
-                        <AvatarImage src={user.avatar} />
-                        <AvatarFallback>{user.name.slice(0, 2).toUpperCase()}</AvatarFallback>
-                      </Avatar>
-                      <div className="flex flex-col">
-                        <div className="flex items-center gap-1">
-                          <span className="text-[11px] font-black uppercase tracking-tight leading-none group-hover:text-primary transition-colors">{user.name}</span>
-                          {user.isVerified && <CheckCircle2 size={10} className="text-blue-500 fill-blue-500 text-white" />}
+                {Object.values(STUDIO_USERS).slice(0, 4).map((user) => {
+                  const rel = relationships[user.id];
+                  return (
+                    <div key={user.id} className="flex items-center justify-between group cursor-pointer">
+                      <div className="flex items-center gap-3">
+                        <Avatar className="w-9 h-9 border border-primary/10 transition-transform group-hover:scale-105">
+                          <AvatarImage src={user.avatar} />
+                          <AvatarFallback>{user.name.slice(0, 2).toUpperCase()}</AvatarFallback>
+                        </Avatar>
+                        <div className="flex flex-col">
+                          <div className="flex items-center gap-1">
+                            <span className="text-[11px] font-black uppercase tracking-tight leading-none group-hover:text-primary transition-colors">{user.name}</span>
+                            {user.isVerified && <CheckCircle2 size={10} className="text-blue-500 fill-blue-500 text-white" />}
+                          </div>
+                          <span className="text-[9px] font-bold text-muted-foreground">
+                            {rel.isFriend ? 'Friend' : 'Tech Specialist'}
+                          </span>
                         </div>
-                        <span className="text-[9px] font-bold text-muted-foreground">Tech Specialist</span>
                       </div>
+                      <Button 
+                        size="icon" 
+                        variant={rel.isFollowing || rel.isFriend ? "default" : "ghost"} 
+                        onClick={() => toggleFollow(user.id, user.name)}
+                        className={cn(
+                          "h-8 w-8 rounded-full transition-all",
+                          rel.isFollowing || rel.isFriend ? "bg-primary text-white" : "text-primary bg-primary/5 hover:bg-primary hover:text-white"
+                        )}
+                      >
+                        {rel.isFriend ? <Users size={14} /> : rel.isFollowing ? <UserCheck size={14} /> : <UserPlus size={14} />}
+                      </Button>
                     </div>
-                    <Button size="icon" variant="ghost" className="h-8 w-8 rounded-full text-primary bg-primary/5 hover:bg-primary hover:text-white transition-all">
-                      <Plus size={14} strokeWidth={3} />
-                    </Button>
-                  </div>
-                ))}
+                  );
+                })}
               </CardContent>
             </Card>
           </aside>
