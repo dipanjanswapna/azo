@@ -14,7 +14,8 @@ import {
   Home,
   User,
   ChevronRight,
-  Zap
+  Zap,
+  Clapperboard
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -135,6 +136,10 @@ export function Header() {
                         Flash Deals
                         <Zap size={18} className="text-primary" fill="currentColor" />
                       </Link>
+                      <Link href="/studio" className="text-lg font-black uppercase text-primary hover:text-primary/80 transition-colors flex items-center justify-between group py-2 border-b border-muted/30">
+                        Studio Feed
+                        <Clapperboard size={18} className="text-primary" />
+                      </Link>
                     </nav>
                   </TabsContent>
 
@@ -171,7 +176,7 @@ export function Header() {
             </Sheet>
           </div>
 
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden md:flex items-center gap-6">
             <Link 
               href="/" 
               className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-primary hover:opacity-70 transition-all active:scale-95"
@@ -182,13 +187,20 @@ export function Header() {
               href="/shop" 
               className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-primary hover:opacity-70 transition-all active:scale-95"
             >
-              <Store size={14} /> Universal Shop
+              <Store size={14} /> Shop
             </Link>
             <Link 
               href="/shop/flashsell" 
-              className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-primary hover:opacity-70 transition-all active:scale-95 animate-pulse"
+              className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-primary hover:opacity-70 transition-all active:scale-95"
             >
-              <Zap size={14} fill="currentColor" /> Flash Deals
+              <Zap size={14} fill="currentColor" /> Flash
+            </Link>
+            <Link 
+              href="/studio" 
+              className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-primary hover:opacity-70 transition-all active:scale-95"
+              title="Studio"
+            >
+              <Clapperboard size={14} /> Studio
             </Link>
           </nav>
         </div>

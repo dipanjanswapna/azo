@@ -1,0 +1,47 @@
+
+"use client";
+
+import { STORIES } from '@/app/lib/studio-data';
+import { Plus } from 'lucide-react';
+import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { cn } from '@/lib/utils';
+
+export function StoryBar() {
+  return (
+    <div className="bg-white rounded-2xl border shadow-sm p-4 mb-6">
+      <ScrollArea className="w-full">
+        <div className="flex gap-4">
+          {/* Create Story */}
+          <div className="flex flex-col items-center gap-2 shrink-0 cursor-pointer group">
+            <div className="relative w-16 h-16 rounded-full border-2 border-dashed border-primary/30 flex items-center justify-center bg-primary/5 transition-colors group-hover:bg-primary/10">
+              <div className="w-14 h-14 rounded-full bg-primary flex items-center justify-center text-white">
+                <Plus size={24} />
+              </div>
+            </div>
+            <span className="text-[10px] font-black uppercase tracking-tighter">Your Story</span>
+          </div>
+
+          {/* User Stories */}
+          {STORIES.map((story) => (
+            <div key={story.id} className="flex flex-col items-center gap-2 shrink-0 cursor-pointer">
+              <div className={cn(
+                "w-16 h-16 rounded-full p-0.5 border-2",
+                story.viewed ? "border-muted" : "border-primary"
+              )}>
+                <Avatar className="w-full h-full border-2 border-white">
+                  <AvatarImage src={story.user.avatar} />
+                  <AvatarFallback className="text-[10px] font-black">{story.user.name.slice(0, 2).toUpperCase()}</AvatarFallback>
+                </Avatar>
+              </div>
+              <span className="text-[10px] font-black uppercase tracking-tighter truncate w-16 text-center">
+                {story.user.name.split(' ')[0]}
+              </span>
+            </div>
+          ))}
+        </div>
+        <ScrollBar orientation="horizontal" className="invisible" />
+      </ScrollArea>
+    </div>
+  );
+}

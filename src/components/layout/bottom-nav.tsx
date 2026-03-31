@@ -3,7 +3,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Store, Heart, User } from 'lucide-react';
+import { Home, Store, Heart, User, Clapperboard } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export function BottomNav() {
@@ -12,6 +12,7 @@ export function BottomNav() {
   const navItems = [
     { label: 'Home', icon: Home, href: '/' },
     { label: 'Shop', icon: Store, href: '/shop' },
+    { label: 'Studio', icon: Clapperboard, href: '/studio' },
     { label: 'Wishlist', icon: Heart, href: '#' },
     { label: 'Account', icon: User, href: '#' },
   ];
@@ -20,7 +21,7 @@ export function BottomNav() {
     <nav className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-primary/10 shadow-[0_-4px_20px_-5px_rgba(0,0,0,0.1)] pb-safe">
       <div className="flex items-center justify-around h-16 px-2">
         {navItems.map((item) => {
-          const isActive = (item.href !== '#' && pathname === item.href) || (item.label === 'Shop' && pathname?.startsWith('/shop'));
+          const isActive = (item.href !== '#' && (pathname === item.href || (item.href !== '/' && pathname?.startsWith(item.href))));
           const Icon = item.icon;
 
           return (
