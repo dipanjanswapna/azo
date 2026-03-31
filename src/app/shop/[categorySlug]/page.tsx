@@ -23,7 +23,7 @@ function CategoryLandingContent() {
   return (
     <div className="balanced-container py-4 md:py-8">
       {/* Breadcrumbs */}
-      <nav className="flex items-center gap-2 mb-6 md:mb-8 text-[10px] md:text-xs font-black uppercase tracking-widest overflow-x-auto no-scrollbar whitespace-nowrap">
+      <nav className="flex items-center gap-2 mb-6 md:mb-10 text-[10px] md:text-xs font-black uppercase tracking-widest overflow-x-auto no-scrollbar whitespace-nowrap">
         <Link href="/" className="text-muted-foreground hover:text-primary transition-colors">Home</Link>
         <ChevronRight size={12} className="text-muted-foreground/40 shrink-0" />
         <Link href="/shop" className="text-muted-foreground hover:text-primary transition-colors">Shop</Link>
@@ -31,15 +31,15 @@ function CategoryLandingContent() {
         <span className="text-primary">{categoryData.name} Landing Hub</span>
       </nav>
 
-      {/* Main Sections with Tight Spacing */}
-      <div className="space-y-12 md:space-y-16">
+      {/* Main Sections with Standardized Tight Spacing */}
+      <div className="space-y-8 md:space-y-12">
         {/* Category Specific Hero Carousel */}
         <ShopHeroCarousel category={categoryData.slug} />
 
         {/* Horizontal Scroll Discovery Grid - "Categories To Bag" */}
         <CategoriesToBag categorySlug={categoryData.slug} />
 
-        {/* Category Specific Flash Sale - Positioned before New Arrivals */}
+        {/* Category Specific Flash Sale */}
         <CategoryFlashSale categorySlug={categoryData.slug} />
 
         {/* New Arrivals Section with Dynamic Filters & 5-per-row Carousel */}

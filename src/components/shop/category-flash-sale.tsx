@@ -25,7 +25,6 @@ export function CategoryFlashSale({ categorySlug }: CategoryFlashSaleProps) {
 
   const filteredProducts = useMemo(() => {
     if (!motherCategory) return [];
-    // Only show products from this mother category that have a discount
     return PRODUCTS.filter(p => 
       p.motherCategory.toLowerCase() === motherCategory.name.toLowerCase() &&
       p.discount !== undefined && p.discount > 0
@@ -35,37 +34,45 @@ export function CategoryFlashSale({ categorySlug }: CategoryFlashSaleProps) {
   if (filteredProducts.length === 0) return null;
 
   return (
-    <section className="py-8 space-y-6 bg-white rounded-2xl border-2 border-primary p-4 md:p-6 shadow-sm">
+    <section className="space-y-6">
+      {/* Standard Header Style */}
       <div className="flex items-center justify-between">
-        <div className="flex items-center">
-          <Badge className="bg-primary text-white text-xs md:text-sm px-4 py-1 rounded-full font-black uppercase tracking-wider flex items-center gap-2">
-            <Zap size={14} fill="currentColor" /> Flash Sale
-          </Badge>
+        <div className="flex items-center gap-3">
+          <div className="w-1.5 h-6 bg-primary rounded-full" />
+          <h2 className="text-xl font-black font-headline uppercase tracking-tighter">Flash Sale</h2>
         </div>
         <Link 
           href="/shop" 
-          className="text-primary font-bold text-sm flex items-center gap-1 hover:underline"
+          className="text-primary font-bold text-xs md:text-sm flex items-center gap-1 hover:underline uppercase tracking-widest"
         >
-          View All <ChevronRight size={16} />
+          View All <ChevronRight size={14} />
         </Link>
       </div>
 
-      <div className="w-full aspect-[12/3] md:aspect-[12/2.5] rounded-xl overflow-hidden shadow-soft">
-        <img 
-          src={`https://picsum.photos/seed/flash-${categorySlug}/1200/300`} 
-          alt={`${motherCategory?.name} Flash Sale Banner`} 
-          className="w-full h-full object-cover"
-        />
-      </div>
-
-      <ScrollArea className="w-full whitespace-nowrap">
-        <div className="flex gap-4 pb-4">
-          {filteredProducts.map((product) => (
-            <FlashSaleCard key={product.id} product={product} />
-          ))}
+      <div className="bg-white rounded-2xl border-2 border-primary p-4 md:p-6 shadow-sm space-y-6">
+        <div className="flex items-center">
+          <Badge className="bg-primary text-white text-xs md:text-sm px-4 py-1 rounded-full font-black uppercase tracking-wider flex items-center gap-2">
+            <Zap size={14} fill="currentColor" /> Limited Offers
+          </Badge>
         </div>
-        <ScrollBar orientation="horizontal" className="invisible" />
-      </ScrollArea>
+
+        <div className="w-full aspect-[12/3] md:aspect-[12/2.5] rounded-xl overflow-hidden shadow-soft">
+          <img 
+            src={`https://picsum.photos/seed/flash-${categorySlug}/1200/300`} 
+            alt={`${motherCategory?.name} Flash Sale Banner`} 
+            className="w-full h-full object-cover"
+          />
+        </div>
+
+        <ScrollArea className="w-full whitespace-nowrap">
+          <div className="flex gap-4 pb-4">
+            {filteredProducts.map((product) => (
+              <FlashSaleCard key={product.id} product={product} />
+            ))}
+          </div>
+          <ScrollBar orientation="horizontal" className="invisible" />
+        </ScrollArea>
+      </div>
     </section>
   );
 }
