@@ -20,9 +20,9 @@ function CategoryLandingContent() {
   }, [categorySlug]);
 
   return (
-    <div className="balanced-container py-6 md:py-10">
+    <div className="balanced-container py-4 md:py-8">
       {/* Breadcrumbs */}
-      <nav className="flex items-center gap-2 mb-8 md:mb-12 text-[10px] md:text-xs font-black uppercase tracking-widest overflow-x-auto no-scrollbar whitespace-nowrap">
+      <nav className="flex items-center gap-2 mb-6 md:mb-10 text-[10px] md:text-xs font-black uppercase tracking-widest overflow-x-auto no-scrollbar whitespace-nowrap">
         <Link href="/" className="text-muted-foreground hover:text-primary transition-colors">Home</Link>
         <ChevronRight size={12} className="text-muted-foreground/40 shrink-0" />
         <Link href="/shop" className="text-muted-foreground hover:text-primary transition-colors">Shop</Link>
@@ -30,7 +30,8 @@ function CategoryLandingContent() {
         <span className="text-primary">{categoryData.name} Landing Hub</span>
       </nav>
 
-      <div className="space-y-12 md:space-y-20">
+      {/* Reduced spacing between main sections */}
+      <div className="space-y-8 md:space-y-12">
         {/* Category Specific Hero Carousel */}
         <ShopHeroCarousel category={categoryData.slug} />
 
@@ -42,7 +43,7 @@ function CategoryLandingContent() {
       </div>
       
       {/* Bottom spacing for aesthetics */}
-      <div className="h-12 md:h-20" />
+      <div className="h-8 md:h-12" />
     </div>
   );
 }

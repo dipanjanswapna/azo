@@ -50,17 +50,17 @@ export function CategoryNewArrivals({ categorySlug }: CategoryNewArrivalsProps) 
   if (baseProducts.length === 0) return null;
 
   return (
-    <section className="relative animate-in fade-in duration-500">
-      {/* Corner Sticker Badge - Lifted higher for prominent retail look */}
-      <div className="absolute -top-6 left-0 z-20">
-        <div className="bg-primary text-white px-6 py-2 rounded-r-full rounded-tl-lg font-black text-xs md:text-sm uppercase tracking-widest shadow-xl border-b-2 border-white/20">
+    <section className="relative animate-in fade-in duration-500 pt-4">
+      {/* Corner Sticker Badge - Further elevated for professional look */}
+      <div className="absolute -top-4 left-0 z-20">
+        <div className="bg-primary text-white px-5 py-1.5 md:px-6 md:py-2 rounded-r-full rounded-tl-lg font-black text-[10px] md:text-sm uppercase tracking-widest shadow-xl border-b-2 border-white/20">
           New Arrivals
         </div>
       </div>
 
-      {/* Main Container with Red Border and Standard Corners */}
-      <div className="border-2 border-primary rounded-xl p-4 md:p-8 pt-12 md:pt-14 bg-white shadow-sm space-y-6">
-        {/* Filter Pills - Consistent internal spacing */}
+      {/* Main Container with Red Border and Standard xl Corners */}
+      <div className="border-2 border-primary rounded-xl p-4 md:p-8 pt-10 md:pt-14 bg-white shadow-sm space-y-6">
+        {/* Filter Pills */}
         <div className="space-y-4">
           <ScrollArea className="w-full whitespace-nowrap">
             <div className="flex gap-2 px-1">
@@ -69,7 +69,7 @@ export function CategoryNewArrivals({ categorySlug }: CategoryNewArrivalsProps) 
                   key={option}
                   onClick={() => setActiveFilter(option)}
                   className={cn(
-                    "px-5 py-2 rounded-full text-[10px] md:text-xs font-black uppercase tracking-widest border-2 transition-all active:scale-95",
+                    "px-4 py-1.5 md:px-5 md:py-2 rounded-full text-[9px] md:text-xs font-black uppercase tracking-widest border-2 transition-all active:scale-95",
                     activeFilter === option 
                       ? "bg-primary border-primary text-white shadow-md" 
                       : "bg-white border-primary/10 text-primary hover:border-primary/50"
@@ -83,7 +83,7 @@ export function CategoryNewArrivals({ categorySlug }: CategoryNewArrivalsProps) 
           </ScrollArea>
         </div>
 
-        {/* Product Carousel - High Density Desktop View (5 per row) */}
+        {/* Product Carousel - 5 per row Desktop, 3 Tablet, 2 Mobile */}
         <div className="relative group px-1 md:px-0">
           <Carousel
             opts={{
