@@ -152,6 +152,8 @@ export const PRODUCTS: Product[] = [
     subCategory: 'Ultrabook',
     brand: 'Dell',
     price: 2199.99,
+    oldPrice: 2399.99,
+    discount: 8,
     image: 'https://picsum.photos/seed/xps/600/600',
     features: ['13th Gen i9', '3.5K OLED', 'RTX 4060'],
     rating: 4.6,
