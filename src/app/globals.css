@@ -42,7 +42,7 @@
 
 @layer utilities {
   .font-headline {
-    font-family: 'Inter', sans-serif;
+    font-family: "Segoe UI Historic", "Segoe UI", system-ui, sans-serif;
     letter-spacing: -0.01em;
   }
   .shadow-soft {
