@@ -10,22 +10,27 @@ import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 
+export interface FilterState {
+  priceRange: number[];
+  categories: Record<string, string[]>;
+}
+
 interface FilterSidebarProps {
   onClose?: () => void;
   className?: string;
-  onFilterChange?: (filters: any) => void;
+  onFilterChange?: (filters: FilterState) => void;
 }
 
 export function FilterSidebar({ onClose, className, onFilterChange }: FilterSidebarProps) {
-  const [priceRange, setPriceRange] = useState([0, 2000]);
+  const [priceRange, setPriceRange] = useState([0, 5000]);
   const [selectedFilters, setSelectedFilters] = useState<Record<string, string[]>>({});
 
   // Auto-apply filters when state changes
   useEffect(() => {
     if (onFilterChange) {
-      onFilterChange({ priceRange, selectedFilters });
+      onFilterChange({ priceRange, categories: selectedFilters });
     }
-  }, [priceRange, selectedFilters, onFilterChange]);
+  }, [priceRange, selectedFilters]); // Removing onFilterChange from deps to prevent loops if parent is unstable
 
   const handleCheckboxChange = (section: string, item: string) => {
     setSelectedFilters(prev => {
@@ -51,7 +56,7 @@ export function FilterSidebar({ onClose, className, onFilterChange }: FilterSide
   };
 
   const handleReset = () => {
-    setPriceRange([0, 2000]);
+    setPriceRange([0, 5000]);
     setSelectedFilters({});
   };
 
@@ -74,8 +79,7 @@ export function FilterSidebar({ onClose, className, onFilterChange }: FilterSide
       dependsOn: 'Categories'
     },
     { title: 'Brand', items: ['Sony', 'Samsung', 'Apple', 'LG', 'Logitech', 'Razer'], id: 'brand' },
-    { title: 'Color', items: ['Black', 'Silver', 'White', 'Space Gray', 'Rose Gold'], id: 'color' },
-    { title: 'Discount Range', items: ['10% and above', '20% and above', '30% and above', '50% and above'], id: 'discount' }
+    { title: 'Color', items: ['Black', 'Silver', 'White', 'Space Gray', 'Rose Gold'], id: 'color' }
   ];
 
   return (
@@ -106,7 +110,7 @@ export function FilterSidebar({ onClose, className, onFilterChange }: FilterSide
       {/* Content Area with Internal Scroll */}
       <ScrollArea className="flex-1">
         <div className="p-4 space-y-6">
-          <Accordion type="multiple" defaultValue={['Mother Category', 'Price Range']} className="w-full">
+          <Accordion type="multiple" defaultValue={['Mother Category', 'Price Range', 'Brand']} className="w-full">
             {sections.map((section) => {
               const isLocked = section.dependsOn ? !(selectedFilters[section.dependsOn]?.length > 0) : false;
               const hasSelection = selectedFilters[section.title]?.length > 0;
@@ -142,7 +146,7 @@ export function FilterSidebar({ onClose, className, onFilterChange }: FilterSide
                               id={`${section.title}-${item}`} 
                               className="h-4 w-4 border-primary/20 data-[state=checked]:bg-primary rounded-md"
                               checked={(selectedFilters[section.title] || []).includes(item)}
-                              onCheckedChange={() => {}} // Controlled by the parent div click
+                              onCheckedChange={() => {}} // Managed by parent click
                             />
                             <label className="text-[10px] font-bold leading-none cursor-pointer group-hover:text-primary transition-colors text-muted-foreground uppercase tracking-tight">
                               {item}
@@ -175,7 +179,7 @@ export function FilterSidebar({ onClose, className, onFilterChange }: FilterSide
 
       {/* Footer Info */}
       <div className="p-3 bg-neutral-50 border-t text-center">
-        <p className="text-[8px] font-black uppercase tracking-[0.2em] text-muted-foreground opacity-60">
+        <p className="text-[8px] font-black uppercase tracking-[0.3em] text-muted-foreground opacity-60">
           Syncing filters in real-time
         </p>
       </div>
