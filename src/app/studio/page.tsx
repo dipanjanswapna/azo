@@ -10,7 +10,6 @@ import {
   Video, 
   Image as ImageIcon, 
   MapPin, 
-  UserPlus, 
   TrendingUp, 
   Clapperboard,
   Search,
@@ -20,13 +19,17 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
+import { CreatePostModal } from '@/components/studio/create-post-modal';
 import Link from 'next/link';
 
 export default function StudioPage() {
   const [activeTab, setActiveTab] = useState<'feed' | 'reels'>('feed');
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
 
   return (
     <div className="bg-neutral-50 min-h-screen">
+      <CreatePostModal open={isCreateModalOpen} onOpenChange={setIsCreateModalOpen} />
+      
       <div className="balanced-container py-6 md:py-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           
@@ -91,26 +94,24 @@ export default function StudioPage() {
                     <AvatarImage src="https://picsum.photos/seed/me/100/100" />
                     <AvatarFallback>ME</AvatarFallback>
                   </Avatar>
-                  <div className="flex-1">
+                  <div className="flex-1" onClick={() => setIsCreateModalOpen(true)}>
                     <Input 
                       placeholder="What's new in your tech setup?" 
-                      className="h-12 bg-neutral-100 border-none rounded-xl px-6 font-bold text-sm focus-visible:ring-primary"
+                      readOnly
+                      className="h-12 bg-neutral-100 border-none rounded-xl px-6 font-bold text-sm cursor-pointer hover:bg-neutral-200 transition-colors"
                     />
                   </div>
                 </div>
                 <div className="flex items-center justify-between border-t border-neutral-100 pt-4">
                   <div className="flex items-center gap-2">
-                    <Button variant="ghost" size="sm" className="rounded-xl h-10 gap-2 text-primary font-black uppercase text-[10px] tracking-widest">
+                    <Button variant="ghost" size="sm" onClick={() => setIsCreateModalOpen(true)} className="rounded-xl h-10 gap-2 text-primary font-black uppercase text-[10px] tracking-widest">
                       <Video size={16} /> Reel
                     </Button>
-                    <Button variant="ghost" size="sm" className="rounded-xl h-10 gap-2 text-primary font-black uppercase text-[10px] tracking-widest">
+                    <Button variant="ghost" size="sm" onClick={() => setIsCreateModalOpen(true)} className="rounded-xl h-10 gap-2 text-primary font-black uppercase text-[10px] tracking-widest">
                       <ImageIcon size={16} /> Photo
                     </Button>
-                    <Button variant="ghost" size="sm" className="hidden sm:flex rounded-xl h-10 gap-2 text-primary font-black uppercase text-[10px] tracking-widest">
-                      <MapPin size={16} /> Check In
-                    </Button>
                   </div>
-                  <Button className="rounded-xl px-6 font-black uppercase tracking-widest text-[10px] h-10 shadow-lg">Post</Button>
+                  <Button onClick={() => setIsCreateModalOpen(true)} className="rounded-xl px-6 font-black uppercase tracking-widest text-[10px] h-10 shadow-lg">Post</Button>
                 </div>
               </CardContent>
             </Card>
