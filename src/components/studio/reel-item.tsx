@@ -20,7 +20,7 @@ export function ReelItem({ reel }: { reel: StudioReel }) {
   const mentionedProduct = PRODUCTS.find(p => p.id === reel.mentionedProductId);
 
   return (
-    <div className="relative h-full w-full bg-black rounded-3xl overflow-hidden group">
+    <div className="relative h-full w-full bg-black rounded-xl overflow-hidden group">
       {/* Video Placeholder (Using image for demo) */}
       <img 
         src={reel.videoUrl} 
@@ -92,7 +92,7 @@ export function ReelItem({ reel }: { reel: StudioReel }) {
         {mentionedProduct && (
           <Link 
             href={`/products/${mentionedProduct.id}`}
-            className="flex items-center gap-3 bg-white/10 backdrop-blur-xl border border-white/20 p-2 rounded-2xl group/link hover:bg-white/20 transition-all"
+            className="flex items-center gap-3 bg-white/10 backdrop-blur-xl border border-white/20 p-2 rounded-xl group/link hover:bg-white/20 transition-all"
           >
             <div className="w-10 h-10 rounded-xl bg-white/10 border border-white/20 overflow-hidden shrink-0">
               <img src={mentionedProduct.image} alt={mentionedProduct.name} className="w-full h-full object-cover" />

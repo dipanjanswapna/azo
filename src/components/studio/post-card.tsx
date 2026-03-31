@@ -43,7 +43,7 @@ export function PostCard({ post }: { post: StudioPost }) {
   };
 
   return (
-    <Card className="border-none shadow-xl rounded-2xl overflow-hidden bg-white mb-6">
+    <Card className="border-none shadow-xl rounded-xl overflow-hidden bg-white mb-6">
       <CardHeader className="p-4 flex flex-row items-center justify-between">
         <div className="flex items-center gap-3">
           <Avatar className="w-10 h-10 border-2 border-primary/10">
@@ -81,7 +81,7 @@ export function PostCard({ post }: { post: StudioPost }) {
               href={`/products/${mentionedProduct.id}`}
               className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-md rounded-xl p-3 flex items-center gap-3 shadow-2xl border border-white/20 animate-in fade-in slide-in-from-bottom-2 duration-700"
             >
-              <div className="w-12 h-12 rounded-lg bg-neutral-100 overflow-hidden shrink-0 border">
+              <div className="w-12 h-12 rounded-xl bg-neutral-100 overflow-hidden shrink-0 border">
                 <img src={mentionedProduct.image} alt={mentionedProduct.name} className="w-full h-full object-cover" />
               </div>
               <div className="flex-1 min-w-0">

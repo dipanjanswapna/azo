@@ -32,28 +32,28 @@ export default function StudioPage() {
           
           {/* Left Sidebar - Navigation (Visible on Large Screens) */}
           <aside className="hidden lg:col-span-3 lg:flex flex-col gap-6 sticky top-28 h-fit">
-            <div className="bg-white rounded-3xl p-4 border shadow-sm space-y-2">
+            <div className="bg-white rounded-xl p-4 border shadow-sm space-y-2">
               <Button 
                 variant={activeTab === 'feed' ? 'default' : 'ghost'} 
                 onClick={() => setActiveTab('feed')}
-                className="w-full justify-start gap-3 h-12 rounded-2xl font-black uppercase text-[11px] tracking-widest"
+                className="w-full justify-start gap-3 h-12 rounded-xl font-black uppercase text-[11px] tracking-widest"
               >
                 <TrendingUp size={18} /> Community Feed
               </Button>
               <Link href="/studio/reels" className="block">
                 <Button 
                   variant="ghost" 
-                  className="w-full justify-start gap-3 h-12 rounded-2xl font-black uppercase text-[11px] tracking-widest text-muted-foreground hover:text-primary"
+                  className="w-full justify-start gap-3 h-12 rounded-xl font-black uppercase text-[11px] tracking-widest text-muted-foreground hover:text-primary"
                 >
                   <Clapperboard size={18} /> Studio Reels
                 </Button>
               </Link>
-              <Button variant="ghost" className="w-full justify-start gap-3 h-12 rounded-2xl font-black uppercase text-[11px] tracking-widest text-muted-foreground hover:text-primary">
+              <Button variant="ghost" className="w-full justify-start gap-3 h-12 rounded-xl font-black uppercase text-[11px] tracking-widest text-muted-foreground hover:text-primary">
                 <Bell size={18} /> Notifications
               </Button>
             </div>
 
-            <Card className="rounded-3xl border shadow-sm overflow-hidden">
+            <Card className="rounded-xl border shadow-sm overflow-hidden">
               <div className="bg-primary/5 p-4 border-b">
                 <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">Top Creators</h3>
               </div>
@@ -84,7 +84,7 @@ export default function StudioPage() {
             <StoryBar />
 
             {/* Create Post Widget */}
-            <Card className="rounded-3xl border shadow-sm overflow-hidden bg-white mb-8">
+            <Card className="rounded-xl border shadow-sm overflow-hidden bg-white mb-8">
               <CardContent className="p-4 md:p-6 space-y-4">
                 <div className="flex gap-4">
                   <Avatar className="w-10 h-10 border shadow-sm">
@@ -94,7 +94,7 @@ export default function StudioPage() {
                   <div className="flex-1">
                     <Input 
                       placeholder="What's new in your tech setup?" 
-                      className="h-12 bg-neutral-100 border-none rounded-2xl px-6 font-bold text-sm focus-visible:ring-primary"
+                      className="h-12 bg-neutral-100 border-none rounded-xl px-6 font-bold text-sm focus-visible:ring-primary"
                     />
                   </div>
                 </div>
@@ -131,7 +131,7 @@ export default function StudioPage() {
 
           {/* Right Sidebar - Trends & Suggestions (Visible on Large Screens) */}
           <aside className="hidden lg:col-span-3 lg:flex flex-col gap-6 sticky top-28 h-fit">
-            <Card className="rounded-3xl border shadow-sm overflow-hidden bg-white">
+            <Card className="rounded-xl border shadow-sm overflow-hidden bg-white">
               <div className="bg-primary/5 p-4 border-b">
                 <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">Trending Now</h3>
               </div>
@@ -150,7 +150,7 @@ export default function StudioPage() {
               </CardContent>
             </Card>
 
-            <Card className="rounded-3xl border shadow-sm overflow-hidden bg-white">
+            <Card className="rounded-xl border shadow-sm overflow-hidden bg-white">
               <div className="bg-primary/5 p-4 border-b">
                 <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-primary">Discovery Search</h3>
               </div>

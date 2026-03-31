@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
 
 export function StoryBar() {
   return (
-    <div className="bg-white rounded-2xl border shadow-sm p-4 mb-6">
+    <div className="bg-white rounded-xl border shadow-sm p-4 mb-6">
       <ScrollArea className="w-full">
         <div className="flex gap-4">
           {/* Create Story */}

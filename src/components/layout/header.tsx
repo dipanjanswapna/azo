@@ -200,7 +200,7 @@ export function Header() {
               className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-primary hover:opacity-70 transition-all active:scale-95"
               title="Studio"
             >
-              <Clapperboard size={14} /> Studio
+              <Clapperboard size={14} />
             </Link>
           </nav>
         </div>
