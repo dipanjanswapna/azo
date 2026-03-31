@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useMemo, useCallback, Suspense } from 'react';
-import { useSearchParams, usePathname, useRouter } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 import { FilterSidebar, type FilterState } from '@/components/shop/filter-sidebar';
 import { ProductCard } from '@/components/home/product-card';
 import { PRODUCTS } from '@/app/lib/products';
@@ -23,7 +23,7 @@ import {
 const ALL_FLASH_BANNERS = CATEGORIES.map(cat => ({
   slug: cat.slug,
   name: cat.name,
-  image: `https://picsum.photos/seed/flash-${cat.slug}/1200/300`
+  image: `https://picsum.photos/seed/flash-${cat.slug}/1200/400`
 }));
 
 function FlashSaleHero() {
@@ -45,7 +45,7 @@ function FlashSaleHero() {
         <CarouselContent className="-ml-0">
           {ALL_FLASH_BANNERS.map((banner, index) => (
             <CarouselItem key={index} className="pl-0">
-              <div className="relative aspect-[12/3] md:aspect-[12/2.5] w-full">
+              <div className="relative aspect-[12/4] md:aspect-[12/3] w-full">
                 <img
                   src={banner.image}
                   alt={banner.name}
@@ -66,9 +66,7 @@ function FlashSaleHero() {
 }
 
 function FlashSaleContent() {
-  const router = useRouter();
   const searchParams = useSearchParams();
-  const pathname = usePathname();
   const ITEMS_PER_PAGE = 32;
 
   const initialFilters = useMemo(() => {
@@ -99,7 +97,7 @@ function FlashSaleContent() {
 
   const filteredProducts = useMemo(() => {
     return PRODUCTS.filter(product => {
-      // Base requirement: Must have a discount
+      // MANDATORY: Must have a discount for this page
       if (!product.discount || product.discount <= 0) return false;
 
       const inPriceRange = product.price >= filters.priceRange[0] && product.price <= filters.priceRange[1];
@@ -137,7 +135,7 @@ function FlashSaleContent() {
       <nav className="flex items-center gap-2 mb-8 text-[10px] md:text-xs font-black uppercase tracking-widest overflow-x-auto no-scrollbar whitespace-nowrap">
         <Link href="/" className="text-muted-foreground hover:text-primary transition-colors">Home</Link>
         <ChevronRight size={12} className="text-muted-foreground/40 shrink-0" />
-        <span className="text-primary">Flash Sale Inventory</span>
+        <span className="text-primary">Flash Sale Hub</span>
       </nav>
 
       <FlashSaleHero />
@@ -157,7 +155,7 @@ function FlashSaleContent() {
                 </h1>
               </div>
               <p className="text-[10px] md:text-xs font-black text-muted-foreground uppercase tracking-[0.2em] ml-4">
-                {filteredProducts.length} Premium Offers Active
+                {filteredProducts.length} Premium Offers Detected
               </p>
             </div>
             
@@ -184,9 +182,9 @@ function FlashSaleContent() {
               <div className="bg-white w-20 h-20 rounded-full flex items-center justify-center mx-auto shadow-sm">
                 <Zap className="text-primary/20" size={40} />
               </div>
-              <h3 className="text-lg font-black uppercase text-primary tracking-tighter">No flash deals match filters</h3>
+              <h3 className="text-lg font-black uppercase text-primary tracking-tighter">No active flash deals match filters</h3>
               <Button onClick={handleResetFilters} variant="outline" className="rounded-xl border-primary text-primary font-black uppercase text-[10px] tracking-widest">
-                <RotateCcw size={14} className="mr-2" /> Reset Protocol
+                <RotateCcw size={14} className="mr-2" /> Reset All Filters
               </Button>
             </div>
           )}

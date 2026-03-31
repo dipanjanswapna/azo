@@ -35,14 +35,13 @@ export function CategoryFlashSale({ categorySlug }: CategoryFlashSaleProps) {
 
   return (
     <section className="space-y-6">
-      {/* Standard Header Style */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-1.5 h-6 bg-primary rounded-full" />
           <h2 className="text-xl font-black font-headline uppercase tracking-tighter">Flash Sale</h2>
         </div>
         <Link 
-          href="/shop" 
+          href="/flash-sale" 
           className="text-primary font-bold text-xs md:text-sm flex items-center gap-1 hover:underline uppercase tracking-widest"
         >
           View All <ChevronRight size={14} />
@@ -58,7 +57,7 @@ export function CategoryFlashSale({ categorySlug }: CategoryFlashSaleProps) {
 
         <div className="w-full aspect-[12/3] md:aspect-[12/2.5] rounded-xl overflow-hidden shadow-soft">
           <img 
-            src={`https://picsum.photos/seed/flash-${categorySlug}/1200/300`} 
+            src={`https://picsum.photos/seed/flash-${categorySlug}/1200/400`} 
             alt={`${motherCategory?.name} Flash Sale Banner`} 
             className="w-full h-full object-cover"
           />

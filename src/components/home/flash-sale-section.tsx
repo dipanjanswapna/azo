@@ -13,7 +13,7 @@ import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 
 export function FlashSaleSection() {
-  const flashSaleProducts = PRODUCTS.slice(0, 6);
+  const flashSaleProducts = PRODUCTS.filter(p => (p.discount || 0) > 0).slice(0, 8);
 
   return (
     <section className="py-8 space-y-6 bg-white rounded-2xl border-2 border-primary p-4 md:p-6 shadow-sm mb-8">
@@ -24,7 +24,7 @@ export function FlashSaleSection() {
           </Badge>
         </div>
         <Link 
-          href="/shop" 
+          href="/flash-sale" 
           className="text-primary font-bold text-sm flex items-center gap-1 hover:underline"
         >
           View All <ChevronRight size={16} />
@@ -33,7 +33,7 @@ export function FlashSaleSection() {
 
       <div className="w-full aspect-[12/3] md:aspect-[12/2.5] rounded-xl overflow-hidden shadow-soft">
         <img 
-          src="https://picsum.photos/seed/flash-campaign/1200/300" 
+          src="https://picsum.photos/seed/flash-global-hero/1200/400" 
           alt="Flash Sale Campaign" 
           className="w-full h-full object-cover"
         />
