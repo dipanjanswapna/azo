@@ -11,7 +11,6 @@ import {
   LayoutGrid, 
   List, 
   Store, 
-  ArrowRight,
   Home,
   User,
   ChevronRight,
@@ -44,7 +43,6 @@ export function Header() {
   const searchRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
   
-  // Simulation: Logged in state
   const [isLoggedIn] = useState(false);
 
   useEffect(() => {
