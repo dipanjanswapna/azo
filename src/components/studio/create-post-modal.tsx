@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { 
   Dialog, 
   DialogContent, 
@@ -22,7 +22,9 @@ import {
   MapPin, 
   Users,
   Upload,
-  Plus
+  Plus,
+  Trash2,
+  CheckCircle2
 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -41,6 +43,7 @@ export function CreatePostModal({ trigger, open, onOpenChange }: CreatePostModal
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [content, setContent] = useState('');
   const [mediaType, setMediaType] = useState<'image' | 'video' | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   
   const imageInputRef = useRef<HTMLInputElement>(null);
   const videoInputRef = useRef<HTMLInputElement>(null);
@@ -49,34 +52,61 @@ export function CreatePostModal({ trigger, open, onOpenChange }: CreatePostModal
     ? PRODUCTS.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase()) || p.id.toLowerCase().includes(searchQuery.toLowerCase())).slice(0, 4)
     : [];
 
+  useEffect(() => {
+    // Cleanup preview URL on unmount or change
+    return () => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+    };
+  }, [previewUrl]);
+
   const handlePost = () => {
     toast({
       title: "Post Protocol Initiated!",
       description: "Your tech story is being synced with the community.",
     });
     if (onOpenChange) onOpenChange(false);
+    resetForm();
+  };
+
+  const resetForm = () => {
     setContent('');
     setSelectedProduct(null);
     setMediaType(null);
+    setPreviewUrl(null);
+    setSearchQuery('');
   };
 
-  const handleFileSelect = (type: 'image' | 'video') => {
-    setMediaType(type);
-    toast({
-      title: `${type === 'image' ? 'Photo' : 'Reel'} Attached`,
-      description: "Media has been staged for synchronization.",
-    });
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>, type: 'image' | 'video') => {
+    const file = e.target.files?.[0];
+    if (file) {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      setMediaType(type);
+      setPreviewUrl(URL.createObjectURL(file));
+      toast({
+        title: `${type === 'image' ? 'Photo' : 'Reel'} Staged`,
+        description: "Preview the content below before synchronizing.",
+      });
+    }
+  };
+
+  const removeMedia = () => {
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    setPreviewUrl(null);
+    setMediaType(null);
   };
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog open={open} onOpenChange={(val) => {
+      if (!val) resetForm();
+      onOpenChange?.(val);
+    }}>
       {trigger && <DialogTrigger asChild>{trigger}</DialogTrigger>}
-      <DialogContent className="sm:max-w-[500px] w-[95vw] p-0 overflow-hidden border-none rounded-2xl shadow-2xl bg-white z-[250]">
-        <DialogHeader className="p-6 border-b bg-primary/5">
+      <DialogContent className="sm:max-w-[550px] w-[95vw] p-0 overflow-hidden border-none rounded-2xl shadow-2xl bg-white z-[250] flex flex-col max-h-[90vh]">
+        <DialogHeader className="p-6 border-b bg-primary/5 shrink-0">
           <DialogTitle className="text-center font-black uppercase tracking-tighter text-primary">Create Community Post</DialogTitle>
         </DialogHeader>
 
-        <ScrollArea className="max-h-[80vh]">
+        <ScrollArea className="flex-1">
           <div className="p-6 space-y-6">
             <div className="flex items-center gap-4">
               <Avatar className="w-10 h-10 border shadow-sm">
@@ -100,34 +130,50 @@ export function CreatePostModal({ trigger, open, onOpenChange }: CreatePostModal
               placeholder="What's happening in your setup today? Mention hardware, SKUs, or performance notes..." 
               value={content}
               onChange={(e) => setContent(e.target.value)}
-              className="min-h-[120px] bg-neutral-50 border-none rounded-xl p-4 text-base focus-visible:ring-primary shadow-inner resize-none"
+              className="min-h-[100px] bg-neutral-50 border-none rounded-xl p-4 text-base focus-visible:ring-primary shadow-inner resize-none font-medium"
             />
 
-            {/* Media Staging */}
-            <div className="grid grid-cols-2 gap-3 pt-2">
-              <input type="file" ref={imageInputRef} className="hidden" accept="image/*" onChange={() => handleFileSelect('image')} />
-              <input type="file" ref={videoInputRef} className="hidden" accept="video/*" onChange={() => handleFileSelect('video')} />
+            {/* Media Preview / Selection */}
+            <div className="space-y-3">
+              <Label className="text-[10px] font-black uppercase tracking-widest text-primary/60">Visual Protocol</Label>
               
-              <Button 
-                variant="outline" 
-                onClick={() => imageInputRef.current?.click()}
-                className={cn(
-                  "rounded-xl h-16 gap-3 border-2 transition-all font-black uppercase text-[10px] tracking-widest",
-                  mediaType === 'image' ? "border-primary bg-primary/5 text-primary" : "border-primary/20 text-primary"
-                )}
-              >
-                <ImageIcon size={20} /> Add Photo
-              </Button>
-              <Button 
-                variant="outline" 
-                onClick={() => videoInputRef.current?.click()}
-                className={cn(
-                  "rounded-xl h-16 gap-3 border-2 transition-all font-black uppercase text-[10px] tracking-widest",
-                  mediaType === 'video' ? "border-primary bg-primary/5 text-primary" : "border-primary/20 text-primary"
-                )}
-              >
-                <Video size={20} /> Add Reel
-              </Button>
+              {previewUrl ? (
+                <div className="relative group rounded-xl overflow-hidden border-4 border-neutral-100 aspect-video bg-black shadow-lg">
+                  {mediaType === 'image' ? (
+                    <img src={previewUrl} className="w-full h-full object-cover" alt="Preview" />
+                  ) : (
+                    <video src={previewUrl} className="w-full h-full object-contain" autoPlay muted loop />
+                  )}
+                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <Button variant="destructive" size="sm" onClick={removeMedia} className="rounded-xl font-black uppercase tracking-widest text-[10px]">
+                      <Trash2 size={14} className="mr-2" /> Remove Media
+                    </Button>
+                  </div>
+                  <div className="absolute top-3 left-3 bg-primary text-white text-[8px] font-black px-2 py-1 rounded-full uppercase tracking-widest flex items-center gap-1">
+                    <CheckCircle2 size={10} /> {mediaType === 'image' ? 'Photo' : 'Reel'} Loaded
+                  </div>
+                </div>
+              ) : (
+                <div className="grid grid-cols-2 gap-3">
+                  <input type="file" ref={imageInputRef} className="hidden" accept="image/*" onChange={(e) => handleFileChange(e, 'image')} />
+                  <input type="file" ref={videoInputRef} className="hidden" accept="video/*" onChange={(e) => handleFileChange(e, 'video')} />
+                  
+                  <Button 
+                    variant="outline" 
+                    onClick={() => imageInputRef.current?.click()}
+                    className="rounded-xl h-24 flex-col gap-2 border-2 border-dashed border-primary/20 hover:border-primary/40 hover:bg-primary/5 text-primary transition-all font-black uppercase text-[10px] tracking-widest"
+                  >
+                    <ImageIcon size={24} /> Add Photo
+                  </Button>
+                  <Button 
+                    variant="outline" 
+                    onClick={() => videoInputRef.current?.click()}
+                    className="rounded-xl h-24 flex-col gap-2 border-2 border-dashed border-primary/20 hover:border-primary/40 hover:bg-primary/5 text-primary transition-all font-black uppercase text-[10px] tracking-widest"
+                  >
+                    <Video size={24} /> Add Reel
+                  </Button>
+                </div>
+              )}
             </div>
 
             {/* Product Tagging Logic */}
@@ -136,11 +182,11 @@ export function CreatePostModal({ trigger, open, onOpenChange }: CreatePostModal
               {selectedProduct ? (
                 <div className="flex items-center justify-between p-3 bg-primary/5 border border-primary/20 rounded-xl animate-in zoom-in-95 duration-200">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg overflow-hidden border">
+                    <div className="w-10 h-10 rounded-lg overflow-hidden border bg-white">
                       <img src={selectedProduct.image} alt={selectedProduct.name} className="w-full h-full object-cover" />
                     </div>
                     <div>
-                      <p className="text-[11px] font-black uppercase truncate">{selectedProduct.name}</p>
+                      <p className="text-[11px] font-black uppercase truncate max-w-[200px]">{selectedProduct.name}</p>
                       <p className="text-[10px] font-bold text-primary">${selectedProduct.price}</p>
                     </div>
                   </div>
@@ -155,20 +201,20 @@ export function CreatePostModal({ trigger, open, onOpenChange }: CreatePostModal
                     placeholder="Search SKU or Name to link..." 
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="pl-10 h-12 rounded-xl bg-neutral-50 border-none"
+                    className="pl-10 h-12 rounded-xl bg-neutral-50 border-none font-medium text-sm"
                   />
                   {productSuggestions.length > 0 && (
-                    <div className="absolute top-full left-0 right-0 mt-2 bg-white border shadow-2xl rounded-xl z-10 overflow-hidden">
+                    <div className="absolute bottom-full mb-2 left-0 right-0 bg-white border shadow-2xl rounded-xl z-50 overflow-hidden">
                       {productSuggestions.map(p => (
                         <div 
                           key={p.id} 
                           onClick={() => { setSelectedProduct(p); setSearchQuery(''); }}
                           className="flex items-center gap-3 p-3 hover:bg-primary/5 cursor-pointer border-b last:border-none transition-colors"
                         >
-                          <div className="w-8 h-8 rounded bg-muted overflow-hidden">
+                          <div className="w-8 h-8 rounded bg-muted overflow-hidden shrink-0">
                             <img src={p.image} alt={p.name} className="w-full h-full object-cover" />
                           </div>
-                          <span className="text-xs font-bold uppercase truncate">{p.name}</span>
+                          <span className="text-[10px] font-black uppercase truncate">{p.name}</span>
                         </div>
                       ))}
                     </div>
@@ -176,16 +222,18 @@ export function CreatePostModal({ trigger, open, onOpenChange }: CreatePostModal
                 </div>
               )}
             </div>
-
-            <Button 
-              onClick={handlePost} 
-              disabled={!content.trim()}
-              className="w-full h-14 bg-primary hover:bg-primary/90 text-white rounded-xl font-black uppercase tracking-widest text-xs shadow-lg transition-all active:scale-95"
-            >
-              Post Content Protocol
-            </Button>
           </div>
         </ScrollArea>
+
+        <div className="p-6 border-t shrink-0">
+          <Button 
+            onClick={handlePost} 
+            disabled={!content.trim() && !previewUrl}
+            className="w-full h-14 bg-primary hover:bg-primary/90 text-white rounded-xl font-black uppercase tracking-widest text-xs shadow-lg transition-all active:scale-95 disabled:opacity-50"
+          >
+            Post Content Protocol
+          </Button>
+        </div>
       </DialogContent>
     </Dialog>
   );
