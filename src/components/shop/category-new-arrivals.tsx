@@ -51,8 +51,8 @@ export function CategoryNewArrivals({ categorySlug }: CategoryNewArrivalsProps) 
   if (baseProducts.length === 0) return null;
 
   return (
-    <section className="py-2 space-y-4 relative mt-4 mb-12 animate-in fade-in duration-500">
-      {/* Corner Sticker Badge - Lifted higher as requested */}
+    <section className="py-2 space-y-4 relative mt-12 mb-12 animate-in fade-in duration-500">
+      {/* Corner Sticker Badge - Lifted higher */}
       <div className="absolute -top-5 left-0 z-20">
         <div className="bg-primary text-white px-6 py-2 rounded-r-full rounded-tl-lg font-black text-xs md:text-sm uppercase tracking-widest shadow-xl border-b-2 border-white/20">
           New Arrivals
