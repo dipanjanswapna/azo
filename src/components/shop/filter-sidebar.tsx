@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { Filter, X, RotateCcw, Lock } from 'lucide-react';
+import { Filter, X, RotateCcw, Lock, Trash2 } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Slider } from '@/components/ui/slider';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -82,6 +82,8 @@ export function FilterSidebar({ onClose, className, onFilterChange }: FilterSide
     { title: 'Color', items: ['Black', 'Silver', 'White', 'Space Gray', 'Rose Gold'], id: 'color' }
   ];
 
+  const hasAnyFilter = Object.values(selectedFilters).some(arr => arr.length > 0) || priceRange[0] !== 0 || priceRange[1] !== 5000;
+
   return (
     <div className={cn("flex flex-col h-full bg-white rounded-2xl border shadow-sm overflow-hidden", className)}>
       {/* Header */}
@@ -90,15 +92,6 @@ export function FilterSidebar({ onClose, className, onFilterChange }: FilterSide
           <Filter size={16} /> Filter Central
         </h2>
         <div className="flex items-center gap-1">
-          <Button 
-            variant="ghost" 
-            size="icon" 
-            onClick={handleReset}
-            className="h-8 w-8 text-muted-foreground hover:text-primary transition-colors"
-            title="Reset Filters"
-          >
-            <RotateCcw size={14} />
-          </Button>
           {onClose && (
             <Button variant="ghost" size="icon" onClick={onClose} className="h-8 w-8 md:hidden">
               <X size={18} />
@@ -174,6 +167,18 @@ export function FilterSidebar({ onClose, className, onFilterChange }: FilterSide
               </AccordionContent>
             </AccordionItem>
           </Accordion>
+
+          {/* New Reset Button at the bottom of the list */}
+          <div className="pt-4 border-t">
+            <Button 
+              variant="outline" 
+              onClick={handleReset}
+              disabled={!hasAnyFilter}
+              className="w-full h-12 rounded-xl border-primary/20 text-primary font-black uppercase text-[10px] tracking-widest flex items-center justify-center gap-2 hover:bg-primary/5 active:scale-95 transition-all disabled:opacity-30"
+            >
+              <RotateCcw size={14} /> Reset All Filters
+            </Button>
+          </div>
         </div>
       </ScrollArea>
 
