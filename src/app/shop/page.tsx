@@ -6,7 +6,6 @@ import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import { FilterSidebar, type FilterState } from '@/components/shop/filter-sidebar';
 import { ProductCard } from '@/components/home/product-card';
 import { PRODUCTS, Product } from '@/app/lib/products';
-import { ShopHeroCarousel } from '@/components/shop/shop-hero-carousel';
 import { Button } from '@/components/ui/button';
 import { Filter, ChevronRight, ChevronLeft, LayoutGrid, RotateCcw } from 'lucide-react';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -46,34 +45,27 @@ function ShopContent() {
   const [filters, setFilters] = useState<FilterState>(initialFilters);
   const [currentPage, setCurrentPage] = useState(1);
 
-  // Sync state with URL changes (for back/forward buttons)
   useEffect(() => {
     setFilters(initialFilters);
   }, [initialFilters]);
 
-  // Real-time product filtering logic
   const filteredProducts = useMemo(() => {
     return PRODUCTS.filter(product => {
-      // 1. Price Range Filtering
       const inPriceRange = product.price >= filters.priceRange[0] && product.price <= filters.priceRange[1];
       if (!inPriceRange) return false;
 
-      // 2. Multi-section Categorical Filtering
       for (const [section, values] of Object.entries(filters.categories)) {
         if (values.length === 0) continue;
-
         if (section === 'Mother Category' && !values.includes(product.motherCategory)) return false;
         if (section === 'Categories' && !values.includes(product.category)) return false;
         if (section === 'Sub Category' && !values.includes(product.subCategory)) return false;
         if (section === 'Brand' && !values.includes(product.brand)) return false;
         if (section === 'Color' && product.color && !values.includes(product.color)) return false;
       }
-
       return true;
     });
   }, [filters]);
 
-  // Pagination calculations
   const totalPages = Math.ceil(filteredProducts.length / ITEMS_PER_PAGE) || 1;
   const displayProducts = useMemo(() => {
     const start = (currentPage - 1) * ITEMS_PER_PAGE;
@@ -82,16 +74,13 @@ function ShopContent() {
 
   const updateUrl = useCallback((newFilters: FilterState) => {
     const params = new URLSearchParams();
-    
     if (newFilters.priceRange[0] > 0) params.set('minPrice', newFilters.priceRange[0].toString());
     if (newFilters.priceRange[1] < 5000) params.set('maxPrice', newFilters.priceRange[1].toString());
-
     if (newFilters.categories['Mother Category']?.length) params.set('mother', newFilters.categories['Mother Category'].join(','));
     if (newFilters.categories['Categories']?.length) params.set('category', newFilters.categories['Categories'].join(','));
     if (newFilters.categories['Sub Category']?.length) params.set('sub', newFilters.categories['Sub Category'].join(','));
     if (newFilters.categories['Brand']?.length) params.set('brand', newFilters.categories['Brand'].join(','));
     if (newFilters.categories['Color']?.length) params.set('color', newFilters.categories['Color'].join(','));
-
     const query = params.toString();
     router.push(`${pathname}${query ? `?${query}` : ''}`, { scroll: false });
   }, [pathname, router]);
@@ -121,13 +110,9 @@ function ShopContent() {
     if (totalPages <= 7) {
       for (let i = 1; i <= totalPages; i++) pages.push(i);
     } else {
-      if (currentPage <= 4) {
-        pages.push(1, 2, 3, 4, 5, '...', totalPages);
-      } else if (currentPage >= totalPages - 3) {
-        pages.push(1, '...', totalPages - 4, totalPages - 3, totalPages - 2, totalPages - 1, totalPages);
-      } else {
-        pages.push(1, '...', currentPage - 1, currentPage, currentPage + 1, '...', totalPages);
-      }
+      if (currentPage <= 4) pages.push(1, 2, 3, 4, 5, '...', totalPages);
+      else if (currentPage >= totalPages - 3) pages.push(1, '...', totalPages - 4, totalPages - 3, totalPages - 2, totalPages - 1, totalPages);
+      else pages.push(1, '...', currentPage - 1, currentPage, currentPage + 1, '...', totalPages);
     }
     return pages;
   };
@@ -140,15 +125,11 @@ function ShopContent() {
         <span className="text-primary">Shop All Products</span>
       </nav>
 
-      <ShopHeroCarousel />
-
       <div className="flex flex-col md:flex-row gap-8 lg:gap-12 items-start">
-        {/* Desktop Sticky Sidebar Card */}
         <aside className="hidden md:block w-64 lg:w-72 sticky top-28 h-[calc(100vh-140px)] shrink-0">
           <FilterSidebar onFilterChange={handleFilterChange} initialFilters={filters} />
         </aside>
 
-        {/* Explore All - Product Catalog Area */}
         <div className="flex-1 min-w-0">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div className="space-y-1">
@@ -169,7 +150,7 @@ function ShopContent() {
                   <Filter size={14} /> Filter Options
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="p-0 w-[300px] border-none">
+              <SheetContent side="left" className="p-0 w-[300px] border-none z-[200]">
                 <FilterSidebar onFilterChange={handleFilterChange} initialFilters={filters} className="rounded-none border-none shadow-none" />
               </SheetContent>
             </Sheet>
@@ -196,45 +177,20 @@ function ShopContent() {
           {totalPages > 1 && (
             <div className="pt-20 pb-12 border-t mt-12 flex flex-col items-center gap-8 bg-neutral-50/30 rounded-3xl p-8">
               <div className="flex flex-wrap items-center justify-center gap-2 md:gap-4">
-                <Button 
-                  variant="outline" 
-                  size="sm"
-                  className="h-11 px-6 rounded-xl border-primary/20 text-primary font-black uppercase text-[10px] tracking-widest bg-white shadow-sm"
-                  disabled={currentPage === 1}
-                  onClick={() => handlePageChange(currentPage - 1)}
-                >
+                <Button variant="outline" size="sm" className="h-11 px-6 rounded-xl border-primary/20 text-primary font-black uppercase text-[10px] tracking-widest bg-white shadow-sm" disabled={currentPage === 1} onClick={() => handlePageChange(currentPage - 1)}>
                   <ChevronLeft size={16} className="mr-1" /> Prev
                 </Button>
-
                 <div className="flex items-center gap-1.5">
                   {getPageNumbers().map((p, i) => (
-                    <Button
-                      key={i}
-                      variant={currentPage === p ? "default" : "ghost"}
-                      size="sm"
-                      className={cn(
-                        "w-11 h-11 min-w-[44px] rounded-xl font-black text-xs transition-all",
-                        currentPage === p ? "bg-primary text-white shadow-lg scale-110" : "text-muted-foreground hover:bg-white hover:text-primary",
-                        p === '...' && "cursor-default hover:bg-transparent"
-                      )}
-                      onClick={() => p !== '...' && handlePageChange(p as number)}
-                    >
+                    <Button key={i} variant={currentPage === p ? "default" : "ghost"} size="sm" className={cn("w-11 h-11 min-w-[44px] rounded-xl font-black text-xs transition-all", currentPage === p ? "bg-primary text-white shadow-lg scale-110" : "text-muted-foreground hover:bg-white hover:text-primary", p === '...' && "cursor-default hover:bg-transparent")} onClick={() => p !== '...' && handlePageChange(p as number)}>
                       {p}
                     </Button>
                   ))}
                 </div>
-
-                <Button 
-                  variant="outline" 
-                  size="sm"
-                  className="h-11 px-6 rounded-xl border-primary/20 text-primary font-black uppercase text-[10px] tracking-widest bg-white shadow-sm"
-                  disabled={currentPage === totalPages}
-                  onClick={() => handlePageChange(currentPage + 1)}
-                >
+                <Button variant="outline" size="sm" className="h-11 px-6 rounded-xl border-primary/20 text-primary font-black uppercase text-[10px] tracking-widest bg-white shadow-sm" disabled={currentPage === totalPages} onClick={() => handlePageChange(currentPage + 1)}>
                   Next <ChevronRight size={16} className="ml-1" />
                 </Button>
               </div>
-
               <div className="flex items-center gap-3">
                 <div className="w-8 h-px bg-primary/20" />
                 <p className="text-[10px] font-black uppercase tracking-[0.3em] text-primary">
@@ -252,12 +208,7 @@ function ShopContent() {
 
 export default function ShopPage() {
   return (
-    <Suspense fallback={
-      <div className="balanced-container py-20 text-center">
-        <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto" />
-        <p className="mt-4 font-black uppercase tracking-widest text-xs text-primary">Initializing Shop...</p>
-      </div>
-    }>
+    <Suspense fallback={<div className="balanced-container py-20 text-center"><div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto" /></div>}>
       <ShopContent />
     </Suspense>
   );
