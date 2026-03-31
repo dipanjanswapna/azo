@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { 
   Dialog, 
   DialogContent, 
@@ -20,11 +20,14 @@ import {
   Search, 
   X, 
   MapPin, 
-  Users
+  Users,
+  Upload,
+  Plus
 } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useToast } from '@/hooks/use-toast';
+import { cn } from '@/lib/utils';
 
 interface CreatePostModalProps {
   trigger?: React.ReactNode;
@@ -37,6 +40,10 @@ export function CreatePostModal({ trigger, open, onOpenChange }: CreatePostModal
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [content, setContent] = useState('');
+  const [mediaType, setMediaType] = useState<'image' | 'video' | null>(null);
+  
+  const imageInputRef = useRef<HTMLInputElement>(null);
+  const videoInputRef = useRef<HTMLInputElement>(null);
 
   const productSuggestions = searchQuery.trim().length > 0
     ? PRODUCTS.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase()) || p.id.toLowerCase().includes(searchQuery.toLowerCase())).slice(0, 4)
@@ -50,6 +57,15 @@ export function CreatePostModal({ trigger, open, onOpenChange }: CreatePostModal
     if (onOpenChange) onOpenChange(false);
     setContent('');
     setSelectedProduct(null);
+    setMediaType(null);
+  };
+
+  const handleFileSelect = (type: 'image' | 'video') => {
+    setMediaType(type);
+    toast({
+      title: `${type === 'image' ? 'Photo' : 'Reel'} Attached`,
+      description: "Media has been staged for synchronization.",
+    });
   };
 
   return (
@@ -86,6 +102,33 @@ export function CreatePostModal({ trigger, open, onOpenChange }: CreatePostModal
               onChange={(e) => setContent(e.target.value)}
               className="min-h-[120px] bg-neutral-50 border-none rounded-xl p-4 text-base focus-visible:ring-primary shadow-inner resize-none"
             />
+
+            {/* Media Staging */}
+            <div className="grid grid-cols-2 gap-3 pt-2">
+              <input type="file" ref={imageInputRef} className="hidden" accept="image/*" onChange={() => handleFileSelect('image')} />
+              <input type="file" ref={videoInputRef} className="hidden" accept="video/*" onChange={() => handleFileSelect('video')} />
+              
+              <Button 
+                variant="outline" 
+                onClick={() => imageInputRef.current?.click()}
+                className={cn(
+                  "rounded-xl h-16 gap-3 border-2 transition-all font-black uppercase text-[10px] tracking-widest",
+                  mediaType === 'image' ? "border-primary bg-primary/5 text-primary" : "border-primary/20 text-primary"
+                )}
+              >
+                <ImageIcon size={20} /> Add Photo
+              </Button>
+              <Button 
+                variant="outline" 
+                onClick={() => videoInputRef.current?.click()}
+                className={cn(
+                  "rounded-xl h-16 gap-3 border-2 transition-all font-black uppercase text-[10px] tracking-widest",
+                  mediaType === 'video' ? "border-primary bg-primary/5 text-primary" : "border-primary/20 text-primary"
+                )}
+              >
+                <Video size={20} /> Add Reel
+              </Button>
+            </div>
 
             {/* Product Tagging Logic */}
             <div className="space-y-3">
@@ -132,15 +175,6 @@ export function CreatePostModal({ trigger, open, onOpenChange }: CreatePostModal
                   )}
                 </div>
               )}
-            </div>
-
-            <div className="grid grid-cols-2 gap-3 pt-2">
-              <Button variant="outline" className="rounded-xl h-14 gap-3 border-primary/20 text-primary font-black uppercase text-[10px] tracking-widest">
-                <ImageIcon size={20} /> Add Media
-              </Button>
-              <Button variant="outline" className="rounded-xl h-14 gap-3 border-primary/20 text-primary font-black uppercase text-[10px] tracking-widest">
-                <Video size={20} /> Add Reel
-              </Button>
             </div>
 
             <Button 

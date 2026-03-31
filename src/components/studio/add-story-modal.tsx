@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { 
   Dialog, 
   DialogContent, 
@@ -15,7 +15,8 @@ import {
   ImageIcon, 
   X,
   Zap,
-  Globe
+  Globe,
+  Upload
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
@@ -26,6 +27,7 @@ interface AddStoryModalProps {
 
 export function AddStoryModal({ open, onOpenChange }: AddStoryModalProps) {
   const { toast } = useToast();
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleCreate = (type: string) => {
     toast({
@@ -33,6 +35,10 @@ export function AddStoryModal({ open, onOpenChange }: AddStoryModalProps) {
       description: `Creating a new ${type} story for your followers.`,
     });
     if (onOpenChange) onOpenChange(false);
+  };
+
+  const triggerUpload = () => {
+    fileInputRef.current?.click();
   };
 
   return (
@@ -47,27 +53,35 @@ export function AddStoryModal({ open, onOpenChange }: AddStoryModalProps) {
         </div>
 
         <div className="p-8 grid gap-4">
+          <input 
+            type="file" 
+            ref={fileInputRef} 
+            className="hidden" 
+            accept="image/*,video/*"
+            onChange={() => handleCreate('Upload')}
+          />
+          
           <Button 
             onClick={() => handleCreate('Camera')}
-            className="h-16 rounded-2xl bg-neutral-900 hover:bg-black text-white gap-4 font-black uppercase tracking-widest text-xs justify-start px-8"
+            className="h-16 rounded-2xl bg-neutral-900 hover:bg-black text-white gap-4 font-black uppercase tracking-widest text-xs justify-start px-8 transition-transform active:scale-95"
           >
             <Camera size={24} className="text-primary" /> Camera Source
           </Button>
           
           <Button 
             variant="outline"
-            onClick={() => handleCreate('Video')}
-            className="h-16 rounded-2xl border-2 border-primary/20 hover:bg-primary/5 text-primary gap-4 font-black uppercase tracking-widest text-xs justify-start px-8"
+            onClick={triggerUpload}
+            className="h-16 rounded-2xl border-2 border-primary/20 hover:bg-primary/5 text-primary gap-4 font-black uppercase tracking-widest text-xs justify-start px-8 transition-transform active:scale-95"
           >
-            <Video size={24} /> Video Reel
+            <Upload size={24} /> Upload Media
           </Button>
 
           <Button 
             variant="outline"
-            onClick={() => handleCreate('Photo')}
-            className="h-16 rounded-2xl border-2 border-primary/20 hover:bg-primary/5 text-primary gap-4 font-black uppercase tracking-widest text-xs justify-start px-8"
+            onClick={() => handleCreate('Live')}
+            className="h-16 rounded-2xl border-2 border-primary/20 hover:bg-primary/5 text-primary gap-4 font-black uppercase tracking-widest text-xs justify-start px-8 transition-transform active:scale-95"
           >
-            <ImageIcon size={24} /> Library Upload
+            <Video size={24} /> Start Live Stream
           </Button>
 
           <div className="pt-4 flex items-center justify-center gap-2 text-muted-foreground opacity-60">

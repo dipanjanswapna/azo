@@ -8,13 +8,24 @@ import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { cn } from '@/lib/utils';
 import { AddStoryModal } from './add-story-modal';
+import { StoryViewer } from './story-viewer';
 
 export function StoryBar() {
   const [isAddOpen, setIsAddOpen] = useState(false);
+  const [selectedStoryIndex, setSelectedStoryIndex] = useState<number | null>(null);
 
   return (
     <div className="bg-white rounded-xl border shadow-sm p-4 mb-6">
       <AddStoryModal open={isAddOpen} onOpenChange={setIsAddOpen} />
+      
+      {selectedStoryIndex !== null && (
+        <StoryViewer 
+          stories={STORIES} 
+          initialIndex={selectedStoryIndex} 
+          isOpen={selectedStoryIndex !== null} 
+          onClose={() => setSelectedStoryIndex(null)} 
+        />
+      )}
       
       <ScrollArea className="w-full">
         <div className="flex gap-4 pb-2">
@@ -32,8 +43,12 @@ export function StoryBar() {
           </div>
 
           {/* User Stories */}
-          {STORIES.map((story) => (
-            <div key={story.id} className="flex flex-col items-center gap-2 shrink-0 cursor-pointer group">
+          {STORIES.map((story, index) => (
+            <div 
+              key={story.id} 
+              onClick={() => setSelectedStoryIndex(index)}
+              className="flex flex-col items-center gap-2 shrink-0 cursor-pointer group"
+            >
               <div className={cn(
                 "w-16 h-16 rounded-full p-0.5 border-2 transition-transform group-hover:scale-105",
                 story.viewed ? "border-muted" : "border-primary"
