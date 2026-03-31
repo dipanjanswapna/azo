@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from 'next/link';
@@ -5,11 +6,11 @@ import { ChevronRight } from 'lucide-react';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 
 const CATEGORIES = [
-  { id: '1', name: 'Audio', image: 'https://picsum.photos/seed/cat-audio/400/500' },
-  { id: '2', name: 'Wearables', image: 'https://picsum.photos/seed/cat-watch/400/500' },
-  { id: '3', name: 'Accessories', image: 'https://picsum.photos/seed/cat-acc/400/500' },
-  { id: '4', name: 'Displays', image: 'https://picsum.photos/seed/cat-mon/400/500' },
-  { id: '5', name: 'New Arrivals', image: 'https://picsum.photos/seed/cat-new/400/500' },
+  { id: '1', name: 'Audio', slug: 'audio', image: 'https://picsum.photos/seed/cat-audio/400/500' },
+  { id: '2', name: 'Wearables', slug: 'wearables', image: 'https://picsum.photos/seed/cat-watch/400/500' },
+  { id: '3', name: 'Accessories', slug: 'accessories', image: 'https://picsum.photos/seed/cat-acc/400/500' },
+  { id: '4', name: 'Displays', slug: 'monitor', image: 'https://picsum.photos/seed/cat-mon/400/500' },
+  { id: '5', name: 'New Arrivals', slug: 'gadget', image: 'https://picsum.photos/seed/cat-new/400/500' },
 ];
 
 export function CategorySection() {
@@ -19,10 +20,10 @@ export function CategorySection() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-1.5 h-8 bg-primary rounded-full" />
-          <h2 className="text-2xl font-black font-headline">Categories</h2>
+          <h2 className="text-2xl font-black font-headline uppercase">Categories</h2>
         </div>
         <Link 
-          href="#" 
+          href="/shop" 
           className="text-primary font-bold text-sm flex items-center gap-1 hover:underline"
         >
           View All <ChevronRight size={16} />
@@ -35,7 +36,7 @@ export function CategorySection() {
           {CATEGORIES.map((cat) => (
             <Link 
               key={cat.id} 
-              href={`/?category=${cat.name.toLowerCase()}`}
+              href={`/shop/${cat.slug}`}
               className="relative group w-[160px] md:w-[220px] aspect-[4/5] overflow-hidden rounded-xl shadow-soft block shrink-0"
             >
               {/* Background Image */}

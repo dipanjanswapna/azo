@@ -32,7 +32,7 @@ export function CategoryBar() {
               onMouseEnter={() => setActiveCategory(cat.id)}
             >
               <Link 
-                href={`/categories/${cat.slug}`}
+                href={`/shop/${cat.slug}`}
                 className={cn(
                   "flex items-center px-4 h-full text-[11px] font-bold uppercase tracking-tight whitespace-nowrap transition-colors hover:bg-white/10",
                   activeCategory === cat.id && "bg-white/10"
@@ -44,10 +44,10 @@ export function CategoryBar() {
           ))}
         </div>
 
-        {/* Mega Menu Dropdown - Absolutely positioned relative to the sticky bar */}
+        {/* Mega Menu Dropdown */}
         {activeCategoryData && activeCategoryData.subCategories && (
           <div 
-            className="absolute top-full left-0 w-full bg-neutral-100 text-black shadow-[0_20px_50px_rgba(0,0,0,0.3)] rounded-b-xl animate-in fade-in slide-in-from-top-1 duration-200 z-[100] border-x border-b border-black/5"
+            className="absolute top-full left-0 w-full bg-white text-black shadow-[0_20px_50px_rgba(0,0,0,0.3)] rounded-b-xl animate-in fade-in slide-in-from-top-1 duration-200 z-[100] border-x border-b border-black/5"
             onMouseEnter={() => setActiveCategory(activeCategoryData.id)}
           >
             <div className="balanced-container py-10 grid grid-cols-4 gap-8">
@@ -60,7 +60,7 @@ export function CategoryBar() {
                     {sub.items.map((item, itemIdx) => (
                       <li key={itemIdx}>
                         <Link 
-                          href="#" 
+                          href={`/shop/${activeCategoryData.slug}?category=${encodeURIComponent(item)}`} 
                           className="text-xs text-neutral-600 hover:text-primary hover:underline flex items-center gap-1 group transition-all"
                         >
                           {item}
@@ -73,8 +73,8 @@ export function CategoryBar() {
               ))}
             </div>
             {/* Mega Menu Footer */}
-            <div className="bg-neutral-200/50 p-4 text-center border-t border-black/5 rounded-b-xl">
-               <Link href="#" className="text-[10px] font-black uppercase tracking-widest hover:text-primary transition-colors">
+            <div className="bg-neutral-50 p-4 text-center border-t border-black/5 rounded-b-xl">
+               <Link href={`/shop/${activeCategoryData.slug}`} className="text-[10px] font-black uppercase tracking-widest hover:text-primary transition-colors">
                  Explore All {activeCategoryData.name} Products
                </Link>
             </div>
