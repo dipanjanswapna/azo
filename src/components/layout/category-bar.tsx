@@ -82,7 +82,7 @@ export function CategoryBar() {
                       {cat.subCategories.map((sub, subIdx) => (
                         <li key={subIdx}>
                           <Link 
-                            href={`/shop?mother=${activeCategoryData.name}&category=${cat.name}&sub=${sub}`} 
+                            href={`/shop?mother=${encodeURIComponent(activeCategoryData.name)}&category=${encodeURIComponent(cat.name)}&sub=${encodeURIComponent(sub)}`} 
                             className="text-xs font-bold text-neutral-600 hover:text-primary flex items-center justify-between group transition-all"
                           >
                             {sub}

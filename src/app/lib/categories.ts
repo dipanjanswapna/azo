@@ -20,7 +20,7 @@ export const CATEGORIES: MotherCategory[] = [
     name: 'Computing',
     slug: 'computing',
     image: 'https://picsum.photos/seed/mother-comp/600/800',
-    description: 'High-performance laptops, desktops, and components.',
+    description: 'High-performance laptops, desktops, and core hardware components.',
     categories: [
       {
         name: 'Laptops',
@@ -44,7 +44,7 @@ export const CATEGORIES: MotherCategory[] = [
     name: 'Electronics',
     slug: 'electronics',
     image: 'https://picsum.photos/seed/mother-elec/600/800',
-    description: 'Daily tech essentials from audio to smart wearables.',
+    description: 'Daily tech essentials from premium audio to advanced smart wearables.',
     categories: [
       {
         name: 'Audio',
@@ -68,7 +68,7 @@ export const CATEGORIES: MotherCategory[] = [
     name: 'Gadgets & Mobile',
     slug: 'gadgets',
     image: 'https://picsum.photos/seed/mother-gadget/600/800',
-    description: 'Mobile devices and smart accessories.',
+    description: 'The latest mobile devices, smart home automation, and tech accessories.',
     categories: [
       {
         name: 'Mobile Phones',
@@ -92,7 +92,7 @@ export const CATEGORIES: MotherCategory[] = [
     name: 'Office & IT',
     slug: 'office',
     image: 'https://picsum.photos/seed/mother-office/600/800',
-    description: 'Professional hardware for your workplace.',
+    description: 'Professional-grade hardware and networking for modern workspaces.',
     categories: [
       {
         name: 'Networking',

@@ -152,14 +152,14 @@ export function Header() {
                           </AccordionTrigger>
                           <AccordionContent className="pb-4 pl-4 border-l-2 border-primary/10 ml-1">
                             <Link href={`/shop/${cat.slug}`} className="text-[10px] font-black uppercase text-primary py-3 block border-b border-muted/20">View Dynamic Page</Link>
-                            {cat.subCategories && (
+                            {cat.categories && (
                               <div className="space-y-6 pt-4">
-                                {cat.subCategories.map((sub, idx) => (
+                                {cat.categories.map((sub, idx) => (
                                   <div key={idx} className="space-y-3">
-                                    <p className="text-[9px] font-black uppercase tracking-widest opacity-40 text-primary">{sub.title}</p>
+                                    <p className="text-[9px] font-black uppercase tracking-widest opacity-40 text-primary">{sub.name}</p>
                                     <div className="flex flex-col gap-1">
-                                      {sub.items.map((item, itemIdx) => (
-                                        <Link key={itemIdx} href={`/shop/${cat.slug}?category=${encodeURIComponent(item)}`} className="text-[11px] font-bold py-2.5 block border-b border-muted/10 last:border-none text-neutral-700">{item}</Link>
+                                      {sub.subCategories.map((item, itemIdx) => (
+                                        <Link key={itemIdx} href={`/shop/${cat.slug}?category=${encodeURIComponent(sub.name)}&sub=${encodeURIComponent(item)}`} className="text-[11px] font-bold py-2.5 block border-b border-muted/10 last:border-none text-neutral-700">{item}</Link>
                                       ))}
                                     </div>
                                   </div>
