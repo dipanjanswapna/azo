@@ -1,48 +1,68 @@
 
+import Link from 'next/link';
+
 export function Footer() {
   return (
-    <footer className="bg-white border-t mt-auto py-12">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          <div className="space-y-4">
-            <h3 className="font-headline font-bold text-xl text-primary">ShopSync</h3>
-            <p className="text-sm text-muted-foreground">
-              Your one-stop destination for premium tech gadgets and accessories. Fast, reliable, and trusted.
+    <footer className="bg-white border-t mt-auto py-12 md:py-20">
+      <div className="balanced-container">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+          <div className="space-y-6">
+            <h3 className="font-headline font-black text-2xl text-primary tracking-tighter uppercase">ShopSync</h3>
+            <p className="text-sm text-muted-foreground leading-relaxed font-medium">
+              The premium tech marketplace for everyone, everywhere. Building the future of accessible hardware.
             </p>
+            <div className="flex gap-4">
+              {['FB', 'IG', 'YT', 'TW'].map(s => (
+                <div key={s} className="w-10 h-10 rounded-xl bg-neutral-100 flex items-center justify-center text-[10px] font-black hover:bg-primary hover:text-white transition-all cursor-pointer shadow-sm">
+                  {s}
+                </div>
+              ))}
+            </div>
           </div>
+          
           <div>
-            <h4 className="font-semibold mb-4">Shop</h4>
-            <ul className="text-sm text-muted-foreground space-y-2">
-              <li><a href="#" className="hover:text-primary transition-colors">All Products</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Categories</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">New Arrivals</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Deals</a></li>
+            <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-primary mb-6">Partnership Hub</h4>
+            <ul className="text-[11px] font-bold uppercase tracking-tight text-muted-foreground space-y-4">
+              <li><Link href="/join-us" className="hover:text-primary transition-colors flex items-center gap-2"><div className="w-1 h-1 bg-primary/40 rounded-full" /> Become an Affiliate</Link></li>
+              <li><Link href="/join-us" className="hover:text-primary transition-colors flex items-center gap-2"><div className="w-1 h-1 bg-primary/40 rounded-full" /> Outlet Sales Hiring</Link></li>
+              <li><Link href="/shop" className="hover:text-primary transition-colors flex items-center gap-2"><div className="w-1 h-1 bg-primary/40 rounded-full" /> Vendor Solutions</Link></li>
+              <li><Link href="/studio" className="hover:text-primary transition-colors flex items-center gap-2"><div className="w-1 h-1 bg-primary/40 rounded-full" /> Creator Network</Link></li>
             </ul>
           </div>
+
           <div>
-            <h4 className="font-semibold mb-4">Support</h4>
-            <ul className="text-sm text-muted-foreground space-y-2">
-              <li><a href="#" className="hover:text-primary transition-colors">Shipping Policy</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Refund Policy</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Terms of Service</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Contact Us</a></li>
+            <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-primary mb-6">Support Protocol</h4>
+            <ul className="text-[11px] font-bold uppercase tracking-tight text-muted-foreground space-y-4">
+              <li><a href="#" className="hover:text-primary transition-colors flex items-center gap-2"><div className="w-1 h-1 bg-primary/40 rounded-full" /> Shipping Policy</a></li>
+              <li><a href="#" className="hover:text-primary transition-colors flex items-center gap-2"><div className="w-1 h-1 bg-primary/40 rounded-full" /> Refund Protocol</a></li>
+              <li><a href="#" className="hover:text-primary transition-colors flex items-center gap-2"><div className="w-1 h-1 bg-primary/40 rounded-full" /> Privacy Standard</a></li>
+              <li><a href="#" className="hover:text-primary transition-colors flex items-center gap-2"><div className="w-1 h-1 bg-primary/40 rounded-full" /> Hardware Warranty</a></li>
             </ul>
           </div>
+
           <div>
-            <h4 className="font-semibold mb-4">Newsletter</h4>
-            <p className="text-sm text-muted-foreground mb-4">Get the latest updates on new products and upcoming sales.</p>
+            <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-primary mb-6">Sync Updates</h4>
+            <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-4">Subscribe to Hardware Feed</p>
             <div className="flex gap-2">
               <input 
                 type="email" 
-                placeholder="Email" 
-                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" 
+                placeholder="Email Address" 
+                className="flex h-12 w-full rounded-xl border border-primary/10 bg-neutral-50 px-4 py-2 text-xs font-bold uppercase tracking-tight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" 
               />
-              <button className="bg-primary text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-primary/90">Join</button>
+              <button className="bg-primary text-white px-6 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest hover:bg-primary/90 transition-all shadow-lg active:scale-95">Sync</button>
             </div>
           </div>
         </div>
-        <div className="mt-12 pt-8 border-t text-center text-sm text-muted-foreground">
-          © {new Date().getFullYear()} ShopSync. All rights reserved.
+        
+        <div className="mt-20 pt-8 border-t flex flex-col md:flex-row items-center justify-between gap-4">
+          <p className="text-[9px] font-black uppercase tracking-[0.3em] text-muted-foreground">
+            © {new Date().getFullYear()} ShopSync v2.0 Ecosystem. All rights reserved.
+          </p>
+          <div className="flex items-center gap-6 text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">
+            <span className="hover:text-primary cursor-pointer transition-colors">Compliance</span>
+            <span className="hover:text-primary cursor-pointer transition-colors">Security</span>
+            <span className="hover:text-primary cursor-pointer transition-colors">Global Hub</span>
+          </div>
         </div>
       </div>
     </footer>
