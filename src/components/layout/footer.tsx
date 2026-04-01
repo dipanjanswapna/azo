@@ -1,6 +1,6 @@
 
 import Link from 'next/link';
-import { ShieldCheck, User, Users, Store, Target, TrendingUp } from 'lucide-react';
+import { ShieldCheck, User, Users, Store, Target, TrendingUp, ShieldAlert } from 'lucide-react';
 
 export function Footer() {
   return (
@@ -47,6 +47,11 @@ export function Footer() {
               <li>
                 <Link href="/affiliate/login" className="hover:text-primary transition-colors flex items-center gap-2 group">
                   <TrendingUp size={14} className="text-emerald-600/40 group-hover:text-emerald-600" /> Affiliate Portal
+                </Link>
+              </li>
+              <li>
+                <Link href="/admin/login" className="hover:text-primary transition-colors flex items-center gap-2 group">
+                  <ShieldAlert size={14} className="text-indigo-600/40 group-hover:text-indigo-600" /> Admin Core
                 </Link>
               </li>
               <li>
