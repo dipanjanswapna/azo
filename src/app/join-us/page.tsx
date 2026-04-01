@@ -67,7 +67,7 @@ export default function JoinUsPage() {
       </div>
 
       <Tabs defaultValue="outlet" className="w-full max-w-5xl mx-auto">
-        <TabsList className="grid w-full grid-cols-2 h-16 md:h-20 bg-neutral-100 p-1.5 rounded-2xl mb-8 md:mb-12">
+        <TabsList className="grid w-full grid-cols-2 h-16 md:h-20 bg-neutral-100 p-1.5 rounded-xl mb-8 md:mb-12">
           <TabsTrigger 
             value="outlet" 
             className="rounded-xl data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-lg font-black uppercase text-[10px] md:text-xs tracking-widest gap-2"
@@ -109,7 +109,7 @@ export default function JoinUsPage() {
               </div>
             </div>
 
-            <Card className="lg:col-span-2 border-none shadow-2xl rounded-2xl overflow-hidden bg-white">
+            <Card className="lg:col-span-2 border-none shadow-2xl rounded-xl overflow-hidden bg-white">
               <CardHeader className="bg-primary/5 p-6 border-b border-primary/10">
                 <CardTitle className="text-xl font-black uppercase tracking-tighter text-primary">Sales Protocol Application</CardTitle>
                 <CardDescription className="font-bold text-[10px] uppercase tracking-widest text-primary/60">Personnel Data Submission</CardDescription>
@@ -188,7 +188,7 @@ export default function JoinUsPage() {
               </div>
             </div>
 
-            <Card className="lg:col-span-2 border-none shadow-2xl rounded-2xl overflow-hidden bg-white">
+            <Card className="lg:col-span-2 border-none shadow-2xl rounded-xl overflow-hidden bg-white">
               <CardHeader className="bg-primary/5 p-6 border-b border-primary/10">
                 <CardTitle className="text-xl font-black uppercase tracking-tighter text-primary">Affiliate Onboarding</CardTitle>
                 <CardDescription className="font-bold text-[10px] uppercase tracking-widest text-primary/60">Digital Partner Registration</CardDescription>
