@@ -10,12 +10,14 @@ import {
   ShieldAlert, 
   Settings, 
   LogOut, 
-  Terminal,
   Zap,
+  Home,
+  Layers,
+  Sparkles,
   ChevronRight,
-  Cpu,
-  Database,
-  Globe
+  Terminal,
+  Activity,
+  FileCode
 } from "lucide-react";
 import {
   Sidebar,
@@ -34,6 +36,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useRouter, usePathname } from "next/navigation";
 import { useToast } from "@/hooks/use-toast";
 import { cn } from "@/lib/utils";
+import Link from "next/link";
 
 const NAV_ITEMS = [
   {
@@ -42,6 +45,14 @@ const NAV_ITEMS = [
       { title: "Dashboard", icon: LayoutDashboard, url: "/admin/dashboard", color: "text-pink-600" },
       { title: "User Sync", icon: Users, url: "#", color: "text-blue-600" },
       { title: "Order Stream", icon: Zap, url: "#", color: "text-orange-500" },
+    ],
+  },
+  {
+    label: "CMS Editor",
+    items: [
+      { title: "Home Page", icon: Home, url: "/admin/cms/home", color: "text-pink-600" },
+      { title: "Mother Categories", icon: Layers, url: "/admin/cms/categories", color: "text-blue-600" },
+      { title: "Flash Sale Hub", icon: Sparkles, url: "/admin/cms/flash-sale", color: "text-orange-500" },
     ],
   },
   {
@@ -102,10 +113,10 @@ export function AdminSidebar() {
                         pathname === item.url ? "bg-pink-50 text-pink-600 border-pink-600" : "hover:bg-neutral-50 text-neutral-600 hover:text-neutral-900"
                       )}
                     >
-                      <a href={item.url} className="flex items-center gap-3">
+                      <Link href={item.url} className="flex items-center gap-3">
                         <item.icon size={18} className={cn(pathname === item.url ? "text-pink-600" : item.color)} />
                         <span className="text-[11px] font-black uppercase tracking-widest">{item.title}</span>
-                      </a>
+                      </Link>
                     </SidebarMenuButton>
                   </SidebarMenuItem>
                 ))}
