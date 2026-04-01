@@ -111,7 +111,7 @@ export default function AffiliateLoginPage() {
                 <Link href="/join-us">Become a Partner</Link>
               </Button>
             </div>
-          </div>
+          </CardContent>
         </Card>
 
         <div className="flex items-center justify-between px-2">

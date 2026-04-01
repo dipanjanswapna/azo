@@ -110,7 +110,7 @@ export default function SalesmanLoginPage() {
                 <Link href="/join-us">Apply for Pipeline Access</Link>
               </Button>
             </div>
-          </div>
+          </CardContent>
         </Card>
 
         <div className="flex items-center justify-between px-2">

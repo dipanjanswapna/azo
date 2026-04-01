@@ -139,7 +139,7 @@ export default function OutletLoginPage() {
                 <Link href="/join-us">Apply for Outlet Role</Link>
               </Button>
             </div>
-          </div>
+          </CardContent>
         </Card>
 
         <div className="flex items-center justify-between px-2">
