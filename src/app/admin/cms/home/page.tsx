@@ -18,9 +18,12 @@ import {
   Layout, 
   Zap,
   Sparkles,
-  ArrowRight
+  ArrowRight,
+  Activity,
+  Layers
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { cn } from '@/lib/utils';
 
 export default function HomeCMS() {
   const { toast } = useToast();
@@ -153,7 +156,7 @@ export default function HomeCMS() {
           <Card className="border-none shadow-sm rounded-2xl overflow-hidden bg-white">
             <CardHeader className="bg-neutral-50/50 border-b p-6">
               <CardTitle className="text-sm font-black uppercase tracking-widest text-neutral-900 flex items-center gap-2">
-                <Settings size={16} /> Layout Protocol
+                <Save size={16} /> Layout Protocol
               </CardTitle>
             </CardHeader>
             <CardContent className="p-6 space-y-6">
