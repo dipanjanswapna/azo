@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -36,7 +37,7 @@ export default function AdminLoginPage() {
         title: "Superuser Access Granted",
         description: "Global system protocols and database master-stream synchronized.",
       });
-      router.push('/');
+      router.push('/admin/dashboard');
     }, 2000);
   };
 
@@ -73,8 +74,8 @@ export default function AdminLoginPage() {
               <ShieldAlert size={40} />
             </div>
             <div className="space-y-1">
-              <CardTitle className="text-3xl font-black uppercase tracking-tighter">Sadhin Portal</CardTitle>
-              <CardDescription className="text-indigo-100/70 font-black text-[10px] uppercase tracking-[0.3em]">Administrator Command Center</CardDescription>
+              <CardTitle className="text-3xl font-black uppercase tracking-tighter">Admin Portal</CardTitle>
+              <CardDescription className="text-indigo-100/70 font-black text-[10px] uppercase tracking-[0.2em]">Administrator Command Center</CardDescription>
             </div>
             <div className="absolute top-4 right-4 flex items-center gap-2 opacity-40">
               <Activity size={12} className="text-white" />
@@ -168,7 +169,7 @@ export default function AdminLoginPage() {
                   disabled={loading}
                   className="w-full h-12 border-dashed border-2 border-indigo-500/30 hover:bg-indigo-500/5 text-indigo-400 rounded-2xl font-black uppercase tracking-widest text-[9px] gap-2"
                 >
-                  <FlaskConical size={14} /> Emergency Override (Demo Access)
+                  <FlaskConical size={14} /> Quick Sync (Demo Access)
                 </Button>
               </div>
             </form>

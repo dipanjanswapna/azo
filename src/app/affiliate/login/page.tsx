@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -33,7 +34,7 @@ export default function AffiliateLoginPage() {
         title: "Creator Dashboard Live",
         description: "Your affiliate earnings and tracking links are synchronized.",
       });
-      router.push('/');
+      router.push('/affiliate/dashboard');
     }, 1500);
   };
 

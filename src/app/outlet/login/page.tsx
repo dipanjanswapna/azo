@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -43,7 +44,7 @@ export default function OutletLoginPage() {
         title: "Personnel Access Granted",
         description: "Branch inventory and sales protocols synchronized.",
       });
-      router.push('/');
+      router.push('/outlet/dashboard');
     }, 1500);
   };
 

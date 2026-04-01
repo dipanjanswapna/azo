@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -34,7 +35,7 @@ export default function SalesmanLoginPage() {
         title: "Sales Protocol Active",
         description: "Your performance metrics and order pipeline are now synchronized.",
       });
-      router.push('/');
+      router.push('/salesman/dashboard');
     }, 1500);
   };
 
