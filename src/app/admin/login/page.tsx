@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -14,7 +13,8 @@ import {
   ArrowLeft,
   Key,
   Terminal,
-  Activity
+  Activity,
+  FlaskConical
 } from 'lucide-react';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
@@ -24,9 +24,10 @@ export default function AdminLoginPage() {
   const { toast } = useToast();
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [formData, setFormData] = useState({ id: '', key: '', totp: '' });
 
-  const handleAdminLogin = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleAdminLogin = (e?: React.FormEvent) => {
+    e?.preventDefault();
     setLoading(true);
     
     setTimeout(() => {
@@ -37,6 +38,15 @@ export default function AdminLoginPage() {
       });
       router.push('/');
     }, 2000);
+  };
+
+  const handleDemoLogin = () => {
+    setFormData({ id: 'ROOT-DEMO-MASTER', key: 'admin-secret-2024', totp: '123456' });
+    toast({
+      title: "Admin Override Initiated",
+      description: "Synchronizing high-security test token...",
+    });
+    setTimeout(() => handleAdminLogin(), 1000);
   };
 
   return (
@@ -82,6 +92,8 @@ export default function AdminLoginPage() {
                     <Input 
                       placeholder="ROOT-ADMIN-01" 
                       required 
+                      value={formData.id}
+                      onChange={(e) => setFormData({...formData, id: e.target.value})}
                       className="pl-12 h-14 rounded-2xl border-white/5 bg-slate-800/50 text-white focus:ring-indigo-500 focus:border-indigo-500 font-bold placeholder:text-slate-600" 
                     />
                   </div>
@@ -98,6 +110,8 @@ export default function AdminLoginPage() {
                       type="password" 
                       placeholder="••••••••••••" 
                       required 
+                      value={formData.key}
+                      onChange={(e) => setFormData({...formData, key: e.target.value})}
                       className="pl-12 h-14 rounded-2xl border-white/5 bg-slate-800/50 text-white focus:ring-indigo-500 focus:border-indigo-500 font-bold placeholder:text-slate-600" 
                     />
                   </div>
@@ -110,6 +124,8 @@ export default function AdminLoginPage() {
                     <Input 
                       placeholder="Enter 6-digit Code" 
                       maxLength={6}
+                      value={formData.totp}
+                      onChange={(e) => setFormData({...formData, totp: e.target.value})}
                       className="pl-12 h-14 rounded-2xl border-white/5 bg-slate-800/50 text-white focus:ring-indigo-500 focus:border-indigo-500 font-bold placeholder:text-slate-600" 
                     />
                   </div>
@@ -126,23 +142,35 @@ export default function AdminLoginPage() {
                 </div>
               </div>
 
-              <Button 
-                type="submit" 
-                disabled={loading}
-                className="w-full h-16 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl font-black uppercase tracking-[0.2em] text-xs shadow-2xl shadow-indigo-600/30 transition-all active:scale-95 flex items-center justify-center gap-3"
-              >
-                {loading ? (
-                  <>
-                    <Activity className="animate-spin" size={18} />
-                    Synchronizing Core...
-                  </>
-                ) : (
-                  <>
-                    <Lock size={18} />
-                    Authorize Session
-                  </>
-                )}
-              </Button>
+              <div className="grid gap-3">
+                <Button 
+                  type="submit" 
+                  disabled={loading}
+                  className="w-full h-16 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl font-black uppercase tracking-[0.2em] text-xs shadow-2xl shadow-indigo-600/30 transition-all active:scale-95 flex items-center justify-center gap-3"
+                >
+                  {loading ? (
+                    <>
+                      <Activity className="animate-spin" size={18} />
+                      Synchronizing Core...
+                    </>
+                  ) : (
+                    <>
+                      <Lock size={18} />
+                      Authorize Session
+                    </>
+                  )}
+                </Button>
+
+                <Button 
+                  type="button"
+                  variant="outline"
+                  onClick={handleDemoLogin}
+                  disabled={loading}
+                  className="w-full h-12 border-dashed border-2 border-indigo-500/30 hover:bg-indigo-500/5 text-indigo-400 rounded-2xl font-black uppercase tracking-widest text-[9px] gap-2"
+                >
+                  <FlaskConical size={14} /> Emergency Override (Demo Access)
+                </Button>
+              </div>
             </form>
           </CardContent>
         </Card>

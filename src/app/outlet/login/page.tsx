@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -15,7 +14,8 @@ import {
   ChevronRight, 
   ArrowLeft,
   Key,
-  Smartphone
+  Smartphone,
+  FlaskConical
 } from 'lucide-react';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
@@ -31,25 +31,33 @@ export default function OutletLoginPage() {
   const { toast } = useToast();
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [formData, setFormData] = useState({ branch: '', id: '', key: '' });
 
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleLogin = (e?: React.FormEvent) => {
+    e?.preventDefault();
     setLoading(true);
     
-    // Simulate Personnel Authentication Protocol
     setTimeout(() => {
       setLoading(false);
       toast({
         title: "Personnel Access Granted",
         description: "Branch inventory and sales protocols synchronized.",
       });
-      router.push('/'); // Redirect to dashboard/home
+      router.push('/');
     }, 1500);
+  };
+
+  const handleDemoLogin = () => {
+    setFormData({ branch: 'br-1', id: 'DEMO-STAFF-01', key: 'password123' });
+    toast({
+      title: "Test Protocol Initiated",
+      description: "Injecting demo personnel credentials...",
+    });
+    setTimeout(() => handleLogin(), 800);
   };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-neutral-50 p-4 relative overflow-hidden">
-      {/* Background Aesthetic Elements */}
       <div className="absolute top-0 left-0 w-full h-1 bg-primary/20" />
       <div className="absolute -top-24 -right-24 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
       <div className="absolute -bottom-24 -left-24 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
@@ -76,7 +84,7 @@ export default function OutletLoginPage() {
               <div className="space-y-4">
                 <div className="space-y-2">
                   <Label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground ml-1">Assigned Branch</Label>
-                  <Select required>
+                  <Select value={formData.branch} onValueChange={(v) => setFormData({...formData, branch: v})} required>
                     <SelectTrigger className="h-12 rounded-xl border-primary/10 bg-neutral-50 focus:ring-primary font-bold">
                       <div className="flex items-center gap-2">
                         <Store size={16} className="text-primary" />
@@ -100,6 +108,8 @@ export default function OutletLoginPage() {
                     <Input 
                       placeholder="EMP-XXXXXX" 
                       required 
+                      value={formData.id}
+                      onChange={(e) => setFormData({...formData, id: e.target.value})}
                       className="pl-12 h-12 rounded-xl border-primary/10 bg-neutral-50 focus:ring-primary font-bold" 
                     />
                   </div>
@@ -116,19 +126,33 @@ export default function OutletLoginPage() {
                       type="password" 
                       placeholder="••••••••" 
                       required 
+                      value={formData.key}
+                      onChange={(e) => setFormData({...formData, key: e.target.value})}
                       className="pl-12 h-12 rounded-xl border-primary/10 bg-neutral-50 focus:ring-primary font-bold" 
                     />
                   </div>
                 </div>
               </div>
 
-              <Button 
-                type="submit" 
-                disabled={loading}
-                className="w-full h-14 bg-primary hover:bg-primary/90 text-white rounded-xl font-black uppercase tracking-[0.2em] text-xs shadow-xl shadow-primary/20 transition-all active:scale-95"
-              >
-                {loading ? "Authenticating..." : "Initiate Session"}
-              </Button>
+              <div className="grid gap-3">
+                <Button 
+                  type="submit" 
+                  disabled={loading}
+                  className="w-full h-14 bg-primary hover:bg-primary/90 text-white rounded-xl font-black uppercase tracking-[0.2em] text-xs shadow-xl shadow-primary/20 transition-all active:scale-95"
+                >
+                  {loading ? "Authenticating..." : "Initiate Session"}
+                </Button>
+                
+                <Button 
+                  type="button"
+                  variant="outline"
+                  onClick={handleDemoLogin}
+                  disabled={loading}
+                  className="w-full h-12 border-dashed border-2 border-primary/20 hover:bg-primary/5 text-primary rounded-xl font-black uppercase tracking-widest text-[9px] gap-2"
+                >
+                  <FlaskConical size={14} /> Quick Sync (Demo Access)
+                </Button>
+              </div>
             </form>
 
             <div className="mt-8 pt-6 border-t border-dashed flex flex-col items-center gap-4 text-center">

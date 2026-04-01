@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -7,14 +6,12 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { 
-  Users, 
   TrendingUp, 
-  ShieldCheck, 
-  ChevronRight, 
   ArrowLeft,
   Key,
   Globe,
-  Mail
+  Mail,
+  FlaskConical
 } from 'lucide-react';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
@@ -24,9 +21,10 @@ export default function AffiliateLoginPage() {
   const { toast } = useToast();
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [formData, setFormData] = useState({ email: '', key: '' });
 
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleLogin = (e?: React.FormEvent) => {
+    e?.preventDefault();
     setLoading(true);
     
     setTimeout(() => {
@@ -37,6 +35,15 @@ export default function AffiliateLoginPage() {
       });
       router.push('/');
     }, 1500);
+  };
+
+  const handleDemoLogin = () => {
+    setFormData({ email: 'test-creator@sync.com', key: 'creator123' });
+    toast({
+      title: "Syncing Test Profile",
+      description: "Loading demo affiliate credentials...",
+    });
+    setTimeout(() => handleLogin(), 800);
   };
 
   return (
@@ -72,6 +79,8 @@ export default function AffiliateLoginPage() {
                       type="email"
                       placeholder="creator@sync.com" 
                       required 
+                      value={formData.email}
+                      onChange={(e) => setFormData({...formData, email: e.target.value})}
                       className="pl-12 h-12 rounded-xl border-emerald-600/10 bg-neutral-50 focus:ring-emerald-600 font-bold" 
                     />
                   </div>
@@ -88,19 +97,33 @@ export default function AffiliateLoginPage() {
                       type="password" 
                       placeholder="••••••••" 
                       required 
+                      value={formData.key}
+                      onChange={(e) => setFormData({...formData, key: e.target.value})}
                       className="pl-12 h-12 rounded-xl border-emerald-600/10 bg-neutral-50 focus:ring-emerald-600 font-bold" 
                     />
                   </div>
                 </div>
               </div>
 
-              <Button 
-                type="submit" 
-                disabled={loading}
-                className="w-full h-14 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black uppercase tracking-[0.2em] text-xs shadow-xl shadow-emerald-600/20 transition-all active:scale-95"
-              >
-                {loading ? "Opening Dashboard..." : "Access Earnings Hub"}
-              </Button>
+              <div className="grid gap-3">
+                <Button 
+                  type="submit" 
+                  disabled={loading}
+                  className="w-full h-14 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-black uppercase tracking-[0.2em] text-xs shadow-xl shadow-emerald-600/20 transition-all active:scale-95"
+                >
+                  {loading ? "Opening Dashboard..." : "Access Earnings Hub"}
+                </Button>
+
+                <Button 
+                  type="button"
+                  variant="outline"
+                  onClick={handleDemoLogin}
+                  disabled={loading}
+                  className="w-full h-12 border-dashed border-2 border-emerald-600/20 hover:bg-emerald-600/5 text-emerald-600 rounded-xl font-black uppercase tracking-widest text-[9px] gap-2"
+                >
+                  <FlaskConical size={14} /> Quick Sync (Demo Access)
+                </Button>
+              </div>
             </form>
 
             <div className="mt-8 pt-6 border-t border-dashed flex flex-col items-center gap-4 text-center">

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from 'react';
@@ -7,14 +6,13 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { 
-  Briefcase, 
   Target, 
-  ShieldCheck, 
   ChevronRight, 
   ArrowLeft,
   Key,
   Smartphone,
-  User
+  User,
+  FlaskConical
 } from 'lucide-react';
 import Link from 'next/link';
 import { useToast } from '@/hooks/use-toast';
@@ -24,9 +22,10 @@ export default function SalesmanLoginPage() {
   const { toast } = useToast();
   const router = useRouter();
   const [loading, setLoading] = useState(false);
+  const [formData, setFormData] = useState({ id: '', key: '' });
 
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleLogin = (e?: React.FormEvent) => {
+    e?.preventDefault();
     setLoading(true);
     
     setTimeout(() => {
@@ -37,6 +36,15 @@ export default function SalesmanLoginPage() {
       });
       router.push('/');
     }, 1500);
+  };
+
+  const handleDemoLogin = () => {
+    setFormData({ id: 'AGENT-TEST-99', key: 'sales99' });
+    toast({
+      title: "Test Pipeline Active",
+      description: "Loading demo sales associate profile...",
+    });
+    setTimeout(() => handleLogin(), 800);
   };
 
   return (
@@ -71,6 +79,8 @@ export default function SalesmanLoginPage() {
                     <Input 
                       placeholder="AGENT-XXXX" 
                       required 
+                      value={formData.id}
+                      onChange={(e) => setFormData({...formData, id: e.target.value})}
                       className="pl-12 h-12 rounded-xl border-blue-600/10 bg-neutral-50 focus:ring-blue-600 font-bold" 
                     />
                   </div>
@@ -87,19 +97,33 @@ export default function SalesmanLoginPage() {
                       type="password" 
                       placeholder="••••••••" 
                       required 
+                      value={formData.key}
+                      onChange={(e) => setFormData({...formData, key: e.target.value})}
                       className="pl-12 h-12 rounded-xl border-blue-600/10 bg-neutral-50 focus:ring-blue-600 font-bold" 
                     />
                   </div>
                 </div>
               </div>
 
-              <Button 
-                type="submit" 
-                disabled={loading}
-                className="w-full h-14 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-black uppercase tracking-[0.2em] text-xs shadow-xl shadow-blue-600/20 transition-all active:scale-95"
-              >
-                {loading ? "Synchronizing Pipeline..." : "Open Sales Hub"}
-              </Button>
+              <div className="grid gap-3">
+                <Button 
+                  type="submit" 
+                  disabled={loading}
+                  className="w-full h-14 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-black uppercase tracking-[0.2em] text-xs shadow-xl shadow-blue-600/20 transition-all active:scale-95"
+                >
+                  {loading ? "Synchronizing Pipeline..." : "Open Sales Hub"}
+                </Button>
+
+                <Button 
+                  type="button"
+                  variant="outline"
+                  onClick={handleDemoLogin}
+                  disabled={loading}
+                  className="w-full h-12 border-dashed border-2 border-blue-600/20 hover:bg-blue-600/5 text-blue-600 rounded-xl font-black uppercase tracking-widest text-[9px] gap-2"
+                >
+                  <FlaskConical size={14} /> Quick Sync (Demo Access)
+                </Button>
+              </div>
             </form>
 
             <div className="mt-8 pt-6 border-t border-dashed flex flex-col items-center gap-4 text-center">
