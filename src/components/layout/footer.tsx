@@ -1,5 +1,6 @@
 
 import Link from 'next/link';
+import { ShieldCheck, User, Users, Store, Target, TrendingUp } from 'lucide-react';
 
 export function Footer() {
   return (
@@ -31,12 +32,28 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-primary mb-6">Support Protocol</h4>
+            <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-primary mb-6">Personnel Access</h4>
             <ul className="text-[11px] font-bold uppercase tracking-tight text-muted-foreground space-y-4">
-              <li><a href="#" className="hover:text-primary transition-colors flex items-center gap-2"><div className="w-1 h-1 bg-primary/40 rounded-full" /> Shipping Policy</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors flex items-center gap-2"><div className="w-1 h-1 bg-primary/40 rounded-full" /> Refund Protocol</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors flex items-center gap-2"><div className="w-1 h-1 bg-primary/40 rounded-full" /> Privacy Standard</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors flex items-center gap-2"><div className="w-1 h-1 bg-primary/40 rounded-full" /> Hardware Warranty</a></li>
+              <li>
+                <Link href="/outlet/login" className="hover:text-primary transition-colors flex items-center gap-2 group">
+                  <Store size={14} className="text-primary/40 group-hover:text-primary" /> Outlet Login
+                </Link>
+              </li>
+              <li>
+                <Link href="/salesman/login" className="hover:text-primary transition-colors flex items-center gap-2 group">
+                  <Target size={14} className="text-blue-600/40 group-hover:text-blue-600" /> Sales Hub
+                </Link>
+              </li>
+              <li>
+                <Link href="/affiliate/login" className="hover:text-primary transition-colors flex items-center gap-2 group">
+                  <TrendingUp size={14} className="text-emerald-600/40 group-hover:text-emerald-600" /> Affiliate Portal
+                </Link>
+              </li>
+              <li>
+                <Link href="/join-us" className="hover:text-primary transition-colors flex items-center gap-2 group">
+                  <ShieldCheck size={14} className="text-primary/40 group-hover:text-primary" /> Management Hub
+                </Link>
+              </li>
             </ul>
           </div>
 
