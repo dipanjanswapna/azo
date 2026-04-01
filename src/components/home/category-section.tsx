@@ -2,16 +2,9 @@
 "use client";
 
 import Link from 'next/link';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, Camera } from 'lucide-react';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
-
-const CATEGORIES = [
-  { id: '1', name: 'Audio', slug: 'audio', image: 'https://picsum.photos/seed/cat-audio/400/500' },
-  { id: '2', name: 'Wearables', slug: 'wearables', image: 'https://picsum.photos/seed/cat-watch/400/500' },
-  { id: '3', name: 'Accessories', slug: 'accessories', image: 'https://picsum.photos/seed/cat-acc/400/500' },
-  { id: '4', name: 'Displays', slug: 'monitor', image: 'https://picsum.photos/seed/cat-mon/400/500' },
-  { id: '5', name: 'New Arrivals', slug: 'gadget', image: 'https://picsum.photos/seed/cat-new/400/500' },
-];
+import { CATEGORIES } from '@/app/lib/categories';
 
 export function CategorySection() {
   return (
@@ -20,41 +13,52 @@ export function CategorySection() {
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-1.5 h-8 bg-primary rounded-full" />
-          <h2 className="text-2xl font-black font-headline uppercase tracking-tighter">Categories</h2>
+          <h2 className="text-2xl font-black font-headline uppercase tracking-tighter">Mother Categories</h2>
         </div>
         <Link 
           href="/shop" 
           className="text-primary font-black text-[10px] uppercase tracking-widest flex items-center gap-1 hover:underline"
         >
-          View All <ChevronRight size={14} strokeWidth={3} />
+          View Full Catalog <ChevronRight size={14} strokeWidth={3} />
         </Link>
       </div>
 
       {/* Cards Scroll Area */}
       <ScrollArea className="w-full whitespace-nowrap">
-        <div className="flex gap-4 pb-4">
+        <div className="flex gap-4 pb-4 px-1">
           {CATEGORIES.map((cat) => (
             <Link 
               key={cat.id} 
               href={`/shop/${cat.slug}`}
-              className="relative group w-[160px] md:w-[220px] aspect-[4/5] overflow-hidden rounded-2xl shadow-lg block shrink-0"
+              className="relative group w-[180px] md:w-[240px] aspect-[4/5] overflow-hidden rounded-3xl shadow-xl block shrink-0 border-4 border-white transition-all hover:scale-[1.02]"
             >
               {/* Background Image */}
               <img 
                 src={cat.image} 
                 alt={cat.name}
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
               />
-              {/* Solid Gradient Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
               
+              {/* Visual Protocol Overlay */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+              
+              {/* Edit Trigger - Visual Hint for CMS functionality */}
+              <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="bg-white/20 backdrop-blur-md p-2 rounded-full border border-white/30 text-white">
+                  <Camera size={14} />
+                </div>
+              </div>
+
               {/* Content */}
-              <div className="absolute bottom-4 left-4 right-4 text-white space-y-1">
-                <h3 className="font-black text-lg md:text-xl font-headline tracking-tighter leading-tight uppercase">
+              <div className="absolute bottom-6 left-6 right-6 text-white space-y-2">
+                <div className="bg-primary/20 backdrop-blur-md px-3 py-1 rounded-full border border-primary/30 w-fit">
+                  <p className="text-[8px] font-black uppercase tracking-widest text-primary-foreground">Protocol Active</p>
+                </div>
+                <h3 className="font-black text-xl md:text-2xl font-headline tracking-tighter leading-tight uppercase">
                   {cat.name}
                 </h3>
-                <div className="flex items-center gap-1 text-[9px] md:text-[10px] font-black opacity-80 group-hover:opacity-100 transition-opacity uppercase tracking-widest">
-                  Explore Hub <ChevronRight size={12} strokeWidth={4} />
+                <div className="flex items-center gap-1 text-[9px] font-black opacity-70 group-hover:opacity-100 transition-opacity uppercase tracking-[0.2em]">
+                  Initialize Node <ChevronRight size={12} strokeWidth={4} />
                 </div>
               </div>
             </Link>

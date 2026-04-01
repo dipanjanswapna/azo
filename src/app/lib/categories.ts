@@ -1,65 +1,114 @@
 
-export interface Category {
+export interface CategoryHierarchy {
+  name: string;
+  slug: string;
+  subCategories: string[];
+}
+
+export interface MotherCategory {
   id: string;
   name: string;
   slug: string;
-  subCategories?: {
-    title: string;
-    items: string[];
-  }[];
+  image: string;
+  description: string;
+  categories: CategoryHierarchy[];
 }
 
-export const CATEGORIES: Category[] = [
+export const CATEGORIES: MotherCategory[] = [
   {
-    id: 'laptop',
-    name: 'Laptop',
-    slug: 'laptop',
-    subCategories: [
+    id: 'computing',
+    name: 'Computing',
+    slug: 'computing',
+    image: 'https://picsum.photos/seed/mother-comp/600/800',
+    description: 'High-performance laptops, desktops, and components.',
+    categories: [
       {
-        title: 'All Laptop',
-        items: ['Acer', 'Apple', 'ASUS', 'CHUWI', 'Dell', 'Gigabyte', 'HP', 'Lenovo', 'Microsoft', 'MSI', 'Smart']
+        name: 'Laptops',
+        slug: 'laptops',
+        subCategories: ['Ultrabooks', 'Gaming Laptops', '2-in-1 Laptops', 'MacBooks', 'Workstations']
       },
       {
-        title: 'Accessories',
-        items: ['Laptop Ram', 'Laptop Cooler', 'Caddy', 'Laptop Bag', 'Stand', 'Battery', 'Adapter']
+        name: 'Desktops',
+        slug: 'desktops',
+        subCategories: ['Brand PC', 'Mini PC', 'All-in-One PC', 'Gaming PC', 'Servers']
       },
       {
-        title: 'Parts',
-        items: ['Keyboard', 'Display', 'Hard Drive', 'SSD', 'Touchpad']
-      },
-      {
-        title: 'Software',
-        items: ['Windows', 'Office', 'Antivirus']
+        name: 'Components',
+        slug: 'components',
+        subCategories: ['Processors', 'Motherboards', 'Graphics Cards', 'RAM', 'Storage', 'PSU']
       }
     ]
   },
-  { 
-    id: 'desktop', 
-    name: 'Desktop and Server', 
-    slug: 'desktop',
-    subCategories: [
+  {
+    id: 'electronics',
+    name: 'Electronics',
+    slug: 'electronics',
+    image: 'https://picsum.photos/seed/mother-elec/600/800',
+    description: 'Daily tech essentials from audio to smart wearables.',
+    categories: [
       {
-        title: 'Desktop PC',
-        items: ['Brand PC', 'Mini PC', 'Workstation', 'All in One PC']
+        name: 'Audio',
+        slug: 'audio',
+        subCategories: ['Headphones', 'Earbuds', 'Speakers', 'Soundbars', 'Microphones']
       },
       {
-        title: 'Components',
-        items: ['Processor', 'Motherboard', 'RAM', 'Graphics Card', 'Power Supply']
+        name: 'Wearables',
+        slug: 'wearables',
+        subCategories: ['Smartwatches', 'Fitness Trackers', 'Smart Rings', 'VR Headsets']
+      },
+      {
+        name: 'Cameras',
+        slug: 'cameras',
+        subCategories: ['DSLR', 'Mirrorless', 'Action Cameras', 'Security Cameras', 'Drones']
       }
     ]
   },
-  { id: 'gaming', name: 'Gaming', slug: 'gaming' },
-  { id: 'monitor', name: 'Monitor', slug: 'monitor' },
-  { id: 'tablet', name: 'Tablet PC', slug: 'tablet' },
-  { id: 'printer', name: 'Printer', slug: 'printer' },
-  { id: 'camera', name: 'Camera', slug: 'camera' },
-  { id: 'security', name: 'Security', slug: 'security' },
-  { id: 'network', name: 'Network', slug: 'network' },
-  { id: 'sound', name: 'Sound', slug: 'sound' },
-  { id: 'office', name: 'Office Items', slug: 'office' },
-  { id: 'accessories', name: 'Accessories', slug: 'accessories' },
-  { id: 'software', name: 'Software', slug: 'software' },
-  { id: 'gadget', name: 'Gadget', slug: 'gadget' },
-  { id: 'mobile', name: 'Mobile Phone', slug: 'mobile' },
-  { id: 'appliances', name: 'Appliances', slug: 'appliances' },
+  {
+    id: 'gadgets',
+    name: 'Gadgets & Mobile',
+    slug: 'gadgets',
+    image: 'https://picsum.photos/seed/mother-gadget/600/800',
+    description: 'Mobile devices and smart accessories.',
+    categories: [
+      {
+        name: 'Mobile Phones',
+        slug: 'mobile',
+        subCategories: ['Smartphones', 'Tablets', 'Feature Phones', 'Refurbished']
+      },
+      {
+        name: 'Accessories',
+        slug: 'accessories',
+        subCategories: ['Power Banks', 'Chargers', 'Phone Cases', 'Screen Protectors', 'Adapters']
+      },
+      {
+        name: 'Smart Home',
+        slug: 'smart-home',
+        subCategories: ['Smart Lighting', 'Plugs', 'Home Security', 'Voice Assistants']
+      }
+    ]
+  },
+  {
+    id: 'office',
+    name: 'Office & IT',
+    slug: 'office',
+    image: 'https://picsum.photos/seed/mother-office/600/800',
+    description: 'Professional hardware for your workplace.',
+    categories: [
+      {
+        name: 'Networking',
+        slug: 'networking',
+        subCategories: ['Routers', 'Modems', 'Switches', 'LAN Cables', 'Access Points']
+      },
+      {
+        name: 'Printers',
+        slug: 'printers',
+        subCategories: ['Laser Printers', 'Inkjet Printers', 'Scanners', 'Toner & Ink']
+      },
+      {
+        name: 'Monitors',
+        slug: 'monitors',
+        subCategories: ['4K Monitors', 'Gaming Monitors', 'Curved Monitors', 'OLED Displays']
+      }
+    ]
+  }
 ];

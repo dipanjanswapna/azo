@@ -16,19 +16,13 @@ export function CategoriesToBag({ categorySlug }: CategoriesToBagProps) {
   }, [categorySlug]);
 
   const items = useMemo(() => {
-    if (!categoryData?.subCategories) {
-      return ['New Arrivals', 'Best Sellers', 'Exclusive', 'Discounted', 'Trending'].map(name => ({
-        name,
-        image: `https://picsum.photos/seed/${categorySlug}-${name}/400/400`
-      }));
-    }
+    if (!categoryData?.categories) return [];
 
-    return categoryData.subCategories.flatMap(sub => 
-      sub.items.map(item => ({
-        name: item,
-        image: `https://picsum.photos/seed/${categorySlug}-${item}/400/400`
-      }))
-    );
+    return categoryData.categories.map(cat => ({
+      name: cat.name,
+      slug: cat.slug,
+      image: `https://picsum.photos/seed/${categorySlug}-${cat.slug}/400/400`
+    }));
   }, [categoryData, categorySlug]);
 
   if (items.length === 0) return null;
@@ -37,7 +31,7 @@ export function CategoriesToBag({ categorySlug }: CategoriesToBagProps) {
     <section className="space-y-6">
       <div className="flex items-center gap-3">
         <div className="w-1.5 h-6 bg-primary rounded-full" />
-        <h2 className="text-xl font-black font-headline uppercase tracking-tighter">Categories To Bag</h2>
+        <h2 className="text-xl font-black font-headline uppercase tracking-tighter">Initialize Category</h2>
       </div>
 
       <ScrollArea className="w-full whitespace-nowrap">
@@ -46,19 +40,22 @@ export function CategoriesToBag({ categorySlug }: CategoriesToBagProps) {
             <Link 
               key={idx} 
               href={`/shop?mother=${encodeURIComponent(categoryData?.name || '')}&category=${encodeURIComponent(item.name)}`}
-              className="group w-[120px] md:w-[150px] shrink-0 space-y-3"
+              className="group w-[140px] md:w-[180px] shrink-0 space-y-4"
             >
-              <div className="aspect-square bg-white rounded-2xl overflow-hidden shadow-sm border border-neutral-100 transition-all duration-300 group-hover:border-primary group-hover:shadow-md">
+              <div className="aspect-square bg-white rounded-3xl overflow-hidden shadow-soft border-4 border-white transition-all duration-500 group-hover:border-primary group-hover:shadow-xl group-hover:scale-105">
                 <img 
                   src={item.image} 
                   alt={item.name}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   data-ai-hint="category item"
                 />
               </div>
-              <p className="text-[10px] md:text-[11px] font-black uppercase text-center truncate px-1 tracking-tight group-hover:text-primary transition-colors">
-                {item.name}
-              </p>
+              <div className="text-center space-y-1 px-1">
+                <p className="text-[11px] font-black uppercase tracking-tight group-hover:text-primary transition-colors">
+                  {item.name}
+                </p>
+                <p className="text-[8px] font-bold text-muted-foreground uppercase tracking-widest opacity-60">Explore Node</p>
+              </div>
             </Link>
           ))}
         </div>
