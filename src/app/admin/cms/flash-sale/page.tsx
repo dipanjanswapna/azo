@@ -53,7 +53,7 @@ export default function FlashSaleCMS() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Active Campaign Monitor */}
-        <Card className="lg:col-span-2 border-none shadow-sm rounded-2xl overflow-hidden bg-white">
+        <Card className="lg:col-span-2 border-none shadow-sm rounded-xl overflow-hidden bg-white">
           <CardHeader className="bg-orange-50/50 border-b p-6 flex flex-row items-center justify-between">
             <div className="space-y-1">
               <CardTitle className="text-sm font-black uppercase tracking-widest text-orange-600 flex items-center gap-2">
@@ -120,7 +120,7 @@ export default function FlashSaleCMS() {
 
         {/* Flash Protocol Settings */}
         <div className="space-y-6">
-          <Card className="border-none shadow-sm rounded-2xl overflow-hidden bg-white">
+          <Card className="border-none shadow-sm rounded-xl overflow-hidden bg-white">
             <CardHeader className="bg-neutral-50/50 border-b p-6">
               <CardTitle className="text-sm font-black uppercase tracking-widest text-neutral-900 flex items-center gap-2">
                 <Settings size={16} /> Protocol Config
@@ -149,7 +149,7 @@ export default function FlashSaleCMS() {
                 </div>
               </div>
 
-              <div className="p-4 bg-orange-50 rounded-2xl border border-orange-100 flex items-start gap-3">
+              <div className="p-4 bg-orange-50 rounded-xl border border-orange-100 flex items-start gap-3">
                 <AlertCircle className="text-orange-500 shrink-0" size={16} />
                 <p className="text-[9px] font-bold text-orange-600 uppercase leading-relaxed tracking-tight">
                   High urgency visual cues will be activated on all product cards featured in this stream.
@@ -162,7 +162,7 @@ export default function FlashSaleCMS() {
             </CardContent>
           </Card>
 
-          <Card className="bg-neutral-900 rounded-2xl p-6 text-white relative overflow-hidden group">
+          <Card className="bg-neutral-900 rounded-xl p-6 text-white relative overflow-hidden group">
             <div className="relative z-10 space-y-4">
               <div className="flex items-center gap-2 bg-white/10 w-fit px-3 py-1 rounded-full border border-white/10">
                 <TrendingDown size={14} className="text-orange-500" />

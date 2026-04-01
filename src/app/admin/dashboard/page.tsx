@@ -50,7 +50,7 @@ export default function AdminDashboard() {
       {/* Stats Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {stats.map((s, i) => (
-          <Card key={i} className="bg-white border-neutral-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all group">
+          <Card key={i} className="bg-white border-neutral-200 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all group">
             <CardContent className="p-6">
               <div className="flex items-center justify-between">
                 <div className={cn(s.bg, "p-3 rounded-xl transition-colors group-hover:scale-110")}>
@@ -72,7 +72,7 @@ export default function AdminDashboard() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Recent Security Incidents */}
-        <Card className="lg:col-span-2 bg-white border-neutral-200 rounded-2xl overflow-hidden shadow-sm">
+        <Card className="lg:col-span-2 bg-white border-neutral-200 rounded-xl overflow-hidden shadow-sm">
           <CardHeader className="border-b border-neutral-100 bg-neutral-50/50 py-6">
             <CardTitle className="text-sm font-black uppercase tracking-widest text-pink-600 flex items-center gap-2">
               <Terminal size={16} /> Security Audit Log
@@ -103,7 +103,7 @@ export default function AdminDashboard() {
         </Card>
 
         {/* System Health */}
-        <Card className="bg-white border-neutral-200 rounded-2xl overflow-hidden shadow-sm">
+        <Card className="bg-white border-neutral-200 rounded-xl overflow-hidden shadow-sm">
           <CardHeader className="border-b border-neutral-100 bg-neutral-50/50 py-6">
             <CardTitle className="text-sm font-black uppercase tracking-widest text-pink-600 flex items-center gap-2">
               <Activity size={16} /> Node Health

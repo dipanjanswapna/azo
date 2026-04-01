@@ -58,7 +58,7 @@ export default function CategoriesCMS() {
 
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
         {/* Category Search & Filters */}
-        <div className="lg:col-span-4 flex items-center gap-4 bg-white p-4 rounded-2xl border shadow-sm">
+        <div className="lg:col-span-4 flex items-center gap-4 bg-white p-4 rounded-xl border shadow-sm">
           <div className="relative flex-1">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-neutral-400" size={18} />
             <Input placeholder="Search Mother Categories, Slugs, or Hierarchy Nodes..." className="pl-12 h-12 rounded-xl border-neutral-100 bg-neutral-50/50 font-bold text-xs uppercase tracking-tight" />
@@ -70,7 +70,7 @@ export default function CategoriesCMS() {
 
         {/* Categories Grid */}
         {CATEGORIES.map((cat, i) => (
-          <Card key={cat.id} className="border-none shadow-sm rounded-3xl overflow-hidden bg-white group hover:shadow-xl transition-all border-2 border-transparent hover:border-blue-100">
+          <Card key={cat.id} className="border-none shadow-sm rounded-xl overflow-hidden bg-white group hover:shadow-xl transition-all border-2 border-transparent hover:border-blue-100">
             <div className="h-40 bg-neutral-100 relative overflow-hidden">
               <img src={cat.image} className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" alt={cat.name} />
               <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent" />
@@ -104,10 +104,10 @@ export default function CategoriesCMS() {
               <div className="mt-6 space-y-2">
                 <p className="text-[9px] font-black uppercase tracking-widest text-neutral-400">Hierarchy Stats</p>
                 <div className="flex gap-2">
-                  <Badge variant="outline" className="text-[8px] font-black uppercase border-neutral-100 text-neutral-500 rounded-lg">
+                  <Badge variant="outline" className="text-[8px] font-black uppercase border-neutral-100 text-neutral-500 rounded-xl">
                     {cat.categories.length} Categories
                   </Badge>
-                  <Badge variant="outline" className="text-[8px] font-black uppercase border-neutral-100 text-neutral-500 rounded-lg">
+                  <Badge variant="outline" className="text-[8px] font-black uppercase border-neutral-100 text-neutral-500 rounded-xl">
                     {cat.categories.reduce((acc, curr) => acc + curr.subCategories.length, 0)} Sub-nodes
                   </Badge>
                 </div>
@@ -123,7 +123,7 @@ export default function CategoriesCMS() {
         ))}
 
         {/* Add New Card */}
-        <Card className="border-4 border-dashed border-neutral-100 shadow-none rounded-3xl overflow-hidden bg-neutral-50/30 flex flex-col items-center justify-center p-8 cursor-pointer hover:bg-blue-50 hover:border-blue-200 transition-all group min-h-[300px]">
+        <Card className="border-4 border-dashed border-neutral-100 shadow-none rounded-xl overflow-hidden bg-neutral-50/30 flex flex-col items-center justify-center p-8 cursor-pointer hover:bg-blue-50 hover:border-blue-200 transition-all group min-h-[300px]">
           <div className="w-20 h-20 rounded-full bg-white shadow-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
             <Plus className="text-blue-600" size={40} strokeWidth={3} />
           </div>
@@ -137,7 +137,7 @@ export default function CategoriesCMS() {
       </div>
 
       {/* Global Category Settings */}
-      <Card className="border-none shadow-xl rounded-3xl overflow-hidden bg-white mt-12 border-t-4 border-t-indigo-600">
+      <Card className="border-none shadow-xl rounded-xl overflow-hidden bg-white mt-12 border-t-4 border-t-indigo-600">
         <CardHeader className="bg-neutral-50/50 border-b p-8 flex flex-row items-center justify-between">
           <div className="space-y-1">
             <CardTitle className="text-lg font-black uppercase tracking-[0.2em] text-indigo-600 flex items-center gap-3">
@@ -155,7 +155,7 @@ export default function CategoriesCMS() {
             ].map((s, i) => (
               <div key={i} className="space-y-3">
                 <label className="text-[10px] font-black uppercase tracking-[0.2em] text-neutral-400 ml-1">{s.label}</label>
-                <div className="h-14 w-full bg-neutral-50 border-2 border-neutral-100 rounded-2xl px-5 flex items-center justify-between group cursor-pointer hover:border-indigo-200 hover:bg-white transition-all">
+                <div className="h-14 w-full bg-neutral-50 border-2 border-neutral-100 rounded-xl px-5 flex items-center justify-between group cursor-pointer hover:border-indigo-200 hover:bg-white transition-all">
                   <span className="text-[11px] font-black uppercase text-neutral-800 tracking-tight">{s.value}</span>
                   <ChevronRight size={16} className="text-neutral-300" />
                 </div>

@@ -72,7 +72,7 @@ export default function HomeCMS() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {/* Banner Management */}
         <div className="lg:col-span-2 space-y-6">
-          <Card className="border-none shadow-sm rounded-2xl overflow-hidden bg-white">
+          <Card className="border-none shadow-sm rounded-xl overflow-hidden bg-white">
             <CardHeader className="bg-neutral-50/50 border-b p-6 flex flex-row items-center justify-between">
               <div className="space-y-1">
                 <CardTitle className="text-sm font-black uppercase tracking-widest text-pink-600 flex items-center gap-2">
@@ -98,10 +98,10 @@ export default function HomeCMS() {
                             {banner.status}
                           </Badge>
                           <div className="flex items-center gap-2">
-                            <Button variant="ghost" size="icon" className="h-8 w-8 text-neutral-400 hover:text-pink-600">
+                            <Button variant="ghost" size="icon" className="h-8 w-8 text-neutral-400 hover:text-pink-600 rounded-xl">
                               <RefreshCw size={14} />
                             </Button>
-                            <Button variant="ghost" size="icon" className="h-8 w-8 text-neutral-400 hover:text-red-600">
+                            <Button variant="ghost" size="icon" className="h-8 w-8 text-neutral-400 hover:text-red-600 rounded-xl">
                               <Trash2 size={14} />
                             </Button>
                           </div>
@@ -119,7 +119,7 @@ export default function HomeCMS() {
           </Card>
 
           {/* Section Visibility */}
-          <Card className="border-none shadow-sm rounded-2xl overflow-hidden bg-white">
+          <Card className="border-none shadow-sm rounded-xl overflow-hidden bg-white">
             <CardHeader className="bg-neutral-50/50 border-b p-6">
               <CardTitle className="text-sm font-black uppercase tracking-widest text-blue-600 flex items-center gap-2">
                 <Layers size={16} /> Component Logic
@@ -133,7 +133,7 @@ export default function HomeCMS() {
                   { label: "Mother Category Grid", icon: Layers, color: "text-blue-600" },
                   { label: "Brand Showcase", icon: Activity, color: "text-emerald-600" },
                 ].map((s, i) => (
-                  <div key={i} className="p-4 bg-neutral-50 rounded-2xl border border-neutral-100 flex items-center justify-between group hover:border-blue-200 transition-all">
+                  <div key={i} className="p-4 bg-neutral-50 rounded-xl border border-neutral-100 flex items-center justify-between group hover:border-blue-200 transition-all">
                     <div className="flex items-center gap-4">
                       <div className={cn("p-2 rounded-xl bg-white shadow-sm", s.color)}>
                         <s.icon size={18} />
@@ -153,7 +153,7 @@ export default function HomeCMS() {
 
         {/* Sidebar Settings */}
         <div className="space-y-6">
-          <Card className="border-none shadow-sm rounded-2xl overflow-hidden bg-white">
+          <Card className="border-none shadow-sm rounded-xl overflow-hidden bg-white">
             <CardHeader className="bg-neutral-50/50 border-b p-6">
               <CardTitle className="text-sm font-black uppercase tracking-widest text-neutral-900 flex items-center gap-2">
                 <Save size={16} /> Layout Protocol
@@ -174,7 +174,7 @@ export default function HomeCMS() {
             </CardContent>
           </Card>
 
-          <Card className="bg-pink-600 rounded-2xl p-6 text-white relative overflow-hidden group shadow-xl shadow-pink-600/20">
+          <Card className="bg-pink-600 rounded-xl p-6 text-white relative overflow-hidden group shadow-xl shadow-pink-600/20">
             <div className="relative z-10 space-y-4">
               <h3 className="text-xl font-black uppercase tracking-tighter">Live Monitor</h3>
               <p className="text-[10px] font-bold opacity-80 leading-relaxed uppercase tracking-widest">Storefront sync is active. 1,240 users are currently viewing the live layout.</p>

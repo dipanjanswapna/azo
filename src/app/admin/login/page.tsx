@@ -65,9 +65,9 @@ export default function AdminLoginPage() {
           </Link>
         </div>
 
-        <Card className="border-none shadow-2xl rounded-3xl overflow-hidden bg-white border border-neutral-200">
+        <Card className="border-none shadow-2xl rounded-xl overflow-hidden bg-white border border-neutral-200">
           <CardHeader className="bg-pink-600 p-10 text-white text-center space-y-3 relative">
-            <div className="bg-white/10 w-20 h-20 rounded-3xl flex items-center justify-center mx-auto mb-2 shadow-2xl backdrop-blur-md border border-white/20 animate-pulse">
+            <div className="bg-white/10 w-20 h-20 rounded-xl flex items-center justify-center mx-auto mb-2 shadow-2xl backdrop-blur-md border border-white/20 animate-pulse">
               <ShieldAlert size={40} />
             </div>
             <div className="space-y-1">
@@ -92,7 +92,7 @@ export default function AdminLoginPage() {
                       required 
                       value={formData.id}
                       onChange={(e) => setFormData({...formData, id: e.target.value})}
-                      className="w-full pl-12 h-14 rounded-2xl border border-neutral-200 bg-neutral-50 text-neutral-900 focus:ring-2 focus:ring-pink-600 focus:border-pink-600 font-bold placeholder:text-neutral-300 outline-none transition-all" 
+                      className="w-full pl-12 h-14 rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-900 focus:ring-2 focus:ring-pink-600 focus:border-pink-600 font-bold placeholder:text-neutral-300 outline-none transition-all" 
                     />
                   </div>
                 </div>
@@ -110,7 +110,7 @@ export default function AdminLoginPage() {
                       required 
                       value={formData.key}
                       onChange={(e) => setFormData({...formData, key: e.target.value})}
-                      className="w-full pl-12 h-14 rounded-2xl border border-neutral-200 bg-neutral-50 text-neutral-900 focus:ring-2 focus:ring-pink-600 focus:border-pink-600 font-bold placeholder:text-neutral-300 outline-none transition-all" 
+                      className="w-full pl-12 h-14 rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-900 focus:ring-2 focus:ring-pink-600 focus:border-pink-600 font-bold placeholder:text-neutral-300 outline-none transition-all" 
                     />
                   </div>
                 </div>
@@ -124,13 +124,13 @@ export default function AdminLoginPage() {
                       maxLength={6}
                       value={formData.totp}
                       onChange={(e) => setFormData({...formData, totp: e.target.value})}
-                      className="w-full pl-12 h-14 rounded-2xl border border-neutral-200 bg-neutral-50 text-neutral-900 focus:ring-2 focus:ring-pink-600 focus:border-pink-600 font-bold placeholder:text-neutral-300 outline-none transition-all" 
+                      className="w-full pl-12 h-14 rounded-xl border border-neutral-200 bg-neutral-50 text-neutral-900 focus:ring-2 focus:ring-pink-600 focus:border-pink-600 font-bold placeholder:text-neutral-300 outline-none transition-all" 
                     />
                   </div>
                 </div>
               </div>
 
-              <div className="p-4 bg-pink-50 border border-pink-100 rounded-2xl flex items-center gap-4 mb-2">
+              <div className="p-4 bg-pink-50 border border-pink-100 rounded-xl flex items-center gap-4 mb-2">
                 <div className="bg-pink-600/10 p-2 rounded-xl text-pink-600">
                   <Cpu size={20} />
                 </div>
@@ -144,7 +144,7 @@ export default function AdminLoginPage() {
                 <Button 
                   type="submit" 
                   disabled={loading}
-                  className="w-full h-16 bg-pink-600 hover:bg-pink-700 text-white rounded-2xl font-black uppercase tracking-[0.2em] text-xs shadow-xl shadow-pink-600/30 transition-all active:scale-95 flex items-center justify-center gap-3"
+                  className="w-full h-16 bg-pink-600 hover:bg-pink-700 text-white rounded-xl font-black uppercase tracking-[0.2em] text-xs shadow-xl shadow-pink-600/30 transition-all active:scale-95 flex items-center justify-center gap-3"
                 >
                   {loading ? (
                     <>
@@ -164,7 +164,7 @@ export default function AdminLoginPage() {
                   variant="outline"
                   onClick={handleDemoLogin}
                   disabled={loading}
-                  className="w-full h-12 border-dashed border-2 border-pink-200 hover:bg-pink-50 text-pink-600 rounded-2xl font-black uppercase tracking-widest text-[9px] gap-2"
+                  className="w-full h-12 border-dashed border-2 border-pink-200 hover:bg-pink-50 text-pink-600 rounded-xl font-black uppercase tracking-widest text-[9px] gap-2"
                 >
                   <FlaskConical size={14} /> Quick Sync (Demo Access)
                 </Button>
